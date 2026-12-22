@@ -99,6 +99,8 @@ const config: SiteConfigInput = {
     // home page's headline (site.tagline) and in tour.welcome.lead, tour.travels.site and tour.charge.withdraw.
     // text: { "pt-PT": "text/pt-PT.md" },
     // iconDark: "icon-dark.svg",
+    // What crawlers may read, as the text of /robots.txt.
+    // robots: "User-agent: *\nAllow: /\n",
   },
   fields: { allowCustom: true },
   undertakingVersion: "pt-1",

@@ -59,6 +59,13 @@ export function registerSitePages(app: Hono<AppEnvironment>, kit: PageKit): void
     );
   });
 
+  const { robots } = config.site;
+  if (robots)
+    app.get("/robots.txt", (c) => {
+      c.header("cache-control", "public, max-age=3600");
+      return c.text(robots);
+    });
+
   // The figures are the same for everyone and change once a slot, so they are read once per STATS_MILLISECONDS, on
   // the real clock and only once read: a read in flight belongs to its own request's snapshot.
   let stats: { day: string; until: number; value: Awaited<ReturnType<typeof context.storage.publicStats>> } | undefined;
