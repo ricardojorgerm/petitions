@@ -84,6 +84,8 @@ const config: SiteConfigInput = {
     // panels: "open",
     // "featured" sets the home page's leading petition beside the next three, and the rest in compact rows.
     // exploreLayout: "featured",
+    // "plain" writes emails in the site's colours, corners and font, with no band of accentColor behind the name.
+    // emailHeader: "plain",
     // Your own texts: one Markdown file for a language, as paths from config/. A language without a file keeps the
     // built-in texts, and shows the default language's questions and clauses. A file has these sections:
     //   "# text": under "## <key>" (a key of locales/*.json), the text that takes that message's place.

@@ -100,6 +100,8 @@ export const siteConfigSchema = z
         .default("list"),
       /** Groups on a page: in boxes of the panel colour, or open on the page, side columns set apart by a line. */
       panels: z.enum(["filled", "open"], { error: 'site.panels must be "filled" or "open"' }).default("filled"),
+      /** The top of an email: a band of the accent colour, or the name on the email's own ground, in the site's colours. */
+      emailHeader: z.enum(["band", "plain"], { error: 'site.emailHeader must be "band" or "plain"' }).optional(),
       /** An SVG of the site's name, shown in place of the typed name; `nameImageDark` is the dark theme's. */
       nameImage: z.string().min(1).optional(),
       nameImageDark: z.string().min(1).optional(),

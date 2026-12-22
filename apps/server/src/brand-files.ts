@@ -62,6 +62,8 @@ export interface BrandFiles extends Partial<Record<ImageSetting, BrandImage>> {
   /** The corners' radius in pixels and the logo's height for a name height of 1, where the site sets them. */
   cornerRadius?: number;
   logoScale?: number;
+  /** The colours emails are written in, where they have no band. */
+  plainEmail?: SiteColours["themes"];
   /** How each share card is drawn, where the site sets its cards: its colours, and the settings of its images. */
   cards?: Record<CardShape, CardFiles>;
   flyer?: FlyerLook;
@@ -126,6 +128,7 @@ type OtherSetting =
   | "textFont"
   | "cardShows"
   | "cornerRadius"
+  | "emailHeader"
   | "logoScale";
 /** Whether an image is solid at a point (0 to 1 across and down it), by its small pixels. */
 const solidity = ({ pixels }: BrandImage) => {
@@ -212,6 +215,7 @@ export function readBrandFiles(
   const colours = siteColours(site);
   if (colours) files.colours = colours;
   const themes = colours?.themes ?? STYLESHEET;
+  if (site.emailHeader === "plain") files.plainEmail = themes;
   const grounds = groundsCss(site, themes.light);
   if (grounds) files.grounds = grounds;
   const { accent, strip } = (colours?.drawn ?? BRAND).light;
@@ -253,7 +257,7 @@ export function readBrandFiles(
   for (const [dark, where, ground, marked] of [
     [false, "the light theme header", themes.light["tone"]!, true],
     [true, "the dark theme header", themes.dark["tone"]!, true],
-    [true, "the email header", accent, true],
+    ...(files.plainEmail ? [] : [[true, "the email header", accent, true] as const]),
     [flyer.dark, "the flyer's bands", flyer.background, true],
     [wide.dark, "the wide card", wide.background, !wideImage],
     [square.dark, "the square card", square.background, !squareImage],
