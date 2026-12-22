@@ -103,11 +103,18 @@ export const plural = (
   params?: Readonly<Record<string, string | number>>,
 ): string => t.t(count === 1 ? `${key}.one` : key, { count, ...params });
 
+/** Names in a display language ICU lacks, which otherwise come in the language it is formatted as. */
+const LANGUAGE_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  mwl: { "pt-PT": "pertués", en: "anglés", ia: "interlingua" },
+};
+
 /** Human-readable language names; the stored language tag stays unchanged. */
 export function languageName(language: string, displayLocale: string): string {
   // Names ICU does not know, written as their speakers write them.
   if (language === "mwl") return "Mirandés";
   if (language === "isv") return "Medžuslovjansky";
+  const own = LANGUAGE_NAMES[displayLocale]?.[language];
+  if (own) return own;
   try {
     return new Intl.DisplayNames([formatLocale(displayLocale)], { type: "language" }).of(language) ?? language;
   } catch {
