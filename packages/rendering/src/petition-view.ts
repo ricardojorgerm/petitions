@@ -73,9 +73,9 @@ export function milestoneBar(milestones: readonly number[], received: number, t:
   return html`<div class="milestones">
     ${meter(received, next, { ticks: passed ? [passed] : [], labelledBy: "goal-next" })}
     ${passed ? html`<p class="goal-passed">${icon("star")} ${t.t("home.goalPassed", { goal: t.number(passed) })}</p>` : ""}
-    <p class="goal-next" id="goal-next">
+    <p class="goal-next ${received ? "" : "visually-hidden"}" id="goal-next">
       ${
-        // With no signatures yet, the count above already says it all: name the goal plainly.
+        // With no signatures yet, the count above already says it all: this only names the bar.
         received === 0
           ? t.t("petition.ofGoalLine", { received: 0, target: next })
           : plural(t, "petition.goal.next", next - received, { received, target: next, remaining: next - received })
