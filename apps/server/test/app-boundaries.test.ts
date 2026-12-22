@@ -98,7 +98,7 @@ describe("the app's boundaries: which requests read the session, the snapshot an
     expect(response.headers.get("cache-control")).toBe("public, max-age=3600");
     expect(securityHeaders(response)).toEqual(SECURED);
     expect(response.headers.getSetCookie()).toEqual([]);
-    expect(response.headers.get("vary")).toBeNull();
+    expect(response.headers.get("vary")).toBe("Accept-Encoding");
     expect(entered).toBe(0);
     const file = await ask("/static/favicon.svg");
     expect(file.response.status).toBe(200);

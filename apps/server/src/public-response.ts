@@ -5,7 +5,8 @@
  * What a browser or proxy may keep of an answer. A route's row (security/route-policy.ts) names its policy; a
  * handler names only what the row cannot know (a full log page is `immutable`) and the validator of its answer.
  */
-import type { MiddlewareHandler } from "hono";
+import { brotliCompressSync } from "node:zlib";
+import type { Handler, MiddlewareHandler } from "hono";
 import { floorToSlot, minutesFrom } from "@petitions/core";
 import { publicReadContext, type ServerDependencies } from "./dependencies.ts";
 import { actualNow, type AppContext, type AppEnvironment } from "./http.ts";
@@ -16,6 +17,20 @@ const FIXED_POLICIES = {
   revalidate: "no-cache",
   noStore: "no-store",
 } as const;
+
+/** A file kept in memory and compressed once. A browser keeps it for a year when its address names this `version` (`?v=`). */
+export function keptFile(content: string | Uint8Array, type: string, version: string): Handler<AppEnvironment> {
+  const plain = Buffer.from(content);
+  let compressed: Buffer<ArrayBuffer> | undefined;
+  return (c) => {
+    const brotli = /\bbr\b/.test(c.req.header("accept-encoding") ?? "");
+    c.header("content-type", type);
+    c.header("cache-control", c.req.query("v") === version ? FIXED_POLICIES.immutable : "public, max-age=3600");
+    c.header("vary", "Accept-Encoding", { append: true });
+    if (brotli) c.header("content-encoding", "br");
+    return c.body(brotli ? (compressed ??= brotliCompressSync(plain)) : plain);
+  };
+}
 
 /** `untilSlot` lasts until the next slot boundary of the real clock: a publication's stands still for a slot. */
 export function setCachePolicy(c: AppContext, policy: CachePolicy, dependencies: ServerDependencies): void {

@@ -9,6 +9,7 @@ import { build, type BuildOptions, type Plugin } from "esbuild";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { brotliCompressSync } from "node:zlib";
 import { parseSiteConfig } from "@petitions/core";
 import { semaphoreArtifactPaths } from "@petitions/crypto/artifacts";
 import { sriHash } from "./sri.ts";
@@ -54,10 +55,16 @@ const hpkeNodeCryptoPlugin: Plugin = {
   },
 };
 
+/** A compressed copy beside the file, which the server sends as it is. */
+const compress = (file: string) => writeFileSync(`${file}.br`, brotliCompressSync(readFileSync(file)));
+
 // Before the new manifest, which names these files, replaces the old one.
 mkdirSync(semaphoreOutput, { recursive: true });
-for (const extension of SEMAPHORE_ARTIFACTS)
-  copyFileSync(artifactPaths[extension], join(semaphoreOutput, artifactFile(extension)));
+for (const extension of SEMAPHORE_ARTIFACTS) {
+  const file = join(semaphoreOutput, artifactFile(extension));
+  copyFileSync(artifactPaths[extension], file);
+  compress(file);
+}
 
 const entries: Record<string, { file: string; integrity: string }> = {};
 // Into a new directory, which replaces the old output only once everything is written (output.ts).
@@ -137,6 +144,8 @@ await replaceWhenBuilt(output, async (directory) => {
   entries["style"] = { file: "../style.css", integrity: sriHash(style) };
   writeFileSync(join(directory, "manifest.json"), JSON.stringify({ entries }, null, 2) + "\n");
   writeFileSync(join(directory, "style.css"), style);
+  for (const file of readdirSync(directory, { recursive: true, encoding: "utf8" }))
+    if (/\.js(on)?$/.test(file)) compress(join(directory, file));
 });
 
 // The favicon and PNG icons are drawn in the site's colours (packages/core/src/brand.ts by default), or its logo.

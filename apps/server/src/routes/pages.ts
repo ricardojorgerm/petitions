@@ -8,6 +8,7 @@
 import { Hono } from "hono";
 import { publicReads, type ServerDependencies } from "../dependencies.ts";
 import type { AppEnvironment } from "../http.ts";
+import { keptFile } from "../public-response.ts";
 import { createPageKit } from "./pages/kit.ts";
 import { createShareCards } from "./pages/share-card.ts";
 import { registerInfoPages, registerSitePages } from "./pages/site-pages.ts";
@@ -27,20 +28,9 @@ export function pageRoutes(dependencies: ServerDependencies): Hono<AppEnvironmen
 
   // The site's own colours and name font travel as a tiny same-origin stylesheet: the CSP (style-src 'self') refuses
   // inline styles. They are the same for every page; a petition's theme only tints its support panel.
-  const { brandCss, brandFiles } = kit;
-  if (brandCss)
-    app.get("/brand.css", (c) => {
-      c.header("content-type", "text/css; charset=utf-8");
-      c.header("cache-control", "public, max-age=3600");
-      return c.body(brandCss);
-    });
-  // The operator's images and fonts, served under the site's own security headers.
-  for (const [name, { content, type }] of Object.entries(brandFiles))
-    app.get(`/${name}`, (c) => {
-      c.header("content-type", type);
-      c.header("cache-control", "public, max-age=3600");
-      return c.body(new Uint8Array(content).buffer);
-    });
+  // The operator's images and fonts are served beside it, under the site's own security headers.
+  for (const [name, { content, type, version }] of Object.entries(kit.brandFiles))
+    app.get(`/${name}`, keptFile(content, type, version));
 
   // Registration order matters: the canonical petition routes (/:slug) follow the reserved site routes.
   registerSitePages(app, kit);

@@ -42,11 +42,14 @@ export function createPageKit(dependencies: ServerDependencies) {
   const { brand } = dependencies;
   const served = servedBrandFiles(brand);
   /** A brand file's address, named by its content like the stylesheets, so a cached copy is never another's. */
-  const brandFile = (name: string) =>
-    `/${name}?v=${createHash("sha256").update(served[name]!).digest("base64url").slice(0, 22)}`;
-  const brandFiles = Object.fromEntries(
-    Object.entries(served).map(([name, content]) => [name, { content, type: BRAND_FILE_TYPES[extname(name)]! }]),
-  );
+  const brandFiles: Record<string, { content: string | Uint8Array; type: string; version: string }> =
+    Object.fromEntries(
+      Object.entries(served).map(([name, content]) => {
+        const version = createHash("sha256").update(content).digest("base64url").slice(0, 22);
+        return [name, { content, type: BRAND_FILE_TYPES[extname(name)]!, version }];
+      }),
+    );
+  const brandFile = (name: string) => `/${name}?v=${brandFiles[name]!.version}`;
   /** What page scripts draw the brand with: the images' PNGs, the font files and the colours. */
   const drawn = drawnBrand(brand, brandFile);
   const siteBrand = Object.keys(drawn).length ? drawn : undefined;
@@ -62,6 +65,7 @@ export function createPageKit(dependencies: ServerDependencies) {
   // Addressed by its hash, like the main stylesheet: a browser holding last hour's copy under the same
   // address would fail the integrity check after the colours change, and show none.
   const brandIntegrity = css && sriHash(css);
+  if (css) brandFiles["brand.css"] = { content: css, type: "text/css; charset=utf-8", version: brandIntegrity! };
   const brandStylesheet = brandIntegrity
     ? { file: `brand.css?v=${encodeURIComponent(brandIntegrity)}`, integrity: brandIntegrity }
     : undefined;
@@ -271,7 +275,6 @@ export function createPageKit(dependencies: ServerDependencies) {
     context,
     config,
     region,
-    brandCss: css,
     brandFiles,
     siteBrand,
     receivedImage,

@@ -9,6 +9,7 @@ import { Hono } from "hono";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { fileURLToPath } from "node:url";
 import { servedStylesheet, type ServerDependencies } from "../dependencies.ts";
+import { keptFile } from "../public-response.ts";
 import type { AppEnvironment } from "../http.ts";
 import { createSubApp, securityHeaders } from "./shared.ts";
 
@@ -56,13 +57,18 @@ export function staticFiles(dependencies: ServerDependencies, log: (line: string
       c.header("cache-control", "no-cache");
       return;
     }
-    if (c.res.status === 200) c.header("cache-control", staticCacheControl(c.req.path));
+    if (c.res.status === 200 && !c.res.headers.has("cache-control"))
+      c.header("cache-control", staticCacheControl(c.req.path));
   });
   // The stylesheet without its comments and indentation (its integrity hash is of this form).
-  app.get("/static/style.css", (c) => {
-    c.header("content-type", "text/css; charset=utf-8");
-    return c.body(servedStylesheet());
-  });
-  app.use("*", serveStatic({ root: STATIC_ROOT, rewriteRequestPath: (path) => path.replace(/^\/static/, "") }));
+  app.get("/static/style.css", keptFile(servedStylesheet(), "text/css; charset=utf-8", dependencies.assets.style));
+  app.use(
+    "*",
+    serveStatic({
+      root: STATIC_ROOT,
+      precompressed: true,
+      rewriteRequestPath: (path) => path.replace(/^\/static/, ""),
+    }),
+  );
   return app;
 }
