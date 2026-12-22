@@ -1642,18 +1642,19 @@ button.danger:hover {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   word-break: break-all;
 }
-.recovery-code:empty {
-  display: none;
-}
 .recovery-code {
-  font-family: ui-monospace, monospace;
-  font-size: var(--text-lg);
-  letter-spacing: 0.08em;
   padding: var(--space-3);
   background: var(--surface-2);
   border: 2px dashed var(--border-strong);
   border-radius: var(--radius);
   text-align: center;
+  cursor: pointer;
+}
+.recovery-code > span {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: var(--text-lg);
+  letter-spacing: 0.08em;
 }
 .preview-banner {
   background: var(--warn-soft);

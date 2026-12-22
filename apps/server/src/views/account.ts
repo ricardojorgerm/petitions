@@ -5,6 +5,7 @@
 import type { Translator } from "@petitions/core";
 import { html, type SafeHtml, icon, localIdentityPath } from "@petitions/rendering";
 import type { ServerDependencies } from "../dependencies.ts";
+import { recoveryCode } from "./recovery-code.ts";
 import { statusRegion } from "./layout.ts";
 
 export function accountView(t: Translator, extensions: ServerDependencies["accountExtensions"] = []): SafeHtml {
@@ -139,7 +140,7 @@ export function accountView(t: Translator, extensions: ServerDependencies["accou
           <h3 id="recovery-title">${t.t("account.recovery")}</h3>
           <div id="recovery-box" class="hidden">
             <p>${t.t("recovery.saveAccount")}</p>
-            <p class="recovery-code" id="recovery-code"></p>
+            ${recoveryCode(t, "recovery-code")}
           </div>
           <div class="actions">
             <button type="button" class="secondary" id="new-recovery">${t.t("account.recovery.make")}</button>
@@ -164,6 +165,8 @@ export function accountView(t: Translator, extensions: ServerDependencies["accou
           </details>
         </section>
       </section>
-      <section id="admin" class="admin" hidden aria-labelledby="admin-title"></section>
+      <section id="admin" class="admin" hidden aria-labelledby="admin-title">
+        <div id="admin-recovery-box" class="hidden">${recoveryCode(t, "admin-recovery-code")}</div>
+      </section>
     </div>`;
 }

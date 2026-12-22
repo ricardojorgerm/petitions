@@ -8,7 +8,7 @@
  */
 import { createTranslator } from "@petitions/core/i18n";
 import { get, PageNotice } from "../lib/site/api.ts";
-import { byId, element, withBusy, status } from "../lib/site/dom.ts";
+import { byId, element, show, withBusy, status } from "../lib/site/dom.ts";
 import { settingsPanel } from "./admin/settings.ts";
 import {
   cachedUnlocked,
@@ -25,7 +25,7 @@ const root = byId("admin");
 function setup(): void {
   let pending: AdministratorHandoff | undefined;
   const button = element("button", { type: "button" }, t.t("admin.setup.button"));
-  const code = element("p", { class: "recovery-code" });
+  const box = byId("admin-recovery-box");
   button.addEventListener("click", async () => {
     // Held until the answer: a second click while the first is under way would prepare another code and
     // send it after the first was installed, so the code shown would not be the one kept.
@@ -36,7 +36,8 @@ function setup(): void {
         if (!unlocked) throw new PageNotice(t.t("account.locked"));
         pending ??= await prepareAdministratorHandoff(unlocked, data.rpId);
         await sendAdministratorHandoff(pending);
-        code.textContent = pending.code;
+        byId("admin-recovery-code").textContent = pending.code;
+        show(box);
         status(t.t("admin.setup.done"), "ok", "admin-status");
         button.remove();
       } catch (error) {
@@ -48,7 +49,7 @@ function setup(): void {
   });
   root.append(
     element("h2", { id: "admin-title" }, t.t("admin.title")),
-    card(t.t("admin.setup.title"), element("p", {}, t.t("admin.setup.intro")), button, code),
+    card(t.t("admin.setup.title"), element("p", {}, t.t("admin.setup.intro")), button, box),
   );
 }
 

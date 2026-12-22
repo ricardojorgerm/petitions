@@ -11,6 +11,7 @@
  * browser holds an account, which leads. One signature per account: after a fresh passkey assertion the browser checks
  * the account's own locked receipts, and if it already signed, nothing is sent. The site never learns the answer.
  */
+import { makeCodesCopyable } from "../lib/account/recovery-code.ts";
 import { loadDevicePrivacy } from "../lib/site/load-device-privacy.ts";
 import { byId, hide, setBusy, withBusy, show, status } from "../lib/site/dom.ts";
 import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
@@ -34,6 +35,7 @@ import { showGuestEmailStep, signAsGuest } from "./sign/guest.ts";
 import { scrambleSealingExample } from "./sign/sealing-example.ts";
 
 loadDevicePrivacy();
+makeCodesCopyable();
 scrambleSealingExample();
 // Signatures waiting for the anonymity floor go when it is met.
 

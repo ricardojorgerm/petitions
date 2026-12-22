@@ -3,6 +3,7 @@
 
 /** Private checkpoints, task steps and atomic author-signature publication. */
 import { addDays } from "@petitions/core/dates";
+import { makeCodesCopyable } from "../lib/account/recovery-code.ts";
 import { loadDevicePrivacy } from "../lib/site/load-device-privacy.ts";
 import { ApiError, errorMessage, get, PageNotice } from "../lib/site/api.ts";
 import { byId, isPlainClick, show, status, withBusy, focusSection } from "../lib/site/dom.ts";
@@ -53,6 +54,7 @@ setInterval(() => {
   if (editor.savedAt && minutes >= 1) byId("draft-status").textContent = t.t("create.draftSavedAgo", { minutes });
 }, 30_000);
 document.addEventListener("identity-extension:ready", () => renderProfileStep());
+makeCodesCopyable();
 byId("author-name").addEventListener("input", () => {
   const handle = byId<HTMLInputElement>("author-handle");
   if (!handle.dataset["edited"]) handle.value = slugify(value("author-name")).slice(0, 40);

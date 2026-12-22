@@ -154,7 +154,7 @@ test.describe.serial("an instance moved to another domain", () => {
     const { code } = (await hook(admin.page, "admin-code")) as { code: string };
     await useRecoveryCode(admin.page, code);
     await admin.page.getByRole("button", { name: copy("admin.setup.button") }).click();
-    await expect(admin.page.locator("#admin .recovery-code")).toHaveText(/^[A-Z2-7]{4}-/);
+    await expect(admin.page.locator("#admin-recovery-code")).toHaveText(/^[A-Z2-7]{4}-/);
     await admin.page.goto("/conta");
     await expect(admin.page.locator("#admin-panel-queue")).toContainText("Petição para ocultar");
   });

@@ -4,6 +4,7 @@
 /** The signing page (steps revealed in turn by the page module) and the withdrawal page. */
 import { documentText, textLocaleFor, type PetitionDocument, type Translator } from "@petitions/core";
 import { html, type SafeHtml, addressedTo, boldLead, fieldInputs, icon } from "@petitions/rendering";
+import { recoveryCode } from "./recovery-code.ts";
 import { stepBars } from "./steps.ts";
 import { privacyAside, statusRegion } from "./layout.ts";
 import { sealingExample } from "./sealing-example.ts";
@@ -74,7 +75,7 @@ function recoveryBox(t: Translator): SafeHtml {
   return html`<section id="recovery-box" class="card hidden" aria-labelledby="recovery-title">
     <h2 id="recovery-title">${t.t("recovery.title")}</h2>
     <p>${t.t("recovery.saveAccount")}</p>
-    <p class="recovery-code" id="recovery-code"></p>
+    ${recoveryCode(t, "recovery-code")}
     <p class="notice warn hidden" id="recovery-no-prf">${t.t("auth.noPrf")}</p>
   </section>`;
 }
@@ -340,7 +341,7 @@ export function confirmView(t: Translator, received: SafeHtml | "" = "", steps =
       <details class="disclosure hidden" id="guest-code">
         <summary>${t.t("confirm.guest.code")}</summary>
         <p>${t.t("confirm.guest.code.body")}</p>
-        <p class="recovery-code" id="guest-code-value"></p>
+        ${recoveryCode(t, "guest-code-value")}
       </details>
       <section id="guest-account" class="card hidden" aria-labelledby="guest-account-title">
         <h2 id="guest-account-title">${t.t("confirm.guest.account")}</h2>

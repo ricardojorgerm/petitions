@@ -6,6 +6,7 @@
  * My details (saved details and the public profile, shown and edited on request) and Security (passkeys, recovery
  * code, sync, delete everything).
  */
+import { makeCodesCopyable } from "../lib/account/recovery-code.ts";
 import { signalAccount } from "../lib/account/webauthn.ts";
 import { useAllDeviceTables } from "./all-device-tables.ts";
 import { guardPrivatePage, startPrivacyCleanup } from "../lib/site/retention.ts";
@@ -58,6 +59,7 @@ import { loadPageScript } from "../lib/site/page-script.ts";
 useAllDeviceTables();
 guardPrivatePage();
 startPrivacyCleanup();
+makeCodesCopyable();
 
 function showRecovery(code: string): void {
   location.hash = "recovery";

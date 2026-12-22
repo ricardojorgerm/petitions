@@ -4,6 +4,7 @@
 /** Private author preparation, editor, review and final signature. */
 import { languageName, SLUG_PATTERN, type FieldDefinition, type Translator } from "@petitions/core";
 import { fieldInputs, fieldLabelText, icon, html, raw, type SafeHtml } from "@petitions/rendering";
+import { recoveryCode } from "./recovery-code.ts";
 import { statusRegion } from "./layout.ts";
 import { stepBars, type StepBars } from "./steps.ts";
 interface CreateViewInput {
@@ -50,7 +51,7 @@ export function createView(t: Translator, input: CreateViewInput): SafeHtml {
         </div>
         <div id="recovery-box" class="hidden">
           <p>${t.t("recovery.saveAccount")}</p>
-          <p class="recovery-code" id="recovery-code"></p>
+          ${recoveryCode(t, "recovery-code")}
           <label class="check"><input type="checkbox" id="recovery-saved" />${t.t("recovery.saved")}</label>
         </div>
         <button type="button" id="begin" disabled>${t.t("create.begin")}</button>
@@ -312,7 +313,7 @@ export function createView(t: Translator, input: CreateViewInput): SafeHtml {
             </p>
             <div id="reminder-recovery-box" class="hidden">
               <p>${t.t("recovery.saveAccount")}</p>
-              <p class="recovery-code" id="reminder-recovery-code"></p>
+              ${recoveryCode(t, "reminder-recovery-code")}
             </div>
           </details>
         </section>

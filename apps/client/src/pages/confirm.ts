@@ -7,6 +7,7 @@
  */
 import { plural } from "@petitions/core/i18n";
 import { receivedPresentation, renderSigningProgress } from "@petitions/rendering";
+import { makeCodesCopyable } from "../lib/account/recovery-code.ts";
 import { loadPageScript } from "../lib/site/page-script.ts";
 import type { GuestAdoption } from "./guest-adopt.ts";
 import { loadDevicePrivacy } from "../lib/site/load-device-privacy.ts";
@@ -29,6 +30,7 @@ import { confirmMember, type MemberConfirmation } from "../lib/signing/member-co
 
 const { data, t } = readPageData<BasePageData>();
 loadDevicePrivacy();
+makeCodesCopyable();
 const confirmationLink = confirmationFromFragment(location.hash);
 const guestConfirmationLink = guestLinkFromFragment(location.hash);
 history.replaceState(null, "", location.pathname); // No credential in history, even on a failed attempt.
