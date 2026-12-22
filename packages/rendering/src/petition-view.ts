@@ -237,14 +237,6 @@ export function petitionView(
       <h1 lang="${language}">${text.title}</h1>
       <div class="petition-facts">
         <p class="fact">${addressedTo(t, document)}</p>
-        <p class="fact">
-          <span class="muted">${t.t("petition.createdBy")}</span>
-          <span
-            ><strong>${identityName(displayIdentity.name)}</strong>
-            ${verified ? html`<span class="badge badge-verified">${icon("check")} ${t.t("author.verified")}</span>` : ""}</span
-          >
-        </p>
-        ${verified ? "" : html`<p class="small muted">${icon("info")} ${t.t("author.unverified.help")}</p>`}
       </div>
       ${
         noTextInSiteLanguage
@@ -255,7 +247,19 @@ export function petitionView(
           : ""
       }
     </header>
-    <p class="petition-summary" lang="${language}">${text.summary}</p>
+    <div class="petition-summary">
+      <p lang="${language}">${text.summary}</p>
+      <div class="petition-facts">
+        <p class="fact">
+          <span class="muted">${t.t("petition.createdBy")}</span>
+          <span
+            ><strong>${identityName(displayIdentity.name)}</strong>
+            ${verified ? html`<span class="badge badge-verified">${icon("check")} ${t.t("author.verified")}</span>` : ""}</span
+          >
+        </p>
+        ${verified ? "" : html`<p class="small muted">${icon("info")} ${t.t("author.unverified.help")}</p>`}
+      </div>
+    </div>
     <aside class="petition-sidebar">
       <section class="petition-info" aria-label="${t.t("petition.support")}">
         <div class="support-count">

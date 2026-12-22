@@ -1883,9 +1883,12 @@ td {
 }
 
 /* Explicit reading regions, action groups and task navigation. */
-.petition-summary {
+.petition-summary > p {
+  margin: 0;
   font-size: var(--text-lg);
   line-height: 1.55;
+}
+.petition-summary {
   /* No margin below: in the wide grid it would add to the request's own and leave a hole above its rule. */
   margin: var(--space-4) 0 0;
 }

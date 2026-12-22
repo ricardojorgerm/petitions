@@ -46,21 +46,23 @@ const words = (page: string, start: string, end: string) =>
     .replace(/<svg.*?<\/svg>|<[^>]*>/gs, " ")
     .replace(/\s+/g, " ")
     .trim();
-const header = (page: string) => words(page, "<h1", "</header>");
+const header = (page: string) => words(page, "<h1", "<aside");
 const sidePanel = (page: string) => words(page, "<aside", "</aside>");
 
 describe("the petition page's header", () => {
-  it("names the recipient and the author under the title, and says the author was not checked", () => {
+  it("names the recipient under the title and the author after the summary, and says the author was not checked", () => {
     const page = petitionView(en, model()).value;
     expect(header(page)).toBe(
-      "More trees To: City Council By: Example Author The site has not checked who wrote this petition.",
+      "More trees To: City Council More shade in the neighbourhood. By: Example Author The site has not checked who wrote this petition.",
     );
     expect(sidePanel(page)).not.toContain("Example Author");
   });
 
   it("marks a verified author as verified, with no warning", () => {
     const page = petitionView(en, model({ name: "Example Association", status: "verified" })).value;
-    expect(header(page)).toBe("More trees To: City Council By: Example Association Verified");
+    expect(header(page)).toBe(
+      "More trees To: City Council More shade in the neighbourhood. By: Example Association Verified",
+    );
   });
 });
 
