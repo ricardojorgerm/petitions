@@ -907,7 +907,7 @@
   "admin.limits.saved": "Limits saved.",
   "admin.limits.history": "{day} · accounts per day {accounts} · petitions per day {publications}",
   "moderation.reason.hate": "It stirs up hate, discrimination or violence against people or groups because of who they are, or promotes fascism, racism or homophobia (Terms and privacy, “What the site agrees to publish”: hate).",
-  "moderation.reason.spam": "It is advertising, tries to sell something, repeats another petition or makes no real request (Terms and privacy, “What the site agrees to publish”: spam).",
+  "moderation.reason.spam": "It is advertising, tries to sell something, repeats another petition or raises no real matter, such as tests, stray phrases or jokes without a point (Terms and privacy, “What the site agrees to publish”: spam).",
   "moderation.reason.personal-data": "It shows someone's personal details without need (Terms and privacy, “What the site agrees to publish”: personal details).",
   "moderation.reason.illegal": "The content appears illegal, or the petition misleads people or has a malicious purpose (Terms and privacy, “What the site agrees to publish”: illegal or misleading content).",
   "moderation.reason.under-review": "The site is reviewing the petition before deciding (Terms and privacy, “What the site agrees to publish”: review).",

@@ -907,7 +907,7 @@
   "admin.limits.saved": "nanpa lawa li awen.",
   "admin.limits.history": "{day} · lipu jan lon tenpo suno {accounts} · lipu wile lon tenpo suno {publications}",
   "moderation.reason.hate": "ona li pana e pilin ike, e utala, e ike tawa jan anu kulupu tan ni: ona li seme. ona li sewi e nasin lawa ike pi jan wan taso, li sewi e ike tawa kule jan, li sewi e ike tawa olin jan (lawa pi lipu ni, “lipu ni li pana e seme”: pilin ike utala).",
-  "moderation.reason.spam": "ona li esun, li wile esun e ijo, li sama lipu wile ante, li jo ala e wile lon (lawa en len, “lipu ni li pana e seme”: lipu jaki).",
+  "moderation.reason.spam": "ona li esun, li wile esun e ijo, li sama lipu wile ante, li toki ala e ijo lon, sama ni: toki pi lukin taso, toki nasa, toki musi pi kon ala (lawa en len, “lipu ni li pana e seme”: lipu jaki).",
   "moderation.reason.personal-data": "ona li pana e sona pi jan ante lon wile ala (lawa en len, “lipu ni li pana e seme”: sona jan).",
   "moderation.reason.illegal": "ijo li ike tawa lawa, anu lipu wile li toki lon ala tawa jan anu li wile ike (lawa en len, “lipu ni li pana e seme”: ike tawa lawa anu toki lon ala).",
   "moderation.reason.under-review": "lipu ni li lukin e lipu wile. ni li pini la ona li toki e wile (lawa en len, “lipu ni li pana e seme”: lukin).",

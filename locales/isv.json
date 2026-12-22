@@ -907,7 +907,7 @@
   "admin.limits.saved": "Limity hranjene.",
   "admin.limits.history": "{day} · računy na denj {accounts} · peticije na denj {publications}",
   "moderation.reason.hate": "Podžigaje nenavist, diskriminaciju ili nasilje protiv ljudij ili grup zaradi togo, kto sut, ili podpiraje fašizm, rasizm ili homofobiju (Uslovija i privatnost, “Čto sajt soglašaje se publikovati”: nenavist).",
-  "moderation.reason.spam": "Jest reklama, poskušaje něčto prodati, povtarjaje drugu peticiju ili ne dělaje istinny zapros (Uslovija i privatnost, “Čto sajt soglašaje se publikovati”: spam).",
+  "moderation.reason.spam": "Jest reklama, poskušaje něčto prodati, povtarjaje drugu peticiju ili ne podnosi nijedno istinno pytanje, kako testy, slučajne frazy ili šutky bez smysla (Uslovija i privatnost, “Čto sajt soglašaje se publikovati”: spam).",
   "moderation.reason.personal-data": "Pokazuje něčije lične dane bez potrěby (Uslovija i privatnost, “Čto sajt soglašaje se publikovati”: lične dane).",
   "moderation.reason.illegal": "Sodržanje izgleda nezakonno, ili peticija zavodi ljudi ili imaje zlu cělj (Uslovija i privatnost, “Čto sajt soglašaje se publikovati”: nezakonno ili zavodječe sodržanje).",
   "moderation.reason.under-review": "Sajt prověrjaje peticiju prěd rěšenjem (Uslovija i privatnost, “Čto sajt soglašaje se publikovati”: prověrka).",
