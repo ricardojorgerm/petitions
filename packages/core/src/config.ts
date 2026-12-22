@@ -115,6 +115,8 @@ export const siteConfigSchema = z
       /** A small decorative SVG in the background of pages: beside the home page's search, and above the footer. */
       skyImage: z.string().min(1).optional(),
       skyImageDark: z.string().min(1).optional(),
+      /** The wide card (an SVG, 1200 by 630) of links to pages that are not a petition's. */
+      siteCard: z.string().min(1).optional(),
       /** An SVG mark simple enough for small sizes: the tab's icon and the icons up to 64 pixels come from it. */
       icon: z.string().min(1).optional(),
       /** The icon's SVG for the dark theme, where one of the site's own texts shows it. */

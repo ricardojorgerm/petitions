@@ -221,11 +221,19 @@ ${
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="${input.social.imageAlt ?? fitTitle(input.social.title, 60)}" />
-        <meta property="og:image" content="${input.social.image.replace("/preview.png", "/preview-square.png")}" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="1200" />
-        <meta property="og:image:alt" content="${input.social.imageAlt ?? fitTitle(input.social.title, 60)}" />
+        ${
+          // A petition's card has a square one beside it.
+          input.social.image.includes("/preview.png")
+            ? html`<meta
+                  property="og:image"
+                  content="${input.social.image.replace("/preview.png", "/preview-square.png")}"
+                />
+                <meta property="og:image:type" content="image/png" />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="1200" />
+                <meta property="og:image:alt" content="${input.social.imageAlt ?? fitTitle(input.social.title, 60)}" />`
+            : ""
+        }
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image:alt" content="${input.social.imageAlt ?? fitTitle(input.social.title, 60)}" />`
     : ""

@@ -26,6 +26,11 @@ export function pageRoutes(dependencies: ServerDependencies): Hono<AppEnvironmen
   const app = new Hono<AppEnvironment>();
   const kit = createPageKit(pageDependencies);
 
+  // Other sites may show the card.
+  app.use("/site-card.png", async (c, next) => {
+    await next();
+    c.header("cross-origin-resource-policy", "cross-origin");
+  });
   // The site's own colours and name font travel as a tiny same-origin stylesheet: the CSP (style-src 'self') refuses
   // inline styles. They are the same for every page; a petition's theme only tints its support panel.
   // The operator's images and fonts are served beside it, under the site's own security headers.

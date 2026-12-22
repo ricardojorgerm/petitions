@@ -68,6 +68,8 @@ const config: SiteConfigInput = {
     // An illustration (SVG) on the wide card and on the square one (unset, the wide card's).
     // cardImage: "card.svg",
     // squareCardImage: "square-card.svg",
+    // The whole card (SVG, 1200 × 630, its text as outlines) for links to the home page and others with no petition.
+    // siteCard: "site-card.svg",
     // False leaves a part off share cards and the flyer: the signature count and its bar, the closing date, the author.
     // cardShows: { count: false, deadline: false, author: false },
     // The corners of buttons, fields, boxes and cards, in pixels (0 to 16).

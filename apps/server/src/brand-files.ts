@@ -79,6 +79,7 @@ export interface BrandFiles extends Partial<Record<ImageSetting, BrandImage>> {
 const PNG_HEIGHT = 256;
 /** A card's illustration is drawn up to 480 pixels high, the received image's still 256 wide on screens of two pixels a point. */
 const LARGE_PNG_HEIGHT = 512;
+const SITE_CARD = { width: 1200, height: 630 };
 /** The height an image's pixels are measured at. */
 const PIXELS_HEIGHT = 48;
 /** The title sizes of a card over a strip, under its own: three lines down to the smallest text. */
@@ -108,6 +109,7 @@ const IMAGES = {
   ) as Record<Paired | `${Paired}Dark`, string>),
   cardImage: "card",
   squareCardImage: "square-card",
+  siteCard: "site-card",
 };
 type ImageSetting = keyof typeof IMAGES;
 const IMAGE_SETTINGS = Object.keys(IMAGES) as ImageSetting[];
@@ -115,7 +117,7 @@ const CARD_IMAGES = ["cardImage", "squareCardImage"] as const;
 /** The images pages show, as SVG, and those drawings take, as PNG: a received image's is its still. */
 const SHOWN = IMAGE_SETTINGS.filter((one) => one.replace("Dark", "") in PAIRS);
 const STILL = ["receivedImage", "receivedImageDark"] as const;
-const DRAWN = [...BRAND_PICTURES, ...CARD_IMAGES, ...STILL] as const;
+const DRAWN = [...BRAND_PICTURES, ...CARD_IMAGES, ...STILL, "siteCard"] as const;
 const LARGE: readonly ImageSetting[] = [...CARD_IMAGES, ...STILL];
 const CARD_SETTINGS = ["cardTones", "cardTone", "footerImage", ...CARD_IMAGES] as const;
 type OtherSetting =
@@ -159,13 +161,15 @@ export function readBrandFiles(
   const read = (setting: string, path: string) => readConfigFile(setting, directory, path);
   const image = (setting: ImageSetting, path: string): BrandImage => {
     const svg = read(setting, path);
-    const height = LARGE.includes(setting) ? LARGE_PNG_HEIGHT : PNG_HEIGHT;
+    const height = setting === "siteCard" ? SITE_CARD.height : LARGE.includes(setting) ? LARGE_PNG_HEIGHT : PNG_HEIGHT;
     let drawn: Resvg;
     try {
       drawn = new Resvg(svg, { fitTo: { mode: "height", value: height } });
     } catch (error) {
       throw new Error(`site.${setting}: ${path} is not an SVG image`, { cause: error });
     }
+    if (setting === "siteCard" && drawn.width / drawn.height !== SITE_CARD.width / SITE_CARD.height)
+      throw new Error(`site.siteCard: ${path} must be ${SITE_CARD.width} by ${SITE_CARD.height}`);
     const pixels = new Resvg(svg, { fitTo: { mode: "height", value: PIXELS_HEIGHT } }).render().pixels;
     return { svg, png: drawn.render().asPng(), aspect: drawn.width / drawn.height, pixels };
   };

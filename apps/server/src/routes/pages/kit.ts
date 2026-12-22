@@ -61,6 +61,7 @@ export function createPageKit(dependencies: ServerDependencies) {
   /** A language's messages that hold the site's small image. */
   const iconTexts = (locale: string) => ({ image: textIcon, marked: dependencies.text[locale]?.marked ?? {} });
   const css = brandCss(brand, drawn, config.site, pageBrand.skyImage) || undefined;
+  const siteCard = brand.siteCard && `${config.site.origin}${brandFile("site-card.png")}`;
   const steps = stepBars(config.site.stepStyle);
   // Addressed by its hash, like the main stylesheet: a browser holding last hour's copy under the same
   // address would fail the integrity check after the colours change, and show none.
@@ -126,7 +127,17 @@ export function createPageKit(dependencies: ServerDependencies) {
       themeScript: dependencies.assets.entries["theme"],
       data: options.data,
       ...(options.description ? { description: options.description } : {}),
-      ...(options.social ? { social: options.social } : {}),
+      ...(options.social
+        ? { social: options.social }
+        : siteCard && {
+            social: {
+              url: config.site.origin + new URL(options.currentUrl ?? c.req.url).pathname,
+              image: siteCard,
+              imageAlt: t.t("site.name"),
+              title: options.explorePage ? t.t("site.tagline") : title,
+              description: options.description ?? t.t("meta.description"),
+            },
+          }),
       brandStylesheet,
       brand: pageBrand,
       iconTexts: iconTexts(t.locale),
