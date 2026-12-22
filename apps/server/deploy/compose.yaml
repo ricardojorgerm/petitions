@@ -1,0 +1,198 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+name: petitions
+# A scratch node is `app` together with `journal`, the Valkey only it connects to. A second node is the commented
+# pair `app-2` and `journal-2` below (README, "Nodes joining and leaving").
+services:
+  app: &app
+    build:
+      context: ../../..
+      dockerfile: apps/server/deploy/Dockerfile
+      args:
+        TREE_DEPTH: ${TREE_DEPTH:-24}
+        CONFIG: ${BUILD_CONFIG:-config/site.example.ts}
+        PETITIONS_RELEASE: ${PETITIONS_RELEASE:-unknown}
+    restart: unless-stopped
+    environment: &app-environment
+      DATABASE_URL: ${MAIN_DATABASE_URL:?Set MAIN_DATABASE_URL in the deployment environment}
+      SCRATCH_VALKEY_URL: valkey://node:${SCRATCH_VALKEY_PASSWORD:?Set SCRATCH_VALKEY_PASSWORD}@journal:6379
+      # Where the other nodes reach this one: its name on the `nodes` network. The link is not published.
+      SCRATCH_NODE_ADDRESS: node-1:3001
+      SCRATCH_COPIES: ${SCRATCH_COPIES:-}
+      SERVER_SECRET: ${SERVER_SECRET:?Set SERVER_SECRET}
+      SMTP_URL: ${SMTP_URL:?Set SMTP_URL}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM}
+      CONFIG: config/site.ts
+      TRUST_PROXY: "1"
+      PUBLIC_DATABASE_URL: ${PUBLIC_DATABASE_URL:-}
+      # Per server: servers x (main + public) must stay under main's max_connections.
+      MAIN_POOL_MAX: ${MAIN_POOL_MAX:-10}
+      PUBLIC_POOL_MAX: ${PUBLIC_POOL_MAX:-10}
+      SHUTDOWN_GRACE_SECONDS: "25"
+      # Docker reports unhealthy containers but only restarts a process that exits.
+      RESTART_ON_INTAKE_FAILURE: "1"
+      # The shared lists' store, `lists` below (README, "Shared lists"); empty, the site shares no list.
+      LIST_STORAGE_URL: ${LIST_STORAGE_URL:-}
+    stop_grace_period: 90s
+    volumes:
+      - ${SITE_CONFIG:?Set SITE_CONFIG to an absolute config file path}:/app/config/site.ts:ro
+    depends_on:
+      journal:
+        condition: service_healthy
+    networks:
+      edge:
+      main:
+      journal:
+      lists:
+      nodes: { aliases: [node-1] }
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  journal: &journal
+    image: valkey/valkey:9.2.1@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
+    restart: unless-stopped
+    # Every write synced before Valkey answers, nothing else on disk (no snapshot, no times in the log), never an
+    # eviction, no copies of its own. Without a password a client may only ping (the health check); the node's user
+    # may run the commands the journal sends and no other.
+    command:
+      - valkey-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - always
+      - --save
+      - ""
+      - --aof-timestamp-enabled
+      - "no"
+      - --maxmemory-policy
+      - noeviction
+      - --protected-mode
+      - "no"
+      - --user
+      - default
+      - "on"
+      - nopass
+      - -@all
+      - +ping
+      - --user
+      - node
+      - "on"
+      - ">${SCRATCH_VALKEY_PASSWORD:?Set SCRATCH_VALKEY_PASSWORD}"
+      - ~*
+      - -@all
+      - +config|get
+      - +info
+      - +keys
+      - +lrange
+      - +rpush
+      - +del
+      - +bgrewriteaof
+      - +set
+      - +get
+    volumes:
+      - journal:/data
+    healthcheck:
+      test: [CMD, valkey-cli, ping]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Only its node's app is on its network.
+    networks: [journal]
+    user: "999:999"
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  # A second node: uncomment `app-2` and `journal-2`, the `journal-2` volume and the `journal-2` network, and set
+  # SCRATCH_COPIES=2 to keep every acknowledged write on both journals. The proxy finds it by its alias `app`.
+  # app-2:
+  #   <<: *app
+  #   environment:
+  #     <<: *app-environment
+  #     SCRATCH_VALKEY_URL: valkey://node:${SCRATCH_VALKEY_PASSWORD}@journal-2:6379
+  #     SCRATCH_NODE_ADDRESS: node-2:3001
+  #   depends_on:
+  #     journal-2: { condition: service_healthy }
+  #   networks:
+  #     edge: { aliases: [app] }
+  #     main:
+  #     journal-2:
+  #     lists:
+  #     nodes: { aliases: [node-2] }
+  # journal-2:
+  #   <<: *journal
+  #   volumes:
+  #     - journal-2:/data
+  #   networks: [journal-2]
+  main:
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    profiles: [local-main]
+    restart: unless-stopped
+    environment:
+      POSTGRES_INITDB_ARGS: --data-checksums
+      POSTGRES_DB: petitions
+      POSTGRES_USER: petitions
+      POSTGRES_PASSWORD: ${MAIN_DB_PASSWORD:?Set MAIN_DB_PASSWORD}
+    command:
+      [postgres, -c, log_statement=none, -c, log_min_error_statement=fatal, -c, log_parameter_max_length_on_error=0]
+    volumes:
+      - main:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U petitions -d petitions"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [main]
+    security_opt: [no-new-privileges:true]
+  # The shared lists' store, started with `--profile lists`. Only the app reaches it; it holds locked files only.
+  lists:
+    image: dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013
+    profiles: [lists]
+    restart: unless-stopped
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:-}
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - lists_meta:/var/lib/garage/meta
+      - lists_data:/var/lib/garage/data
+    networks: [lists]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  proxy:
+    image: caddy:2@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+    restart: unless-stopped
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set SITE_HOST to the public hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile.container:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+    depends_on: [app]
+    # The one capability a web server needs: the two low ports.
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+volumes:
+  main:
+  journal:
+  # journal-2:
+  lists_meta:
+  lists_data:
+  caddy_data:
+  caddy_config:
+networks:
+  edge:
+  main:
+  journal:
+    internal: true
+  # journal-2:
+  #   internal: true
+  lists:
+    internal: true
+  # The link between the app servers; nothing else is on it.
+  nodes:
+    internal: true

@@ -1,0 +1,20 @@
+{
+  "form": "informal",
+  "draft": {
+    "locale": "pt-PT",
+    "title": "Abaixo-assinado pela manutenção do jardim do bairro",
+    "summary": "Mostramos à junta de freguesia que queremos manter o jardim.",
+    "sections": [
+      {
+        "id": "texto",
+        "title": "Texto",
+        "body": "Queremos manter o jardim como espaço verde."
+      }
+    ],
+    "recipient": { "name": "Junta de Freguesia de Arroios" },
+    "fieldIds": ["fullName"],
+    "adhesionDays": 0
+  },
+  "milestones": [],
+  "requiredFieldIds": ["fullName"]
+}

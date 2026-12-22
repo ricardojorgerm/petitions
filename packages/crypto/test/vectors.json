@@ -1,0 +1,21 @@
+{
+  "label": "petitions/x/v2",
+  "prfSalt": "58ebf3fe6c587b19395d8850c8e15b32bd23bfbc20aed17208b879cbf45092b9",
+  "accountId": "aU1u2S2mgOjFyca-hgHfjeymFvkB2jNF9kwu6YCw5kU",
+  "versionHash": "ece441303e5e975e44cac47118f8475e59e03ea539b28f9239cc36bce4d2a94b",
+  "undertakingHash": "a7805383734e1fd93639f7be26e0677af7ddcb4b38cc10726c714363933cd11f",
+  "publish": "6d0e284ddec416b33ea7d798b8609eb0a6e2b5d76fd93fd5c0e306629e2b622e",
+  "token": "e00c1f44c15c5e3e4894f449993e3c57419661c8621ad5f6547f24edcd21ab55",
+  "admission": "8efddeb26fe9f4914ab4f3951a44baef297fdb17a3b558d6ba6374dc9fb27c45",
+  "scope": "167f733f481646cd2fcdda660fb64c6367ca27edf17c5967fb2663e8efc4c198",
+  "message": "1bdedb86e67c8eea0cd5f315d7c0694bbbbbad88c4ef0a3ada8cc45e29bef574",
+  "withdraw": "c3ce84b6beeeab847e3ad8794ef5edee306d4336d9da7c928d668786ea5a92cf",
+  "guestWithdraw": "35c49f162981d36ed14d5b326aa2ab8f35afb928a72ecfa497bb86bc52e5c582",
+  "export": "3e68650ad596e28d3756470487088213c7bd61d7d46086c9558d37cfbd590d9d",
+  "lifecycle": "628acf47fa205efdfe3b477ad6c090ec667fc0302c2cc89008a6b16a08c476b1",
+  "reviewed": "c2f91980e13ec0a70062cc72b3ffbea8a4a2fcade7bf91a0216cfc1b61f22b01",
+  "login": "5efb69c039d4ce3a1b7b06689a88c0b8e9f6968114ec8f18eeff767514c137c4",
+  "submission": "0dfbe6c0eb8fec50907797da41ea840e3190b18870c0cb0f05d1537f9ae15f9e",
+  "chain": "9e7971a6dd04f56efa52a8e1cbed348fe270ac3c5f04ab596c4eb2172be172fb",
+  "reference": "f8dc b343 08e5 c69f 46a3"
+}

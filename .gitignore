@@ -1,0 +1,30 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+test-results/
+playwright-report/
+apps/server/static/build/
+# A build in progress, or one stopped before it finished (apps/server/src/build/build-output.ts).
+apps/server/static/.build.next-*
+apps/server/static/semaphore/
+*.tsbuildinfo
+
+# Local instance data (demo state, lookup caches); never staged or formatted.
+/data/
+
+# Local hidden directories (caches, temporary archives, worktrees); only .github/ is tracked.
+/.*/
+!/.github/
+
+# Operator settings and private files.
+.env.*
+/config/site.ts
+/private/
+
+# Optional deployment modules and all their supporting files are private by default.
+/plugins/*
+!/plugins/attestation-none/
+.DS_Store

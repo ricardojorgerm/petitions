@@ -1,0 +1,40 @@
+.*
+node_modules
+**/node_modules
+config/site.ts
+data
+**/*.log
+test-results
+playwright-report
+coverage
+apps/server/static/build
+apps/server/static/semaphore
+**/__pycache__
+
+private
+
+# Optional private deployment modules are supplied separately by the operator.
+plugins/*
+!plugins/attestation-none
+
+# Include only the public packages; private adapters are supplied separately. Every project in the public
+# lockfile must be here, or `pnpm install --frozen-lockfile` fails in the image (CI builds it).
+packages/*
+!packages/adapter-postgres
+!packages/adapter-s3
+!packages/adapter-smtp
+!packages/core
+!packages/crypto
+!packages/rendering
+!packages/sealed-forms
+
+# Tests, their fixtures and scratch folders are no part of the image (CI lists the image's files).
+# A project the lockfile installs keeps its package.json, which the install reads.
+**/test
+**/fixtures
+**/*.test.ts
+**/.tmp-*
+tests/e2e/*
+!tests/e2e/package.json
+tests/helpers/*
+!tests/helpers/package.json

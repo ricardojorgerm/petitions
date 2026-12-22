@@ -1,0 +1,35 @@
+{
+  "name": "@petitions/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "exports": {
+    ".": "./src/index.ts",
+    "./archive": "./src/archive.ts",
+    "./brand": "./src/brand.ts",
+    "./bundles": "./src/bundles.ts",
+    "./change-content": "./src/change-content.ts",
+    "./constants": "./src/constants.ts",
+    "./dates": "./src/dates.ts",
+    "./field-model": "./src/field-model.ts",
+    "./goals": "./src/goals.ts",
+    "./i18n": "./src/i18n.ts",
+    "./key-purposes": "./src/key-purposes.ts",
+    "./petition-updates": "./src/petition-updates.ts",
+    "./public-rules": "./src/public-rules.ts",
+    "./region": "./src/region.ts",
+    "./shared-lists": "./src/shared-lists.ts",
+    "./slugs": "./src/slugs.ts",
+    "./statement": "./src/statement.ts",
+    "./transparency": "./src/transparency.ts",
+    "./turns": "./src/turns.ts",
+    "./visibility": "./src/visibility.ts"
+  },
+  "dependencies": {
+    "@petitions/crypto": "workspace:*",
+    "@petitions/sealed-forms": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "sideEffects": false
+}

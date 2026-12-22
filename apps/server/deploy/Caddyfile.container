@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+{
+    admin off
+}
+{$SITE_HOST} {
+    encode zstd gzip
+    # No access logs. Only the proxy can reach the app's HTTP port.
+    reverse_proxy {
+        # Every app server: `app`, and each added node (`app-2`) by its alias `app`; looked up again each minute.
+        dynamic a app 3000
+        # One client address always reaches the same replica, so that replica's in-memory rate limits
+        # see all of the client's requests. Nothing about the client is stored.
+        lb_policy ip_hash
+        lb_try_duration 5s
+        header_up X-Forwarded-For {remote_host}
+        header_down -Server
+    }
+    # A failed request is otherwise logged at error level with the client's address and the path.
+    handle_errors {
+        respond {err.status_code}
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@petitions/adapter-s3",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@petitions/core": "workspace:*",
+    "aws4fetch": "1.0.20"
+  }
+}

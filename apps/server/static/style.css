@@ -1,0 +1,4005 @@
+/* SPDX-License-Identifier: EUPL-1.2 */
+/* SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors */
+
+/* One stylesheet and inline SVG icons. Tokens on :root, dark theme below. */
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("/static/fonts/LibreCaslonText-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/static/fonts/PublicSans-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02ba, U+02bd-02c5, U+02c7-02cc, U+02ce-02d7, U+02dd-02ff, U+0304, U+0308, U+0329, U+1d00-1dbf, U+1e00-1e9f,
+    U+1ef2-1eff, U+2020, U+20a0-20ab, U+20ad-20c4, U+2113, U+2c60-2c7f, U+a720-a7ff;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/static/fonts/PublicSans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00ff, U+0131, U+0152-0153, U+02bb-02bc, U+02c6, U+02da, U+02dc, U+0304, U+0308, U+0329, U+2000-206f, U+20ac,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+feff, U+fffd;
+}
+:root {
+  --section-gap: var(--space-5);
+  --space-0: 0.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  /* The smallest text reads at 14px. */
+  --text-xs: 0.875rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  /* One type scale: h1 28–36px with the screen, h2 24px, h3 18px, body 16px, secondary text and chips 14px. */
+  --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  /* The home page's display title: larger and tighter than any other page title. */
+  --text-display: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  /* The listing: the leading petition's title and count, and every other entry's title. */
+  --text-feature: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  --text-count: clamp(1.875rem, 1.75rem + 0.4vw, 2rem);
+  --text-entry: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --serif: "Libre Caslon Text", Georgia, serif;
+  --frame-width: 62rem;
+  /* Controls are 46px high: fields, buttons and menu items alike. */
+  --control: 46px;
+  /* Square corners: the controls share the straight lines of the list and its rules. */
+  --radius: 0;
+  --radius-lg: 0;
+  --button-column: 15rem;
+  /* One accent for every primary action, link, focus ring and progress bar on every page: a forest green. */
+  --accent: #355e43;
+  --accent-hover: #294b35;
+  --accent-soft: #e6ecdf;
+  --link: #355e43;
+  --track: #dce2d5;
+  --track-border: #6b7566;
+  --border-strong: #7b8576;
+  /* The firm rule under the list's tabs and the leading petition. */
+  --rule-strong: #a0a895;
+  --ok: #2f6a37;
+  --ok-soft: #e3eedf;
+  --warn: #8a5d00;
+  --warn-soft: #f7f0d6;
+  --error: #b42318;
+  --error-soft: #fbeae6;
+  --text: #2c302a;
+  --muted: #575d52;
+  /*
+   * Two grounds: warm paper for reading, pale sage (--tone) for the header, footer, tab bar and panels, which are
+   * tinted, never outlined or shadowed. Fields sit on --surface.
+   */
+  --page: #f8f7f2;
+  --surface: #fffefb;
+  --surface-2: #dfe5d7;
+  --tone: #e9eee4;
+  /* A box inside a tinted panel: whichever surface stands furthest from --tone. */
+  --inset: var(--surface);
+  --border: #d6d9ce;
+  --border-card: #c6ccbf;
+  --shadow-hover: 0 4px 12px rgba(44, 48, 42, 0.12);
+  /* The accent in the help drawings: the accent itself here; brighter in the dark theme, apart from the ink. */
+  --mark: var(--accent);
+  --button-text: #ffffff;
+  color-scheme: light dark;
+}
+/*
+ * Dark theme: the same tokens, retuned, not inverted (warm charcoal for reading, a lighter green-grey for panels,
+ * sage actions). Both blocks hold the same values; keep them in step.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #a5bba4;
+    --accent-hover: #c2d0ba;
+    --button-text: #1f291e;
+    --accent-soft: #394532;
+    --mark: #93c497;
+    --link: #b8cbb3;
+    --track: #3c4639;
+    --track-border: #8d9782;
+    --border-strong: #87917d;
+    --rule-strong: #697562;
+    --ok: #a4bda0;
+    --ok-soft: #2c3a2b;
+    --warn: #d2b780;
+    --warn-soft: #3d3525;
+    --error: #ff8f86;
+    --error-soft: #3d2420;
+    --text: #e5e6df;
+    --muted: #b9beb2;
+    --page: #242622;
+    --surface: #2c3129;
+    --surface-2: #3a4236;
+    --tone: #30372e;
+    --inset: var(--surface-2);
+    --border: #485141;
+    --border-card: #596453;
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --accent: #a5bba4;
+  --accent-hover: #c2d0ba;
+  --button-text: #1f291e;
+  --accent-soft: #394532;
+  --mark: #93c497;
+  --link: #b8cbb3;
+  --track: #3c4639;
+  --track-border: #8d9782;
+  --border-strong: #87917d;
+  --rule-strong: #697562;
+  --ok: #a4bda0;
+  --ok-soft: #2c3a2b;
+  --warn: #d2b780;
+  --warn-soft: #3d3525;
+  --error: #ff8f86;
+  --error-soft: #3d2420;
+  --text: #e5e6df;
+  --muted: #b9beb2;
+  --page: #242622;
+  --surface: #2c3129;
+  --surface-2: #3a4236;
+  --tone: #30372e;
+  --inset: var(--surface-2);
+  --border: #485141;
+  --border-card: #596453;
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block-start: var(--header-offset, var(--space-4));
+  font:
+    16px/1.55 "Public Sans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    sans-serif;
+  /* Pairs and numerals: kerning on, lining figures, a touch of air in running text. */
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.005em;
+  -webkit-text-size-adjust: 100%;
+}
+/* The footer sits at the bottom even on short pages, so no blank band opens under it. */
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body > main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+/* Counts, dates and goals line up as they change. */
+time,
+.signature-count,
+.card-count,
+.goal-next,
+.explore-total {
+  font-variant-numeric: tabular-nums;
+}
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* One frame for header, content and footer on every page: the same width and gutter, so every left edge lines up. */
+.frame {
+  display: block;
+  max-width: var(--frame-width);
+  margin: 0 auto;
+  --gutter: var(--space-4);
+  padding: 0 var(--gutter);
+}
+@media (min-width: 23rem) and (max-width: 47.99rem) {
+  .frame {
+    --gutter: var(--space-5);
+  }
+}
+body:not(.page-explore) .page-body > :not(table) {
+  max-width: 46rem;
+}
+/* Running text stays near 75 characters a line, narrower than the cards and controls around it. */
+body:not(.page-explore) .page-body :is(p, ul, ol) {
+  max-width: 40rem;
+}
+main,
+main.frame {
+  padding-bottom: var(--space-7);
+}
+/* Task pages: the content, and beside it on wide screens a short reminder of what the site cannot see. */
+.page-aside {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  background: var(--tone);
+  font-size: var(--text-sm);
+}
+/* The signing page's headings match the aside's, so its two panels read alike. */
+.page-aside h2,
+.signing-layout h2 {
+  font-size: var(--text-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+/* An accent icon or outcome. */
+.page-aside h2 .icon,
+.signing-layout h2 .icon,
+.sign-privacy .icon,
+.update-outcome {
+  color: var(--accent);
+}
+.page-aside p {
+  margin-bottom: 0;
+}
+@media (min-width: 60rem) {
+  .has-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+  .has-aside .page-aside {
+    position: sticky;
+    top: var(--header-offset, var(--space-4));
+  }
+}
+/* The editor brings its own side panel, so the reminder steps aside while it is open. */
+.has-aside:has(#editor:not(.hidden), #live-preview:not(.hidden)) {
+  display: block;
+}
+.has-aside:has(#editor:not(.hidden), #live-preview:not(.hidden)) .page-aside {
+  display: none;
+}
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: var(--space-6) 0 var(--space-3);
+}
+h2 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: var(--space-6) 0 var(--space-2);
+}
+h3 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: var(--space-5) 0 var(--space-1);
+}
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+p,
+ul,
+ol {
+  margin: var(--space-2) 0;
+}
+/* Links: one restrained colour, a thin underline that thickens under the pointer. */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+/* One focus ring everywhere: 2px in the accent, 2px clear of the control. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.site-header {
+  --brand-mark-size: 2rem;
+  --nav-underline-size: 2px;
+  /* The same room above and below the bar, so its content sits on the header's centre line. */
+  padding-block: var(--space-1);
+  border-bottom: 1px solid var(--border);
+  background: var(--tone);
+}
+/* Keep anchors and focused controls clear of the header. Short viewports need the full reading area. */
+@media (min-width: 48rem) and (min-height: 32rem) {
+  :root {
+    --header-offset: calc(var(--header-height, 4rem + var(--space-1) + 1px) + var(--space-4));
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+}
+.header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: 4rem;
+}
+/* The wordmark: a small mark in the accent and the deployment's name. */
+.brand {
+  font-family: var(--serif);
+}
+.site-header .brand,
+.tour .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control);
+  margin-right: auto;
+  /* The name never wraps or shrinks: the menu gives way first. It sits on the same centre line as the
+     menu's text, the language switch and the Create button. */
+  flex: none;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  font-size: var(--text-xl);
+}
+/* The serif's baseline sits lower than the menu's sans at the same line box: lift the name until the two
+   baselines are one line (measured: 1.9px at 20px). */
+.site-header .brand-name {
+  position: relative;
+  inset-block-start: -0.095em;
+}
+/*
+ * The logomark in the header is centred on the wordmark's capitals: the serif's capital height is 0.77em, so its
+ * middle is 0.155em above the line the tile is centred on.
+ */
+.site-header .brand-mark {
+  position: relative;
+  inset-block-start: -0.155em;
+}
+.brand-mark {
+  flex: none;
+  width: var(--brand-mark-size);
+  height: var(--brand-mark-size);
+}
+/* The operator's logo keeps its own proportions. */
+img.brand-mark {
+  width: auto;
+}
+.brand-tile {
+  fill: var(--accent);
+}
+.brand-signing {
+  fill: none;
+  stroke: var(--button-text);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo-banner {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  background: var(--warn-soft);
+  font-size: var(--text-sm);
+}
+.demo-banner .frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.demo-hide {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  color: var(--text);
+  font-weight: 600;
+}
+.primary-nav,
+.header-languages {
+  display: flex;
+  gap: var(--space-1);
+}
+.primary-nav a,
+.header-languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* A menu item under the pointer, in every menu. */
+.primary-nav a:hover,
+.header-languages a:hover,
+.header-search:hover,
+.account-menu a:hover,
+.sort-menu a:hover,
+.tabs a:hover,
+.admin-tabs [role="tab"]:hover {
+  background: var(--surface-2);
+}
+/* Where you are: the accent, with a thin accent underline so it never rests on colour alone. */
+.primary-nav a[aria-current="page"],
+.primary-nav a[aria-current="true"] {
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.header-languages {
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--border);
+}
+.header-languages a {
+  justify-content: center;
+  min-width: var(--control);
+  padding: 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.header-languages a[aria-current="true"] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+/* Create in the header: an outlined button in the accent, so the page's own filled action leads. */
+.site-header .nav-create,
+.site-header .nav-create[aria-current="page"] {
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--link);
+  background: transparent;
+  border-color: var(--accent);
+  font-size: var(--text-sm);
+}
+.site-header .nav-create:hover {
+  color: var(--link);
+  background: var(--accent-soft);
+}
+/* The "+" is only drawn where the word cannot fit (narrow tablets, below). */
+.site-header .nav-create .icon {
+  display: none;
+}
+.nav-create .label-short {
+  display: none;
+}
+/* Search from any page: a search button that leads to the list's search field (home has its own row). */
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control);
+  min-height: var(--control);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+/* Phones and small tablets: the sections move to a tab bar at the foot of the screen (plain links, no script). */
+.tab-bar {
+  display: none;
+}
+@media (max-width: 47.99rem) {
+  :root {
+    --tab-bar-height: 3.75rem;
+  }
+  .primary-nav,
+  .site-header .nav-create {
+    display: none;
+  }
+  .header-languages {
+    border-left: 0;
+  }
+  body {
+    padding-bottom: calc(var(--space-7) + var(--space-4) + env(safe-area-inset-bottom));
+  }
+  .tab-bar {
+    position: fixed;
+    z-index: 25;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 var(--space-2) env(safe-area-inset-bottom);
+    background: var(--tone);
+    border-top: 1px solid var(--border);
+  }
+  .tab-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-0);
+    min-height: var(--tab-bar-height);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  /* Where you are: the label and icon in the text colour and a bold label, against muted neighbours. */
+  .tab-bar a[aria-current="page"],
+  .tab-bar a[aria-current="true"] {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .tab-bar a:hover {
+    background: var(--surface-2);
+  }
+  /* Every tab's icon is the same line icon in the same box, so the four labels share one baseline. */
+  .tab-bar .icon {
+    width: 1.375rem;
+    height: 1.375rem;
+    stroke-width: 1.6px;
+  }
+  /* Writing, signing or reading a petition: no tab bar over the page's own buttons (a petition has its
+     own Sign bar at the foot, so its first screen shows Sign whole). */
+  body:has(.signing-flow, #editor:not(.hidden), #live-preview:not(.hidden), article.petition) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body:has(.signing-flow, #editor:not(.hidden), #live-preview:not(.hidden), article.petition) .tab-bar {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) and (min-height: 32rem) {
+  html:not(:has(.signing-flow, #editor:not(.hidden), #live-preview:not(.hidden), article.petition)) {
+    scroll-padding-block-end: calc(var(--tab-bar-height) + var(--space-4) + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 31.99rem) {
+  body {
+    padding-bottom: 0;
+  }
+  .tab-bar {
+    position: static;
+    box-shadow: none;
+  }
+}
+/* Phones: the language switch moves under the name when they do not fit on one line (four or more languages). */
+@media (max-width: 47.99rem) {
+  .header-bar {
+    flex-wrap: wrap;
+  }
+}
+/* Tablets and small laptops keep the desktop header with a short "Criar" and tighter links. */
+@media (max-width: 64rem) {
+  .nav-create .label-long {
+    display: none;
+  }
+  .nav-create .label-short {
+    display: inline;
+  }
+  .primary-nav a {
+    padding: 0 var(--space-2);
+  }
+  /* Search lives on the list page at this width; the header keeps its room for the sections. */
+  .header-search {
+    display: none;
+  }
+  /* A fourth language (one read from the footer) may not fit beside the sections: the switch and Create wrap. */
+  .header-bar:has(.header-languages > :nth-child(4)) {
+    flex-wrap: wrap;
+  }
+}
+/* Narrow tablets: Create shows its "+" alone (the word stays for screen readers), so the header fits. */
+@media (min-width: 48rem) and (max-width: 56rem) {
+  .header-bar {
+    column-gap: var(--space-2);
+  }
+  .primary-nav a {
+    padding-inline: var(--space-1);
+  }
+  .site-header .nav-create .label-short {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .site-header .nav-create {
+    padding: 0 var(--space-3);
+  }
+  .site-header .nav-create .icon {
+    display: inline;
+  }
+}
+@media (max-width: 30rem) {
+  .site-header .nav-create {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+/* Text language: a quiet labelled row above the title; the current one is bold with a muted underline. */
+.petition-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+.petition-languages-label {
+  color: var(--muted);
+  margin-right: var(--space-1);
+}
+.petition-languages a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  color: var(--muted);
+  text-decoration: none;
+}
+.petition-languages a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.petition-languages a[aria-current="true"] {
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: inset 0 calc(-1 * var(--nav-underline-size)) 0 var(--border-strong);
+}
+[aria-current="true"] {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  background: var(--tone);
+}
+/* The footer as a small site map: three columns, then the appearance switch and the language. */
+.footer-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-4) var(--space-5);
+}
+/* Phones: the tab bar already offers Explore, Create and the account, so the footer leaves them out. */
+@media (max-width: 47.99rem) {
+  .footer-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-take-part {
+    display: none;
+  }
+}
+/* Under the map, one row: the appearance switch and the language, each with its label beside it. */
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.footer-label {
+  color: var(--text);
+  font-weight: 700;
+}
+/* Every enabled language is listed here, so the row wraps on narrow screens. */
+.footer-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+.footer-column h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+/* A link with a full touch target: inline, centred, at least one control high. */
+.footer-links a,
+.footer-languages a,
+.inline-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+}
+/* Footer links: quiet, no underline until pointed at, so the row reads as one list. */
+.footer-links a,
+.footer-languages a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-links a:hover,
+.footer-languages a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: var(--text-sm);
+  letter-spacing: 0.01em;
+}
+/* Secondary text, one look wherever it appears: smaller and grey. */
+.site-footer,
+.chart-dates,
+.author-status,
+.stat-line,
+.trust-line,
+.explore-total,
+.card-count,
+.activity-entry time,
+.chart-axis,
+.sub-label,
+.author-agreement-full,
+.petition-author .author-presenter,
+.petition-sharing label[for="share-url"],
+.goal-steps li,
+.account-values dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.card {
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+  background: var(--tone);
+}
+/* A box's first child has no margin above it: one list for every box, instead of a rule per box. */
+:is(
+    .card,
+    .petition-actions,
+    .account-choices,
+    .account-choices > section,
+    .signing-flow > section,
+    .signing-flow form,
+    .author-agreement-summary,
+    .petition-sharing,
+    .petition-updates,
+    .petition-activity,
+    .completion-share
+  )
+  > :first-child {
+  margin-top: 0;
+}
+/* …and ends flush with it where the box has a fill or a border of its own. */
+:is(.petition-actions, .author-agreement-summary) > :last-child {
+  margin-bottom: 0;
+}
+/* The signing box: what we ask, the privacy promise, one clear action, withdrawal set apart. */
+.sign-privacy {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: var(--text-base);
+}
+.notice {
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0;
+  border: 1px solid transparent;
+  background: var(--tone);
+}
+.notice.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+/*
+ * Errors: a soft panel with a strong left edge and a drawn cross, never colour alone. The cross sits in the left
+ * padding, beside the first line.
+ */
+.notice.error {
+  --cross-size: calc(var(--space-4) + var(--space-1));
+  position: relative;
+  padding-left: calc(var(--space-4) + var(--cross-size) + var(--space-2));
+  color: var(--error);
+  background: var(--error-soft);
+  border-color: var(--error-soft);
+  border-left: 4px solid var(--error);
+}
+/* The cross is two centred bars on a turned disc, so no font can push it off centre. */
+.notice.error::before {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  top: calc(var(--space-3) + (1lh - var(--cross-size)) / 2);
+  width: var(--cross-size);
+  height: var(--cross-size);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--surface), var(--surface)) center / 0.75rem 2px no-repeat,
+    linear-gradient(var(--surface), var(--surface)) center / 2px 0.75rem no-repeat,
+    var(--error);
+  transform: rotate(45deg);
+  /* High-contrast modes drop backgrounds, which would erase the drawing. */
+  forced-color-adjust: none;
+}
+/* Help folded under a passkey error: in the page's own text colour, so the steps read as they do on the help page. */
+.error-help {
+  margin: var(--space-2) 0 0;
+  color: var(--text);
+}
+/* The fold sits under a narrow notice at any screen width, so the stepper always takes the phone layout below. */
+.error-help .help-stepper {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.error-help .help-stepper > button {
+  padding-inline: var(--space-2);
+}
+.error-help .help-stepper .help-dots {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+.error-help .help-links {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: var(--space-5);
+}
+/* Done or confirmed: the ok colour. */
+.ok-text,
+.activity-celebration {
+  color: var(--ok);
+}
+.warn-text {
+  color: var(--warn);
+}
+.error-text {
+  color: var(--error);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: var(--space-4) 0 var(--space-1);
+  padding: 0;
+}
+/* The legend sits inside its box as a heading (floated, so the border never runs through it); the
+   fieldset clears it after its last child, so nothing outside the box ever wraps around it. */
+legend {
+  float: left;
+  width: 100%;
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+legend + * {
+  clear: both;
+}
+.hint {
+  display: block;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+input,
+select,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control);
+}
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--text);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--link);
+}
+/* Selects match the text fields: the same border and height, with a drawn chevron in place of the native one. */
+select {
+  appearance: none;
+  padding-right: var(--space-7);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357606a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: 1rem;
+  text-overflow: ellipsis;
+}
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+/* Placeholders at secondary-text contrast in both themes. */
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+/* A read-only address is something to copy, not to edit: a quiet chip-like field. */
+input[readonly] {
+  border-style: dashed;
+  background: var(--surface-2);
+  color: var(--text);
+}
+/* Dates: the field as wide as a date needs, the picker icon in the text colour. */
+input[type="date"] {
+  max-width: 14rem;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.75;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: var(--space-0) var(--space-3) 0 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+/* Checkboxes drawn to match the fields, still native underneath (keyboard, forms, screen readers). */
+input[type="checkbox"] {
+  appearance: none;
+  border: 2px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+/* Radios drawn the same way: a ring that fills with the accent. */
+input[type="radio"] {
+  appearance: none;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+input[type="radio"]:checked {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 4px var(--surface);
+  background: var(--accent);
+}
+/* The account page names what it offers: signing in when no account is open, the account once one is. */
+.page-body:has(#signed-in.hidden) .title-signed-in,
+.page-body:has(#signed-out.hidden) .title-signed-out {
+  display: none;
+}
+input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / 0.875rem no-repeat;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  font-weight: 400;
+  margin: var(--space-3) 0;
+}
+/* A row of items that wraps, with a small gap. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.row > * {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+button,
+.button {
+  font: inherit;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--button-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover,
+.button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+/* Secondary buttons: a neutral border on the page's ground, the words in the accent. */
+button.secondary,
+.button.secondary {
+  background: transparent;
+  color: var(--link);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+button.secondary:hover,
+.button.secondary:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+.bulk {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
+}
+.bulk > :first-child,
+.bulk > :last-child {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+button.link,
+button.link:hover {
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: start;
+  color: var(--link);
+  text-decoration: underline;
+  padding: var(--space-1) 0;
+  min-height: var(--control);
+  font-weight: 400;
+}
+/* One row per draft: titles wrap in the first column, so every delete button lines up. */
+.draft-list,
+.results,
+.check-list {
+  list-style: none;
+  padding: 0;
+}
+.draft-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--border);
+}
+.draft-list button.link {
+  justify-content: flex-start;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+/* Disabled looks switched off, not like a faded primary; the reason sits above it (.disabled-why). */
+button:disabled,
+button:disabled:hover,
+.help-stepper [aria-disabled="true"],
+.help-stepper [aria-disabled="true"]:hover {
+  background: var(--track);
+  border-color: var(--border-strong);
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+}
+button.link:disabled {
+  background: none;
+}
+/* Working: the button says so with a small spinner (still, under reduced motion). */
+button[aria-busy="true"] {
+  cursor: progress;
+}
+button[aria-busy="true"]::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+/* Above a petition's title: where you are ("Explore petitions / Title") on desktop; phones keep only the way back. */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.crumb-separator {
+  color: var(--muted);
+}
+.breadcrumb .crumb-current {
+  font-weight: 400;
+  text-decoration: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+@media (max-width: 40rem) {
+  .crumb-separator,
+  .crumb-current {
+    display: none;
+  }
+}
+.back-link {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+/* One back link everywhere: an arrow and the place it leads, with room around it for the focus ring. */
+.back-link :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  margin-left: calc(-1 * var(--space-2));
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-link a:hover {
+  text-decoration: underline;
+}
+.petition-report {
+  font-size: var(--text-sm);
+}
+.petition-report a {
+  gap: var(--space-1);
+  color: var(--muted);
+}
+/* Why a button cannot be used yet: above it, at body-text contrast. */
+.disabled-why {
+  display: none;
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+}
+button:disabled:not([aria-busy="true"]) ~ .disabled-why {
+  display: block;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  align-items: center;
+}
+/* Several actions on one thing, in two even columns; one alone keeps its own width. */
+.actions.even:has(> :not(.hidden) ~ :not(.hidden)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  align-items: stretch;
+  max-width: 28rem;
+}
+.actions.even > button {
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+}
+#download-page .icon {
+  margin-inline-end: var(--space-2);
+}
+.search {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.search input {
+  flex: 1;
+}
+.search.explore {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.explore-query {
+  display: grid;
+  flex: 1 1 22rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+/* Search is neutral: the field's border and the text colour, so the petitions' own action keeps the accent. */
+.explore-query button {
+  padding: 0 var(--space-4);
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+/* A shown search's own clear link stands in for the browser's ✕, which would only empty the field. */
+.explore-field {
+  position: relative;
+  display: flex;
+}
+.explore-field input {
+  min-width: 0;
+}
+.explore-field:has(.explore-clear) input {
+  /* Room for the clear link: its padding and the icon. */
+  padding-right: calc(var(--space-6) + var(--space-3));
+}
+.explore-field:has(.explore-clear) input::-webkit-search-cancel-button {
+  display: none;
+}
+.explore-clear {
+  position: absolute;
+  inset-block: 0;
+  right: var(--space-1);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+.explore-clear:hover {
+  color: var(--text);
+}
+.explore-query button:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+@media (max-width: 22rem) {
+  .explore-query {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The help stepper's arrows give way, so a long word never breaks inside its button. */
+  .help-stepper .icon {
+    display: none;
+  }
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0;
+  font-size: var(--text-sm);
+}
+.results li {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+/* The moderation queue: a report as a card, with the petition it is about opening inside it. */
+.results .review-item {
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  background: var(--tone);
+}
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-2);
+}
+.review-details {
+  margin: 0 0 var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--border-strong);
+  overflow-wrap: anywhere;
+}
+.review-inline {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.review-inline[hidden] {
+  display: none;
+}
+.review-inline h4 {
+  margin: var(--space-5) 0 var(--space-2);
+}
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0;
+}
+.facts li {
+  margin: var(--space-0) 0;
+}
+.steps {
+  display: flex;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0;
+  color: var(--muted);
+}
+.steps li {
+  flex: 1 1 0;
+  border-top: 4px solid var(--border);
+  padding-top: var(--space-1);
+  font-size: var(--text-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.steps li[aria-current="step"] {
+  text-decoration: none;
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+/* One accent family: steps done and the current step share the accent; the current one is named in bold. */
+.steps li.done {
+  border-color: var(--accent);
+}
+/* Every bar: a visible track with a border, the value in the accent, full from first paint. */
+progress {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  appearance: none;
+  border: 1px solid var(--track-border);
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+progress::-webkit-progress-bar {
+  background: var(--track);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+/* The goal bar: one clean fill drawn in SVG over a bordered track, a light tick for each goal passed. */
+.meter {
+  display: block;
+  position: relative;
+  height: 0.75rem;
+  border: 1px solid var(--track-border);
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+.meter-small {
+  height: 0.625rem;
+}
+.meter-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.meter-fill {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.meter-tick {
+  stroke: var(--surface);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.milestones .goal-next {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.meter-wrap {
+  display: block;
+}
+/* Under the title: who the petition is to and who wrote it, the names starting in one column. */
+.petition-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+.petition-facts > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.petition-facts > .fact {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-2);
+  border: 1px solid var(--border-card);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+/* Sorting and filtering the list as links: no script, the current choice marked. */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-card);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.filter-chip:hover {
+  border-color: var(--text);
+}
+/* The chosen chip: a drawn tick, a 2px accent edge and the soft accent fill. */
+.filter-chip[aria-current="page"] {
+  gap: var(--space-1);
+  color: var(--accent-hover);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  text-decoration: none;
+}
+.filter-chip[aria-current="page"]::before {
+  content: "";
+  width: 0.35em;
+  height: 0.65em;
+  margin: 0 var(--space-1) var(--space-0) 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+button.danger {
+  color: var(--error);
+  border-color: var(--error);
+}
+button.danger:hover {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
+.passkey-pending.in-flow {
+  position: static;
+  transform: none;
+  width: auto;
+  margin: var(--space-3) 0;
+  box-shadow: none;
+}
+.pulse {
+  margin: 0;
+  color: var(--muted);
+}
+/* Phones: the steps are bars; only the current one is named, on one line ("Step 2 of 3: Account"). */
+@media (max-width: 30rem) {
+  .steps li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .steps li:not([aria-current]) {
+    color: transparent;
+  }
+  .steps li[aria-current] {
+    flex-grow: 4;
+  }
+  .steps li[aria-current] .visually-hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+  .steps li[aria-current] .step-number {
+    display: none;
+  }
+  .signing-flow .actions > button,
+  #editor .actions > button,
+  #begin {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+/* Move and remove a section: small outline buttons, a full tap target each, in one aligned row. */
+.section-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.section-tools button.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.section-tools button.link:hover {
+  border-color: var(--text);
+  background: var(--surface-2);
+}
+.section-tools button.link:disabled {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.activity-summary {
+  margin: var(--space-2) 0;
+  font-weight: 600;
+}
+.chart-ranges {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+.chart-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+}
+.chart-legend-goal {
+  display: inline-block;
+  width: 1rem;
+  border-top: 2px dashed var(--ok);
+}
+.chart-table {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.chart-table table {
+  max-width: 24rem;
+  font-variant-numeric: tabular-nums;
+}
+.chart-goal {
+  stroke: var(--ok);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.chart-today {
+  stroke: var(--track-border);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.activity-chart-day {
+  fill: transparent;
+}
+.activity-chart-day:hover {
+  fill: var(--accent-soft);
+  fill-opacity: 0.6;
+}
+.chart-dates {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+}
+.passkey-pending {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(32rem, calc(100% - 2 * var(--space-4)));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+  font-weight: 600;
+}
+.passkey-pending > span {
+  flex: 1;
+}
+.message-page {
+  padding: var(--space-6) 0;
+}
+.goal-passed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  color: var(--ok);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+}
+.recovery-code:empty {
+  display: none;
+}
+.recovery-code {
+  font-family: ui-monospace, monospace;
+  font-size: var(--text-lg);
+  letter-spacing: 0.08em;
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.preview-banner {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+}
+details {
+  margin: var(--space-3) 0;
+}
+/* Every disclosure opens with the same drawn chevron, turned down when open. */
+summary {
+  cursor: pointer;
+  color: var(--link);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control);
+  padding: var(--space-2) 0;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: "";
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  margin: var(--space-4) 0;
+  background: #fff;
+}
+.hidden,
+[hidden] {
+  display: none !important;
+}
+/*
+ * For screen readers only: labels whose meaning is already given another way (the search icon, the stepper's step
+ * headings, the signer's step bar).
+ */
+.visually-hidden,
+.header-search-label,
+#editor > section[data-step] > h2:first-child,
+.signing-flow .steps {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.controls {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .help-stepper {
+    display: none !important;
+  }
+  /* Every step prints, not only the one the stepper shows. */
+  .help-steps > li {
+    display: list-item !important;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+.field-status {
+  display: block;
+  min-height: 1.25em;
+  margin-top: var(--space-1);
+}
+
+.field-dependent {
+  margin-left: var(--space-6);
+}
+.signature-count {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: var(--space-1) 0;
+}
+/* The count as a large figure, then what it counts towards in a lighter weight. */
+.count-figure {
+  font-size: var(--text-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.count-of {
+  color: var(--muted);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.support-count {
+  min-width: 0;
+}
+.support-count .milestones {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+/* The account's sections as tabs: one row, the current one underlined in the accent. */
+.account-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-4) 0 var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.account-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  margin-bottom: -1px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.account-menu a[aria-current] {
+  border-bottom-color: var(--accent);
+}
+[aria-current="page"],
+[aria-current="step"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+/*
+ * A message area takes no room until it has something to say. It is out of the flow, not `display: none`, so a
+ * screen reader announces it when it first speaks.
+ */
+#editor-errors:empty,
+#done-next:empty,
+#share-sidebar-status:empty,
+.update-share-status:empty {
+  position: absolute;
+  margin: 0;
+}
+#editor-errors {
+  border-left: 3px solid var(--warn);
+  padding-left: var(--space-4);
+}
+
+.support-count .milestones,
+#goals-field {
+  flex-basis: 100%;
+}
+/* A field's error: a drawn cross before the words, so it is never told by colour alone. */
+.field-error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--error);
+  margin: var(--space-1) 0;
+  font-weight: 600;
+}
+.field-error::before {
+  content: "×";
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background: var(--error);
+  color: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.15em;
+  text-align: center;
+}
+/* A place the page scrolls to keeps a little room above it (the header's own room is scroll padding). */
+.section,
+.public-update,
+#step-1-title,
+#step-2-title,
+#step-3-title {
+  scroll-margin-top: var(--space-4);
+}
+/* A checklist: an accent tick, then text that wraps under itself, not under the tick. */
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+/* A list or checkbox icon: accent, lowered to the first line of text. */
+.check-list .icon,
+.save-details > .icon {
+  margin-top: var(--space-1);
+  color: var(--accent);
+}
+
+.author-thanks-text,
+.author-thanks {
+  white-space: pre-wrap;
+}
+
+/* Explicit reading regions, action groups and task navigation. */
+.petition-summary {
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  /* No margin below: in the wide grid it would add to the request's own and leave a hole above its rule. */
+  margin: var(--space-4) 0 0;
+}
+/* The support panel: two boxes, the second only for taking a signature back. */
+.petition-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+.petition-info,
+.withdraw-line {
+  padding: var(--space-4);
+  margin: 0;
+  background: var(--tone);
+}
+.withdraw-line {
+  color: var(--muted);
+  text-align: center;
+}
+.petition-info .signature-count {
+  margin: 0;
+}
+.petition-top-action .button {
+  font-size: var(--text-md);
+}
+/* Phones: one Sign action stays at the foot of the screen once the panel's own button scrolls away. */
+.sign-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin: var(--space-5) calc(-1 * var(--gutter)) 0;
+  padding: var(--space-2) var(--gutter);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 8px rgba(27, 31, 36, 0.08);
+}
+.sign-bar .button {
+  width: 100%;
+}
+.sign-bar.covered {
+  visibility: hidden;
+}
+.petition-dates span {
+  display: inline-block;
+}
+.petition-dates span[aria-hidden] {
+  margin: 0 var(--space-1);
+}
+.count-clock {
+  margin: var(--space-2) 0 0;
+  color: var(--text);
+}
+.petition-author {
+  overflow-wrap: anywhere;
+}
+/* Row folds, one look wherever they appear: a full-width row under a divider, its title in text colour, semibold. */
+.more-row,
+.help-topic,
+.disclosure {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+.disclosure {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+/* Stacked, they share one rule between them. */
+.disclosure + .disclosure {
+  margin-top: 0;
+  border-top: 0;
+}
+:is(.more-row, .help-topic, .disclosure) > summary {
+  color: var(--text);
+  padding: var(--space-3) 0;
+  font-weight: 600;
+}
+:is(.more-row, .help-topic, .disclosure) > summary :is(h2, h3) {
+  display: inline;
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: inherit;
+}
+:is(.more-row, .help-topic, .disclosure)[open] {
+  padding-bottom: var(--space-4);
+}
+:is(.more-row, .help-topic, .disclosure) > :last-child {
+  margin-bottom: 0;
+}
+.more-title {
+  margin: var(--space-6) 0 var(--space-2);
+}
+.author-identity-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+.author-identity-heading .author-name {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.author-name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  color: inherit;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.2em;
+}
+.author-name a:hover {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+.author-status {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.author-identity[data-verification="verified"] .author-status {
+  color: var(--accent);
+  font-weight: 600;
+}
+.author-identity[data-verification="verified"] .author-name {
+  font-size: var(--text-lg);
+}
+.author-identity > p {
+  font-size: var(--text-sm);
+}
+.author-profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  font-size: var(--text-sm);
+}
+.author-responsibility {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.author-identity .author-status-help {
+  margin: 0;
+}
+.petition-text {
+  border-top: 2px solid var(--border);
+  padding-top: var(--space-4);
+  margin-top: var(--space-5);
+}
+.petition-text > section:first-of-type h2 {
+  margin-top: var(--space-3);
+}
+/* The signing page's header: the way back and the heading. It scrolls with the page, with no rule under it. */
+.signing-header {
+  padding: var(--space-3) 0 0;
+}
+@media (max-height: 31.99rem) {
+  .sign-bar {
+    position: static;
+  }
+}
+.signing-header h1 {
+  margin: var(--space-2) 0 var(--space-1);
+}
+.account-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-4);
+}
+.account-choices > * {
+  padding: var(--space-4);
+  background: var(--tone);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+/* The choice most visitors came for leads, marked like the petition's count box. */
+.account-choices > .primary-choice {
+  border-top: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+.account-choices .actions {
+  width: 100%;
+}
+.account-choices .actions > button,
+.account-choices .actions > .button {
+  flex: 1 1 100%;
+}
+.account-choices details {
+  width: 100%;
+}
+.account-entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+.account-entry > button {
+  width: 100%;
+  height: 100%;
+}
+.save-details > span,
+.save-details > .icon {
+  margin-right: var(--space-1);
+}
+@media (max-width: 30rem) {
+  .account-entry {
+    grid-template-columns: 1fr;
+  }
+}
+fieldset {
+  display: flow-root;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: var(--space-3);
+  margin: var(--space-4) 0;
+}
+fieldset::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+/* A field made of parts (an identity document, an area) reads like any other: no box, legend on the labels' edge. */
+fieldset.field {
+  margin: var(--space-4) 0 var(--space-1);
+  padding: 0;
+  border: 0;
+}
+fieldset.field > legend {
+  margin: 0 0 var(--space-1);
+}
+.url,
+.petition-sharing input {
+  overflow-wrap: anywhere;
+}
+.draft-list > .draft-group {
+  display: block;
+  padding: var(--space-4) 0;
+}
+.draft-group > button {
+  font-weight: 600;
+}
+.draft-delete {
+  margin-top: var(--space-2);
+}
+.draft-delete button {
+  font-size: var(--text-sm);
+}
+#review-document {
+  border: 1px solid var(--border);
+  padding: var(--space-4);
+  border-radius: 8px;
+}
+/* Only the skip link shows itself when focused; a hidden heading that takes focus stays hidden. */
+a.visually-hidden:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  width: auto;
+  height: auto;
+  clip: auto;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+}
+
+/* Home: the petitions carry the hierarchy, as an open list separated by fine rules; nothing else is boxed. */
+.explore-tools {
+  margin: var(--space-6) 0 var(--space-5);
+}
+/* The site's promise is the page's headline: above the search on phones, to its left from tablet width. */
+.explore-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.explore-tagline {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.explore-controls .search {
+  margin: 0;
+}
+@media (min-width: 48rem) {
+  .explore-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+  .explore-controls .search {
+    flex: 0 1 27rem;
+  }
+  .explore-tagline {
+    font-size: var(--text-count);
+    max-width: 28rem;
+  }
+}
+/* A search keeps a visible heading: the words searched for and how many petitions were found. */
+.page-explore .explore-results-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+.explore-total {
+  font-weight: 400;
+}
+/* The status tabs and the order share one row over a firm rule. */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.filter-tabs {
+  display: flex;
+  gap: var(--space-5);
+}
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+.filter-tab:hover {
+  color: var(--text);
+  border-bottom-color: var(--border-strong);
+}
+.filter-tab[aria-current="page"] {
+  color: var(--link);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+/* The order: a quiet label, the current choice and a chevron, opening a short menu of links. */
+.sort-menu {
+  position: relative;
+  margin: 0 0 0 auto;
+}
+.sort-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control);
+  padding: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sort-menu summary::before {
+  display: none;
+}
+.sort-menu summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 var(--space-1) var(--space-1);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.sort-label {
+  color: var(--muted);
+  font-weight: 400;
+}
+.sort-menu ul {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  min-width: 14rem;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+.sort-menu a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-4);
+  color: var(--text);
+  text-decoration: none;
+}
+.sort-menu a[aria-current="page"] {
+  color: var(--accent-hover);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+/* Phones: the tabs close up and the order shows its current choice alone (the label stays for screen readers). */
+@media (max-width: 47.99rem) {
+  .explore-tools {
+    margin: var(--space-4) 0 var(--space-3);
+  }
+  .filter-row {
+    column-gap: var(--space-2);
+  }
+  .filter-tabs {
+    gap: var(--space-3);
+  }
+  .sort-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* The listing: one entry a row, the text in its column and the count and action aligned in theirs. */
+.petition-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+/* The whole entry is the link (its title's link covers it); the focus ring goes round the entry. */
+.petition-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--border);
+}
+.petition-card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+/* A petition's title as an entry: in the list, and over its signing form. */
+.petition-card h3,
+.signing-layout h1 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-entry);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  hyphens: manual;
+}
+.card-link {
+  color: var(--text);
+  text-decoration: none;
+}
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.petition-card:hover .card-link,
+.card-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.petition-card .result-summary {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted);
+}
+/* When it closes, or why it cannot be signed: a quiet line, in the warning colour within a week. */
+.card-when {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.card-urgent {
+  color: var(--warn);
+  font-weight: 600;
+}
+.card-blocked {
+  color: var(--error);
+  font-weight: 600;
+}
+/* Phones: the count, then the action at the end of the same row. */
+.card-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.card-count {
+  margin: 0;
+}
+.card-count strong {
+  margin-right: var(--space-1);
+  color: var(--text);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.card-support .meter-wrap,
+.card-recent {
+  flex-basis: 100%;
+}
+.card-recent {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+/* A picture of the action (the entry is the link): underlined words, filled only on the leading petition. */
+.card-sign {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  color: var(--link);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.petition-card:hover .card-sign {
+  text-decoration-thickness: 2px;
+}
+.petition-card .meter {
+  height: 0.25rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--border);
+}
+/* The leading petition: open on phones; from tablet width on the sage ground, set apart by colour, not by a box. */
+.petition-featured {
+  padding: var(--space-6) 0;
+  border-bottom-color: var(--rule-strong);
+}
+.petition-featured h3 {
+  max-width: 36rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-feature);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.petition-featured .result-summary {
+  max-width: 36rem;
+}
+.petition-featured .card-count strong {
+  display: block;
+  margin-right: 0;
+  font-size: var(--text-count);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.petition-featured .card-sign {
+  justify-content: center;
+  min-width: 8.25rem;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--button-text);
+  text-decoration: none;
+}
+.petition-featured:hover .card-sign {
+  background: var(--accent-hover);
+}
+/* Phones: the leading petition's count and action side by side, then its bar and recent signatures. */
+@media (max-width: 47.99rem) {
+  .petition-featured .card-support {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-4);
+  }
+  .petition-featured .card-sign {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .petition-featured .meter-wrap,
+  .petition-featured .card-recent {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 48rem) {
+  .petition-card {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: var(--space-7);
+    align-items: center;
+  }
+  .petition-featured {
+    align-items: start;
+    margin-top: var(--space-5);
+    padding: var(--space-6) var(--space-5);
+    border-bottom: 0;
+    background: var(--tone);
+  }
+  .card-support {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .card-support .meter-wrap,
+  .card-recent {
+    flex-basis: auto;
+    align-self: stretch;
+  }
+}
+.empty-state {
+  margin-top: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  background: var(--tone);
+}
+.empty-state .actions {
+  margin-bottom: 0;
+}
+/* Under the list: the site's figures and how the list is chosen, then the privacy promise. */
+.explore-footnote {
+  margin-top: var(--space-4);
+}
+.stat-line {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.page-explore .explore-explainer {
+  max-width: 72ch;
+  margin: var(--space-1) 0 0;
+}
+.trust-line {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+/* Chips describe; they never look like actions: neutral by default, a colour only for a warning or a win. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-2);
+}
+.chip .icon {
+  width: 1em;
+  height: 1em;
+}
+/* Status tones: the same tone looks the same on a chip, a badge or a notice. */
+.chip-ok,
+.badge-verified {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.notice.warn {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+/* The manage page's status line: the state chip, then its links, spaced apart. */
+.manage-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+/* Daily totals accumulate into a growth ramp, with an arrow at the latest published count. */
+.sparkline {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5;
+}
+.sparkline-area {
+  fill: var(--accent);
+  opacity: 0.1;
+}
+.sparkline-line,
+.sparkline-tip,
+.sparkline-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sparkline-line,
+.sparkline-tip {
+  vector-effect: non-scaling-stroke;
+}
+.sparkline-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+}
+.days-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+/* Phones: links inside running text get a taller hit area (padding on an inline box moves nothing). */
+@media (max-width: 40rem) {
+  main p a,
+  main li a {
+    padding-block: var(--space-1);
+  }
+}
+/* A long address in a chip wraps rather than pushing the page sideways. */
+#review-url {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+/* Small targets made full height: card titles, the wordmark and the demo banner's hide link. Kept after the
+   card link's own rule, which it completes. */
+.card-link,
+.site-header .brand,
+.demo-hide {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+}
+/* Section tabs, one pattern everywhere: one row, the current one underlined and joined to the page below it. */
+.tabs,
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-4) 0 var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.tabs a,
+.admin-tabs [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.tabs a[aria-current="page"],
+.admin-tabs [aria-selected="true"] {
+  text-decoration: none;
+  border-bottom-color: var(--accent);
+}
+/* The review tab's sections: a second, quieter row right under the tabs. */
+.admin-sections {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+}
+.admin-sections [role="tab"] {
+  font-weight: 500;
+}
+.admin-sections [aria-selected="true"] {
+  font-weight: 700;
+}
+
+/* Room between the last help answer and what follows. */
+.help-topic + :not(.help-topic) {
+  margin-top: var(--space-5);
+}
+/* "How a signature works": one numbered list without the page script; with it (.is-stepper) one step at a time. */
+.help-steps svg {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.help-steps svg .ink {
+  stroke: var(--text);
+  stroke-width: 1.7;
+}
+.help-steps svg .soft {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.help-steps svg .mark {
+  stroke: var(--mark);
+  stroke-width: 2.2;
+}
+/* The wax seal (one shape, placed with <use>): the soft accent with an accent edge, its keyhole cut out. */
+.help-steps svg .seal {
+  fill: var(--accent-soft);
+  stroke: var(--mark);
+}
+/* Moving parts turn and scale about their own middle. */
+.help-steps svg > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.help-steps svg .mv-rise {
+  --move-from: translateY(8px);
+}
+.help-steps svg .mv-drop {
+  --move-from: translateY(-10px);
+}
+.help-steps svg .mv-slide {
+  --move-from: translateX(-16px);
+}
+.help-steps svg .mv-back {
+  --move-from: translateX(24px);
+}
+.help-steps svg .mv-land {
+  --move-from: scale(1.5) rotate(-8deg);
+  --move-opacity: 0;
+}
+.help-steps svg .mv-turn {
+  --move-from: rotate(-90deg);
+  --move-time: 900ms;
+}
+/* A shape that lies on top of another, such as a stamp on its envelope, hides the lines beneath it. */
+.help-steps svg .paper {
+  fill: var(--page);
+}
+.help-steps.is-stepper {
+  list-style: none;
+  padding: 0;
+}
+.help-steps.is-stepper > li:not(.current) {
+  display: none;
+}
+.help-steps.is-stepper svg {
+  margin: var(--space-2) auto var(--space-3);
+}
+/* Previous and Next at either end, the dots between them; on a phone the dots take their own row below. */
+.help-stepper {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-2);
+  max-width: 40rem;
+}
+.help-stepper > :last-child {
+  grid-column: -2;
+}
+@media (max-width: 29.99rem) {
+  /* The drawing is a little smaller, so the step's text starts on the same screen. */
+  .help-steps.is-stepper svg {
+    max-width: 15rem;
+  }
+  .help-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .help-stepper > button {
+    padding-inline: var(--space-2);
+  }
+  .help-stepper .help-dots {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+/* Done steps are filled, the current one is longer, the rest are open rings: shape, not colour alone. */
+.help-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+}
+.help-dots > span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+.help-dots > .done {
+  background: var(--border-strong);
+}
+.help-dots > .current {
+  width: 1.25rem;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* Children that share one grid cell, so the box keeps the size of the largest; the inert ones are not shown. */
+.stack {
+  display: grid;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+.stack > [inert] {
+  visibility: hidden;
+}
+/* The welcome tour (views/tour.ts): its steps are one stack, each ending in the same buttons. */
+.tour {
+  --brand-mark-size: 3rem;
+  width: 34rem;
+  padding: var(--space-6);
+  border: 1px solid var(--border-card);
+  background: var(--surface);
+  color: var(--text);
+}
+.tour::backdrop {
+  background: rgb(27 31 36 / 0.55);
+}
+.tour section {
+  display: flex;
+  flex-direction: column;
+}
+.tour h2 {
+  margin-top: 0;
+}
+/* The signing page's sealing example, played as its step shows (pages/tour.ts), so with no fade of its own. */
+.tour .sealing-example {
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+.tour .sealing-example > * {
+  animation: none;
+}
+.tour-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+.tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto 0 0;
+  padding-top: var(--space-5);
+}
+
+/* Wide screens: the petition reads in its own column; the count box sits beside it and stays in view. */
+@media (min-width: 56rem) {
+  body:not(.page-explore) .page-body > .petition {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) 20rem;
+    /* The last row takes any spare height, so a short petition never opens gaps under its title. */
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "banner banner"
+      "title info"
+      "summary info"
+      "main info";
+    column-gap: var(--space-7);
+  }
+  .petition > .preview-banner,
+  .petition > .back-link {
+    grid-area: banner;
+  }
+  .petition > .petition-heading {
+    grid-area: title;
+  }
+  .petition > .petition-summary {
+    grid-area: summary;
+  }
+  .petition > .petition-main {
+    grid-area: main;
+  }
+  .petition > .petition-sidebar {
+    grid-area: info;
+    align-self: start;
+    position: sticky;
+    top: var(--header-offset, 1rem);
+  }
+  .petition > .petition-sidebar .signature-count {
+    font-size: var(--text-lg);
+  }
+  .petition > .petition-sidebar .petition-dates span {
+    display: block;
+  }
+  .petition > .petition-sidebar .petition-dates span[aria-hidden] {
+    display: none;
+  }
+}
+
+/* Draft tools: save state, saving and the way back; removals offer their own undo here until the next edit. */
+.editor-tools .actions {
+  margin: var(--space-2) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.undo-notice {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+/* One shared toolbox stays in place as the content changes modes. */
+body:not(.page-explore) .page-body > :is(#editor-workspace, #live-preview) {
+  max-width: none;
+}
+#editor-workspace:not(:has(#editor:not(.hidden), #live-preview:not(.hidden))) {
+  display: none;
+}
+#editor-workspace > :is(form, section) {
+  min-width: 0;
+}
+.editor-mode-switch {
+  margin: var(--space-3) 0;
+}
+.editor-mode-switch button {
+  width: 100%;
+}
+@media (min-width: 56rem) {
+  #editor-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  #editor-workspace > :is(form, section) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #editor-workspace > .editor-tools {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: var(--header-offset, 1rem);
+  }
+}
+@media (min-width: 70rem) {
+  #live-preview-page > .petition {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "banner banner" "title info" "summary info" "main info";
+    column-gap: var(--space-4);
+  }
+}
+/* Preview is a separate page mode; the editor DOM keeps its fields and current step. */
+.live-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+/* A side panel's heading (draft tools, live preview). */
+.live-preview-head h2,
+.editor-tools h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.live-preview-card {
+  max-width: 30rem;
+}
+.live-preview-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.editor-tools {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--tone);
+}
+@media (max-width: 55.999rem) {
+  /* Phones and tablets: a slim bar at the foot of the screen (the save state, Save, See how it looks); the heading
+     stays for screen readers only. */
+  .editor-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-2) var(--gutter) calc(var(--space-2) + env(safe-area-inset-bottom));
+    margin: var(--space-4) calc(-1 * var(--gutter)) 0;
+    border-top: 1px solid var(--border);
+    bottom: 0;
+    z-index: 6;
+  }
+  .editor-tools h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Save, then See how it looks, on one row at the same height; the save state runs under both. */
+  .editor-tools > * {
+    margin: 0;
+  }
+  .editor-tools .actions {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+  .editor-tools .editor-mode-switch {
+    grid-area: 1 / 2;
+  }
+  .editor-tools button {
+    padding-inline: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .editor-tools > p {
+    grid-column: 1 / -1;
+  }
+  #draft-status:empty {
+    display: none;
+  }
+}
+/* Not on a short screen, such as a phone on its side, nor in the review step, which has its own bar at the foot. */
+@media (max-width: 55.999rem) and (min-height: 32rem) {
+  .editor-tools:not([data-current-step="5"]:not(.hidden) ~ *) {
+    position: sticky;
+  }
+}
+.counter {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  text-align: right;
+}
+/* Public activity: a few dated lines (one per day of signatures), the rest behind "Show earlier activity". */
+.momentum {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ok);
+  font-weight: 600;
+  margin: var(--space-1) 0;
+}
+.goal-reached {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-1) 0;
+  color: var(--ok);
+  font-weight: 600;
+}
+.petition-activity {
+  margin-bottom: var(--section-gap);
+}
+.petition-activity > h2 {
+  margin: 0 0 var(--space-1);
+}
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+}
+.activity-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.activity-what {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.activity-entry time {
+  white-space: nowrap;
+}
+/* The last 30 days as a step chart of the running total; the caption says it in words. */
+.activity-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+.activity-chart svg {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  border-bottom: 1px solid var(--track-border);
+  border-left: 1px solid var(--track-border);
+}
+.chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.activity-chart-area {
+  fill: var(--accent-soft);
+}
+.activity-chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.activity-chart figcaption {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.activity-earlier {
+  margin: 0;
+}
+.activity-empty {
+  padding: var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+/* Goals, author updates and lifecycle changes stand out from the plain signature lines. */
+.activity-event {
+  font-weight: 600;
+}
+/* An author update's title is the news: highlighted, and linked to the full post. */
+.activity-update {
+  display: inline-block;
+  margin-top: var(--space-0);
+  padding: var(--space-0) var(--space-2);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+.activity-entry .activity-event + .small {
+  margin-left: var(--space-1);
+}
+@media (min-width: 56rem) {
+  .sign-bar {
+    display: none;
+  }
+}
+.share-preview {
+  margin: var(--space-4) 0;
+}
+.share-preview img {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  border: 1px solid var(--border);
+}
+.completion-share {
+  margin: var(--space-4) 0;
+}
+
+/* A drawn tick, not an emoji: screen readers skip it and it follows the theme. */
+.completion-check::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.8em;
+  border: solid var(--ok);
+  border-width: 0 0.18em 0.18em 0;
+  transform: rotate(45deg) translateY(-0.1em);
+}
+
+.public-update {
+  padding-bottom: var(--space-3);
+}
+.public-update h3 {
+  margin-top: var(--space-2);
+}
+.update-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.older-updates .public-update {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-2);
+}
+#update-tools .card {
+  box-shadow: none;
+}
+
+/*
+ * Motion: short, never in the way (the sequence: lib/petitions/motion.ts); none of it runs under reduced motion.
+ */
+:root {
+  --fill-delay: 0ms;
+  --fill-time: 400ms;
+  --row-time: 300ms;
+  --row-gap: 60ms;
+  --glimmer-time: 600ms;
+  --bounce-time: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.petition-top-action > .button {
+  position: relative;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .button,
+  .chip,
+  .primary-nav a,
+  .card-link,
+  input,
+  select,
+  textarea {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 200ms ease,
+      color 150ms ease,
+      transform 150ms var(--ease-out);
+  }
+  .meter-fill {
+    animation: goal-fill var(--fill-time) var(--ease-out) var(--fill-delay) both;
+  }
+  /* With the page script, a bar waits until it is on screen; without it, it fills at once. */
+  .motion .meter:not(.in-view) .meter-fill {
+    animation-play-state: paused;
+  }
+  summary::before {
+    transition: transform 200ms var(--ease-out);
+  }
+  /* The activity chart draws in from the left, once. */
+  .activity-chart svg {
+    animation: chart-in 600ms var(--ease-out) backwards;
+  }
+  /* The phone Sign bar rises in when it appears. */
+  .sign-bar:not(.covered) {
+    animation: bar-in 200ms var(--ease-out) backwards;
+  }
+  /* A new step of a task slides in briefly, so the change is noticed. */
+  .signing-flow > section:not(.hidden),
+  #editor > [data-step]:not(.hidden),
+  .help-steps.is-stepper > .current {
+    animation: step-in 250ms var(--ease-out) backwards;
+  }
+  /* The step's drawing draws itself in, as a pencil would, in three short stages; one part moves into place. */
+  .help-steps.is-stepper > .current svg > * {
+    stroke-dasharray: 1 2;
+    animation: pencil-draw 420ms ease-out both;
+  }
+  /* The parts draw one after another. */
+  .help-steps.is-stepper > .current svg > :nth-child(2) {
+    animation-delay: 130ms;
+  }
+  .help-steps.is-stepper > .current svg > :nth-child(3) {
+    animation-delay: 260ms;
+  }
+  .help-steps.is-stepper > .current svg > :nth-child(n + 4) {
+    animation-delay: 400ms;
+  }
+  .help-steps.is-stepper > .current svg [class*="mv-"] {
+    animation-name: pencil-draw, pencil-move;
+    animation-duration: 420ms, var(--move-time, 600ms);
+    animation-timing-function: ease-out, var(--ease-out);
+  }
+  .help-steps.is-stepper > .current svg .press {
+    animation-name: seal-press;
+    animation-duration: 500ms;
+  }
+  /* The sealing example appears line by line. */
+  .sealing-example > * {
+    animation: fade-in var(--row-time) var(--ease-out) calc(var(--line, 0) * 200ms) backwards;
+  }
+  .sealing-example > :nth-child(2) {
+    --line: 1;
+  }
+  .sealing-example > :nth-child(3) {
+    --line: 2;
+  }
+  .sealing-example > :nth-child(4) {
+    --line: 3;
+  }
+  .sealing-example > :nth-child(5) {
+    --line: 4;
+  }
+  /* The last line waits for the page script to fill the sample (pages/sign/sealing-example.ts). */
+  .sealing-example > :last-child {
+    --line: 20;
+  }
+  button[aria-busy="true"]::after {
+    animation: spin 700ms linear infinite;
+  }
+  .activity-list li {
+    animation: activity-arrive var(--row-time) var(--ease-out) both;
+    animation-delay: calc(var(--fill-delay) + var(--row, 0) * var(--row-gap));
+  }
+  .activity-list li:nth-child(2) {
+    --row: 1;
+  }
+  .activity-list li:nth-child(3) {
+    --row: 2;
+  }
+  .activity-list li:nth-child(4) {
+    --row: 3;
+  }
+  .goal-reached .icon,
+  .momentum .icon {
+    animation: icon-bounce var(--bounce-time) ease-out calc(var(--fill-delay) + var(--fill-time)) both;
+  }
+  .icon.bounce {
+    animation: icon-bounce var(--bounce-time) ease-out both;
+  }
+  /* Set for one frame by lib/petitions/motion.ts to replay the bar and icons on return. */
+  .motion-replay .meter-fill,
+  .motion-replay .goal-reached .icon,
+  .motion-replay .momentum .icon {
+    animation: none;
+  }
+  .petition-top-action > .button.glimmer::after,
+  .petition-top-action > .button:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.4) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: glimmer var(--glimmer-time) ease-in-out both;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .petition-top-action > .button:hover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.4) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: glimmer var(--glimmer-time) ease-in-out both;
+      pointer-events: none;
+    }
+  }
+}
+/* The value grows from the start of the track to its real width; the track itself is there all along. */
+@keyframes goal-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes chart-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes bar-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(0.75rem);
+  }
+}
+@keyframes pencil-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+}
+/* The seal comes down on the envelope, presses a little flat and settles. */
+@keyframes seal-press {
+  from {
+    transform: translateY(-8px) scale(1.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.88);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1.04);
+  }
+}
+/* Where a moving part of a drawing starts from (views/help-steps.ts). */
+@keyframes pencil-move {
+  from {
+    transform: var(--move-from);
+    opacity: var(--move-opacity, 1);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Rows slide into place but are never invisible, so the list is readable at any moment. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes activity-arrive {
+  from {
+    transform: translateY(-0.4rem);
+  }
+}
+@keyframes glimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes icon-bounce {
+  40% {
+    transform: translateY(-0.3em) scale(1.12);
+  }
+  70% {
+    transform: translateY(0) scale(0.95);
+  }
+}
+
+/* Signing is a focused task; the received state is a small celebration, not another form. */
+/* Aligned to the same left edge as the header and every other page. */
+.signing-flow {
+  max-width: 40rem;
+  margin: 0;
+  padding-bottom: var(--space-4);
+}
+/* A short form, kept narrow: the fields are as wide as what goes in them. */
+.signing-flow form {
+  max-width: 32rem;
+}
+.signing-flow > section {
+  margin-top: var(--space-5);
+}
+.sub-label {
+  font-weight: 400;
+  margin: 0 0 var(--space-1);
+}
+/* The signing page: the petition across the top, then the form panel with the privacy aside beside or under it. */
+.signing-layout {
+  --panel-padding: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-7);
+  align-items: start;
+}
+.signing-layout > .page-aside {
+  margin: 0;
+}
+/* The two panels are padded alike. */
+.signing-layout > :is(.signing-flow, .page-aside) {
+  padding: var(--panel-padding);
+}
+/* The panel sets the width of what is in it. */
+.signing-layout :is(.signing-flow, form) {
+  max-width: none;
+}
+/* Boxes inside the panel are inset, so they stand apart from it. */
+.signing-layout .signing-flow > * {
+  --tone: var(--inset);
+}
+/* Actions span the panel; the reason a button waits goes under it. */
+.signing-layout .actions > button {
+  flex: 1 1 100%;
+}
+.signing-layout .disabled-why {
+  order: 1;
+  text-align: center;
+}
+@media (min-width: 48rem) {
+  .signing-layout {
+    --panel-padding: var(--space-6);
+  }
+}
+@media (min-width: 56rem) {
+  body:not(.page-explore) .page-body > .signing-layout {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+  .signing-layout > .signing-header {
+    grid-column: 1 / -1;
+  }
+}
+/* What sealing does, in a fixed sample at the foot of the aside. */
+.sealing-example {
+  margin: var(--panel-padding) calc(-1 * var(--panel-padding)) calc(-1 * var(--panel-padding));
+  padding: var(--panel-padding);
+  background: var(--surface-2);
+}
+.sealing-example-value {
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+}
+.sealing-example .code,
+.sealing-example-step {
+  color: var(--accent);
+}
+.sealing-example-step {
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+}
+.signing-consent {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--inset);
+}
+.returning-signer {
+  margin: 0 0 var(--space-5);
+}
+.signing-flow[data-phase="received"] #done {
+  margin-top: var(--space-2);
+}
+/* Received: a centred block of the tick (or the operator's illustration), the message as a heading and a line of thanks. */
+.signing-flow #done-message.ok {
+  font-size: var(--text-h1);
+  font-weight: 650;
+  line-height: 1.3;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.signing-flow[data-phase="received"] .completion {
+  text-align: center;
+}
+.hidden + #done-next {
+  display: none;
+}
+.signing-flow #author-thanks {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+}
+.signing-flow #author-thanks h2 {
+  margin: 0 0 var(--space-1);
+}
+.signing-flow #author-thanks p {
+  margin: 0;
+}
+.signing-flow .completion-share h2 {
+  margin: 0 0 var(--space-3);
+}
+.signing-flow .completion-delay {
+  margin: var(--space-3) 0;
+  font-size: var(--text-sm);
+}
+/* Wide screens: the thanks beside what comes next; a list's controls beside its pages. One side is placed, the rest fill the other. */
+@media (min-width: 56rem) {
+  .page-body > .signing-flow[data-phase="received"],
+  .page-body:has(#pages:not(.hidden)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-7);
+    max-width: none;
+    align-items: start;
+  }
+  .page-body:has(#pages:not(.hidden)) {
+    grid-template-columns: 21rem 1fr;
+    & > h1 {
+      grid-column: span 2;
+      max-width: none;
+    }
+    & > #drawn-list {
+      display: contents;
+    }
+  }
+  #pages {
+    grid-area: 2 / 2 / span 20;
+  }
+  .page-body > [data-phase="received"] {
+    padding-top: var(--space-7);
+    & > .completion {
+      grid-area: 1 / 1 / span 20;
+    }
+    & > .completion-share {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+}
+.signing-flow .completion-check {
+  display: block;
+  zoom: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signing-flow[data-phase="received"] .completion-check {
+    animation: signing-celebrate 700ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .signing-flow[data-phase="received"] #done-message {
+    animation: signing-received 200ms ease-out both;
+  }
+  @keyframes signing-celebrate {
+    0% {
+      transform: scale(0.65);
+    }
+    45% {
+      transform: scale(1.22) rotate(-8deg);
+    }
+    75% {
+      transform: scale(0.95) rotate(3deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes signing-received {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.badge-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+.badge-options > div {
+  flex: 1;
+  min-width: 8rem;
+}
+.badge-options select {
+  width: 100%;
+}
+.badge-preview {
+  max-width: 28rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--surface-2);
+}
+.badge-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.author-agreement {
+  margin-block: var(--space-5);
+}
+.author-agreement-summary {
+  padding: var(--space-4);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+/* The full commitment stays in the page, in smaller, quieter text: the summary above it is what stands out. */
+.author-agreement-full {
+  margin-block: var(--space-4) var(--space-5);
+}
+/* Signing step: the draft tools have nothing left to do here. */
+#editor[data-current-step="6"] ~ .editor-tools,
+#editor[data-current-step="6"] > .back-link {
+  display: none;
+}
+@media (min-width: 56rem) {
+  #editor-workspace:has(#editor[data-current-step="6"]) {
+    grid-template-columns: minmax(0, 46rem);
+  }
+}
+/* Review and signing steps: only the action bar stays in reach while reading; the consent stays in its place,
+   right after the commitment it accepts. */
+/* The hint after Publish, only on the signing step: its own line on phones. */
+.publish-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+#editor:not([data-current-step="6"]) .publish-hint {
+  display: none;
+}
+/* Scrolling to a field or a link keeps it clear of the action bar at the foot. */
+html:has(#editor:not(.hidden)) {
+  scroll-padding-bottom: calc(2 * var(--control) + var(--space-6));
+}
+#editor[data-current-step="5"] .editor-navigation,
+#editor[data-current-step="6"] .editor-navigation {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border);
+  background: var(--page);
+}
+/* On a wide screen the hint sits on the buttons' line, so the sticky bar stays one row high. */
+@media (min-width: 56rem) {
+  .publish-hint {
+    flex: 1 1 12rem;
+    align-self: center;
+  }
+}
+.author-agreement-full h4 {
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.author-agreement-full li {
+  margin-block: var(--space-1);
+}
+
+.petition-heading {
+  min-width: 0;
+}
+.petition-heading h1 {
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+}
+.petition-heading .petition-languages {
+  margin: 0;
+}
+.petition-text-notice {
+  margin: var(--space-3) 0 0;
+}
+
+/* Inside the "Spread this petition" row the heading is already the divider. */
+.petition-share-row > .petition-sharing {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.update-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Step bars span the same width as the content under them. */
+.page-body .steps {
+  max-width: none;
+}
+/* Once a signature is received, the work bar has done its job. */
+.signing-flow[data-phase="received"] #proof-progress {
+  display: none;
+}
+.update-share {
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.public-update .update-share-message {
+  width: 100%;
+}
+
+.petition-sharing label[for="share-url"] {
+  font-weight: 400;
+}
+
+/*
+ * Share panels, the sealing example and the support panel's groups: the container owns the space between its
+ * children. Keep this after the component rules so that its margin reset wins.
+ */
+.sharing-controls,
+.sealing-example,
+.petition-info,
+.petition-top-action,
+.petition-when {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.sharing-controls > *,
+.sealing-example > *,
+.petition-info > *,
+.petition-top-action > *,
+.petition-when > * {
+  margin-block: 0;
+}
+/* The support panel's groups stand clearly apart, with no rule between them. */
+.petition-info {
+  gap: var(--space-5);
+}
+/* Buttons in a share panel sit in equal columns, so the same kind of action is the same size. */
+.sharing-controls .actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--button-column), 1fr));
+}
+/* A divided section: one rule above, one gap to its heading, whatever the section holds. */
+.petition-sharing,
+.petition-updates,
+.petition-activity,
+.signing-flow .completion-share {
+  border-top: 1px solid var(--border);
+  margin-top: var(--section-gap);
+  padding-top: var(--space-4);
+}
+/* A sample uses the current goal as its scale, retaining its count when the next goal starts. */
+.goal-example {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--tone);
+}
+.goal-example-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+.goal-example-heading > button {
+  margin-left: auto;
+  font-size: var(--text-sm);
+}
+.goal-example-count {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.goal-example-track {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+.goal-example-track > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.goal-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+}
+.goal-steps li {
+}
+.goal-steps .goal-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+.goal-steps .goal-complete::before {
+  content: "✓ ";
+}
+.address-completion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.address-completion > span {
+  padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.address-completion > input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  width: 0;
+  border: 0;
+}
+.address-completion:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"],
+.address-completion:has([aria-invalid="true"]) {
+  border-color: var(--error);
+  outline-color: var(--error);
+}
+/* The next thing to do, not a mistake: the accent colour and a ring, never the error colour. */
+input[type="checkbox"].next-step {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+/* Said once, beside the box: the reason under the button would only repeat it. */
+#record-form:has(.consent-next:not(.hidden)) #continue-why {
+  display: none;
+}
+.consent-next {
+  margin: var(--space-1) 0 0;
+  padding-left: calc(var(--space-5) + var(--space-1));
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.error-text::before {
+  content: "× ";
+  font-weight: 700;
+}
+
+/* The account: whose page this is and the way out, then one task at a time. */
+.account-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+/* The overview's cards: side by side they are as tall as each other, their actions in the same place. */
+.account-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.account-overview > .card {
+  margin: 0;
+}
+.account-values {
+  margin: 0;
+}
+.account-values:empty {
+  display: none;
+}
+.account-values dt {
+}
+.account-values dd {
+  margin: 0 0 var(--space-2);
+}
+.danger-zone {
+  border-color: var(--error);
+}
+.account-sync {
+  color: var(--muted);
+}
+
+/* The appearance switch in the footer (shown once its script runs). */
+.theme-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+/* A segmented control: three joined buttons, the chosen one filled with the soft accent. */
+.segmented {
+  display: inline-flex;
+}
+.theme-switch button {
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  border-color: var(--border-card);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+  font-size: var(--text-sm);
+}
+.theme-switch button + button {
+  margin-left: -1px;
+}
+.theme-switch button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.theme-switch button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.theme-switch button[aria-pressed="true"] {
+  position: relative;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+/* The page after an email request: one clear card (the steps, when the link comes, why it takes a moment),
+   then a separate block for sharing. Both folding explanations share one look. */
+.waiting {
+  display: grid;
+  gap: var(--space-5);
+}
+.wait-card {
+  padding: var(--space-5);
+  background: var(--tone);
+}
+.wait-card h2 {
+  margin: 0 0 var(--space-4);
+}
+.wait-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: wait;
+}
+.wait-steps li {
+  display: grid;
+  grid-template-columns: var(--space-6) 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  counter-increment: wait;
+}
+.wait-steps li::before {
+  content: counter(wait);
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--muted);
+  font-weight: 700;
+}
+.wait-steps li.done::before {
+  content: "✓";
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-text);
+}
+/* The current step's own first sentence is bold; the rest reads as normal text. */
+.wait-steps li.current {
+  font-weight: 400;
+  text-decoration: none;
+}
+.wait-steps li.current::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.wait-eta {
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+.wait-share h3 {
+  margin: 0 0 var(--space-3);
+}

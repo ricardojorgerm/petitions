@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+apps/server/static/build
+apps/server/static/.build.next-*
+apps/server/static/semaphore
+coverage
+test-results
+LICENSE
+
+.pnpm-store
+
+# Frozen sample archive: kept byte for byte as the exporter wrote it.
+apps/server/test/fixtures/instance-archive-v3
+apps/server/test/fixtures/instance-archive-v4

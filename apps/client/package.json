@@ -1,0 +1,29 @@
+{
+  "name": "@petitions/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "exports": {
+    "./protocol/*": "./src/protocol/*"
+  },
+  "imports": {
+    "#region": "@petitions/region-pt/browser"
+  },
+  "dependencies": {
+    "@petitions/core": "workspace:*",
+    "@petitions/crypto": "workspace:*",
+    "@petitions/region-pt": "workspace:*",
+    "@petitions/rendering": "workspace:*",
+    "@simplewebauthn/browser": "^14.0.0",
+    "pdf-lib": "1.17.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@petitions/region-template": "workspace:*"
+  },
+  "sideEffects": [
+    "./src/pages/*.ts",
+    "./src/workers/*.ts"
+  ]
+}

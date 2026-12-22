@@ -1,0 +1,58 @@
+{
+  "name": "petitions",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "repository": "github:ricardojorgerm/petitions",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node apps/server/src/build/build.ts",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write .",
+    "db:migrate": "node packages/adapter-postgres/src/migrate-cli.ts",
+    "dev": "node --env-file-if-exists=.env apps/server/src/main.ts",
+    "monitor": "node tools/monitor/src/monitor.ts",
+    "depcruise": "depcruise packages regions apps tools tests --config tools/dependency-cruiser.cjs",
+    "size": "size-limit",
+    "bench:scratch": "BENCH_SCRATCH=1 vitest run -c tests/helpers/vitest.bench.config.ts packages/adapter-postgres/bench/scratch-benchmark.test.ts",
+    "bench:load": "BENCH_LOAD=1 vitest run -c tests/helpers/vitest.bench.config.ts apps/server/bench/load-benchmark.test.ts",
+    "bench:scratch-signing": "BENCH_SCRATCH_SIGNING=1 vitest run -c tests/helpers/vitest.bench.config.ts apps/server/bench/scratch-signing-benchmark.test.ts",
+    "scratch:drain": "node apps/server/src/cli/scratch-drain-cli.ts",
+    "scratch:reconcile": "node apps/server/src/cli/scratch-reconcile-cli.ts",
+    "scratch:discard": "node apps/server/src/cli/scratch-discard-cli.ts",
+    "scratch:status": "node apps/server/src/cli/scratch-status-cli.ts",
+    "admin:recovery-code": "node apps/server/src/cli/admin-cli.ts",
+    "instance:export": "node apps/server/src/cli/instance-cli.ts export",
+    "instance:import": "node apps/server/src/cli/instance-cli.ts import",
+    "instance:verify": "node apps/server/src/cli/instance-cli.ts verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@petitions/test-helpers": "workspace:*",
+    "@playwright/test": "^1.63.0",
+    "@size-limit/file": "^14.3.0",
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "5.0.5",
+    "dependency-cruiser": "^18.7.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "fast-check": "^4.10.2",
+    "prettier": "^3.9.10",
+    "size-limit": "^14.3.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@petitions/core": "workspace:*"
+  },
+  "prettier": {
+    "printWidth": 120
+  }
+}

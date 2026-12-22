@@ -1,0 +1,33 @@
+{
+  "form": "citizens-initiative",
+  "draft": {
+    "locale": "pt-PT",
+    "title": "Projeto de lei sobre a transparência dos preços da energia",
+    "summary": "Iniciativa legislativa de cidadãos com um projeto de lei articulado.",
+    "sections": [
+      {
+        "id": "exposicao",
+        "title": "Exposição de motivos",
+        "body": "Os consumidores precisam de comparar preços."
+      },
+      {
+        "id": "articulado",
+        "title": "Projeto de lei",
+        "body": "Artigo 1.º — Objeto\n\nA presente lei estabelece…"
+      },
+      {
+        "id": "base-legal",
+        "title": "Base legal",
+        "body": "Lei n.º 17/2003, de 4 de junho, na redação da Lei n.º 51/2020."
+      }
+    ],
+    "recipient": {
+      "name": "Assembleia da República (iniciativa legislativa de cidadãos)",
+      "suggestionId": "ar-ilc"
+    },
+    "fieldIds": ["fullName", "identityDocument", "electoralNumber", "birthDate"],
+    "adhesionDays": 0
+  },
+  "milestones": [20000],
+  "requiredFieldIds": ["fullName", "identityDocument", "electoralNumber", "birthDate"]
+}

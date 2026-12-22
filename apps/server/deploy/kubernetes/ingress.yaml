@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+# The edge, for ingress-nginx. No access logs (threat model column B). Requests are spread by a hash of the
+# client address, so each app replica's in-memory rate limits see all of one client's requests.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: petitions
+  annotations:
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
+    nginx.ingress.kubernetes.io/upstream-hash-by: "$remote_addr"
+    nginx.ingress.kubernetes.io/proxy-body-size: 1m
+    # As large as the largest body: one that overflows the buffer (8k by default) goes to a temporary file,
+    # and nginx then logs a warning with the client's address and the request line.
+    nginx.ingress.kubernetes.io/client-body-buffer-size: 1m
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [petitions.example.org]
+      secretName: petitions-tls
+  rules:
+    - host: petitions.example.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: petitions-app, port: { name: http } }
+---
+# Only a shared list's part upload accepts a full 8 MiB request, matching the app's part limit.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: petitions-list-parts
+  annotations:
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
+    nginx.ingress.kubernetes.io/upstream-hash-by: "$remote_addr"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: 8m
+    # Stream to the app with no request-body temporary file, including for chunked requests.
+    nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: petitions.example.org
+      http:
+        paths:
+          # ingress-nginx normally matches regex paths case-insensitively.
+          - path: /(?-i:api/author/petitions/[^/]+/shared/parts/[0-9]+)$
+            pathType: ImplementationSpecific
+            backend:
+              service: { name: petitions-app, port: { name: http } }

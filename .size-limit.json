@@ -1,0 +1,192 @@
+[
+  {
+    "name": "signing page (initial)",
+    "path": "apps/server/static/build/sign-*.js",
+    "limit": "49 kB",
+    "gzip": true
+  },
+  {
+    "name": "signing worker (lazy)",
+    "path": "apps/server/static/build/signing-worker-*.js",
+    "limit": "38.6 kB",
+    "gzip": true
+  },
+  {
+    "name": "layered account keys worker (lazy, only where a keyring write or a recovery sign-in happens)",
+    "path": "apps/server/static/build/layered-keys-worker-*.js",
+    "limit": "26.5 kB",
+    "gzip": true
+  },
+  {
+    "name": "ML-DSA passkey verifier (lazy, only for an author whose passkey is ML-DSA)",
+    "path": "apps/server/static/build/ml-dsa-verify-*.js",
+    "limit": "9.3 kB",
+    "gzip": true
+  },
+  {
+    "name": "electoral location picker (lazy)",
+    "path": "apps/server/static/build/area-picker-*.js",
+    "limit": "3.25 kB",
+    "gzip": true
+  },
+  {
+    "name": "address boxes and their editor settings (only on a page that asks for an address or sets one up)",
+    "path": "apps/server/static/build/address-block-*.js",
+    "limit": "2.9 kB",
+    "gzip": true
+  },
+  {
+    "name": "account after a guest signature (lazy, on request)",
+    "path": "apps/server/static/build/guest-adopt-*.js",
+    "limit": "17.7 kB",
+    "gzip": true
+  },
+  {
+    "name": "report page",
+    "path": "apps/server/static/build/report-*.js",
+    "limit": "19.2 kB",
+    "gzip": true
+  },
+  {
+    "name": "withdraw page",
+    "path": "apps/server/static/build/withdraw-*.js",
+    "limit": "21.85 kB",
+    "gzip": true
+  },
+  {
+    "name": "email confirm page",
+    "path": "apps/server/static/build/confirm-*.js",
+    "limit": "18.65 kB",
+    "gzip": true
+  },
+  {
+    "name": "account page",
+    "path": "apps/server/static/build/account-*.js",
+    "limit": "48.4 kB",
+    "gzip": true
+  },
+  {
+    "name": "administration section (lazy, administrator only)",
+    "path": "apps/server/static/build/admin-*.js",
+    "limit": "18.35 kB",
+    "gzip": true
+  },
+  {
+    "name": "editor",
+    "path": "apps/server/static/build/create-*.js",
+    "limit": "58.9 kB",
+    "gzip": true
+  },
+  {
+    "name": "delivery list",
+    "path": "apps/server/static/build/delivery-*.js",
+    "limit": "16.6 kB",
+    "gzip": true
+  },
+  {
+    "name": "sharing a delivery list as a link (lazy, where the site keeps shared lists)",
+    "path": "apps/server/static/build/shared-list-*.js",
+    "limit": "4.5 kB",
+    "gzip": true
+  },
+  {
+    "name": "a shared list's recipient page, with its download worker",
+    "path": ["apps/server/static/build/received-list-*.js", "apps/server/static/build/download-worker-*.js"],
+    "limit": "7 kB",
+    "gzip": true
+  },
+  {
+    "name": "stylesheet (minified, gzip)",
+    "path": "apps/server/static/build/style.css",
+    "limit": "13.7 kB",
+    "gzip": true
+  },
+  {
+    "name": "sharing page",
+    "path": [
+      "apps/server/static/build/share-*.js",
+      "!apps/server/static/build/share-tools-*.js",
+      "!apps/server/static/build/share-pdf-worker-*.js"
+    ],
+    "limit": "3.5 kB",
+    "gzip": true
+  },
+  {
+    "name": "local sharing assets (on request; QR, cards and personal story badges)",
+    "path": "apps/server/static/build/share-tools-*.js",
+    "limit": "17.9 kB",
+    "gzip": true
+  },
+  {
+    "name": "flyer PDF worker (on request)",
+    "path": "apps/server/static/build/share-pdf-worker-*.js",
+    "limit": "200 kB",
+    "gzip": true
+  },
+  {
+    "name": "author tools on the petition page (only on a device that wrote it)",
+    "path": "apps/server/static/build/author-tools-*.js",
+    "limit": "10.05 kB",
+    "gzip": true
+  },
+  {
+    "name": "loader of the deployment modules' code (lazy, only where someone is signed in)",
+    "path": "apps/server/static/build/extensions-*.js",
+    "limit": "0.6 kB",
+    "gzip": true
+  },
+  {
+    "name": "author management",
+    "path": "apps/server/static/build/manage-*.js",
+    "limit": "9.95 kB",
+    "gzip": true
+  },
+  {
+    "name": "device privacy sweep (lazy, after the page; shared and cached by the pages that sweep)",
+    "path": "apps/server/static/build/device-privacy-*.js",
+    "limit": "5.75 kB",
+    "gzip": true
+  },
+  {
+    "name": "proof of work: the contact forms' script and the solver every page loads on request",
+    "path": "apps/server/static/build/form-work-*.js",
+    "limit": "5.75 kB",
+    "gzip": true
+  },
+  {
+    "name": "the welcome tour's sealing example (lazy, as the tour opens)",
+    "path": "apps/server/static/build/tour-*.js",
+    "limit": "0.7 kB",
+    "gzip": true
+  },
+  {
+    "name": "help page",
+    "path": "apps/server/static/build/help-*.js",
+    "limit": "1.4 kB",
+    "gzip": true
+  },
+  {
+    "name": "offline editor worker",
+    "path": "apps/server/static/build/editor-offline-*.js",
+    "limit": "0.7 kB",
+    "gzip": true
+  },
+  {
+    "name": "theme script",
+    "path": "apps/server/static/build/theme-*.js",
+    "limit": "2.15 kB",
+    "gzip": true
+  },
+  {
+    "name": "prover worker (lazy, with the proving library)",
+    "path": "apps/server/static/build/prover-worker-*.js",
+    "limit": "560 kB",
+    "gzip": true
+  },
+  {
+    "name": "render worker (lazy)",
+    "path": "apps/server/static/build/render-worker-*.js",
+    "limit": "145 kB",
+    "gzip": true
+  }
+]

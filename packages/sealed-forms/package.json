@@ -1,0 +1,38 @@
+{
+  "name": "@petitions/sealed-forms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "description": "A headless form whose answers are sealed in the respondent's browser to the creator's key. No network, no storage, no DOM.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./open": "./src/open/index.ts",
+    "./primitives": "./src/primitives/index.ts",
+    "./unique": "./src/unique/index.ts",
+    "./unique/identity": "./src/unique/identity/index.ts",
+    "./unique/artifacts": "./src/unique/artifacts.ts",
+    "./unique/binding": "./src/unique/binding.ts",
+    "./signed": "./src/signed/index.ts"
+  },
+  "imports": {
+    "#sealing": {
+      "node": "./src/primitives/native-sealing.ts",
+      "default": "./src/primitives/hpke.ts"
+    }
+  },
+  "dependencies": {
+    "@hpke/chacha20poly1305": "1.8.1",
+    "@hpke/common": "1.13.0",
+    "@hpke/core": "1.10.1",
+    "@hpke/dhkem-x25519": "1.8.1",
+    "@hpke/hybridkem-x-wing": "0.7.1",
+    "@noble/hashes": "^2.4.0",
+    "@semaphore-protocol/group": "4.14.5",
+    "@semaphore-protocol/identity": "4.14.5",
+    "@semaphore-protocol/proof": "4.14.5",
+    "@zk-kit/semaphore-artifacts": "4.13.0",
+    "poseidon-lite": "0.3.0"
+  },
+  "sideEffects": false
+}

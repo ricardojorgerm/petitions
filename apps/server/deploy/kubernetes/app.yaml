@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+# The nodes: each pod is one app server and the Valkey only it connects to, its journal, with a volume of its own.
+# Scale the StatefulSet to add or remove nodes; a pod that is told to stop hands its shards to the others first
+# (README, "Shutdown"). Size main for every pod's pools. See README, "Connections".
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: petitions-node
+  labels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+spec:
+  serviceName: petitions-nodes
+  replicas: 2
+  selector:
+    matchLabels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+  # A removed pod's volume stays: started again, the node finds what it held.
+  persistentVolumeClaimRetentionPolicy: { whenDeleted: Retain, whenScaled: Retain }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+    spec:
+      # The preStop pause, a measured drain with room to spare, and SHUTDOWN_GRACE_SECONDS (README, "Shutdown").
+      terminationGracePeriodSeconds: 90
+      # Neither container calls the cluster's API, so the pod holds no token for it.
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 999
+        seccompProfile: { type: RuntimeDefault }
+      initContainers:
+        # A sidecar (restartPolicy: Always, Kubernetes 1.29 or later): ready before the app starts, and stopped
+        # only after the app has left, so the node can hand its shards over.
+        - name: journal
+          image: valkey/valkey:9.2.1@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
+          restartPolicy: Always
+          # Every write synced before Valkey answers, nothing else on disk (no snapshot, no times in the log), never
+          # an eviction, no copies of its own, reached from its own pod only. Without a password a client may only
+          # ping (the probe); the node's user may run the commands the journal sends and no other.
+          args:
+            - valkey-server
+            - --bind
+            - 127.0.0.1
+            - --appendonly
+            - "yes"
+            - --appendfsync
+            - always
+            - --save
+            - ""
+            - --aof-timestamp-enabled
+            - "no"
+            - --maxmemory-policy
+            - noeviction
+            - --user
+            - default
+            - "on"
+            - nopass
+            - -@all
+            - +ping
+            - --user
+            - node
+            - "on"
+            - ">$(SCRATCH_VALKEY_PASSWORD)"
+            - ~*
+            - -@all
+            - +config|get
+            - +info
+            - +keys
+            - +lrange
+            - +rpush
+            - +del
+            - +bgrewriteaof
+            - +set
+            - +get
+          env:
+            - name: SCRATCH_VALKEY_PASSWORD
+              valueFrom: { secretKeyRef: { name: petitions, key: SCRATCH_VALKEY_PASSWORD } }
+          startupProbe:
+            exec: { command: [valkey-cli, ping] }
+            periodSeconds: 2
+            failureThreshold: 60
+          volumeMounts:
+            - { name: journal, mountPath: /data }
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            runAsUser: 999
+            runAsGroup: 999
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      containers:
+        - name: app
+          # Built from apps/server/deploy/Dockerfile with the site's TREE_DEPTH.
+          image: registry.example.org/petitions:release
+          ports:
+            - { name: http, containerPort: 3000 }
+            - { name: link, containerPort: 3001 }
+          # DATABASE_URL, SCRATCH_VALKEY_PASSWORD, SERVER_SECRET, SMTP_URL, MAIL_FROM,
+          # optionally PUBLIC_DATABASE_URL (README, "Install").
+          envFrom: [{ secretRef: { name: petitions } }]
+          env:
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            # The pod's own journal, and where the other pods reach this one: its stable name in the headless Service.
+            - name: SCRATCH_VALKEY_URL
+              value: valkey://node:$(SCRATCH_VALKEY_PASSWORD)@127.0.0.1:6379
+            - { name: SCRATCH_NODE_ADDRESS, value: "$(POD_NAME).petitions-nodes:3001" }
+            - { name: SCRATCH_COPIES, value: "2" }
+            - { name: CONFIG, value: config/site.ts }
+            - { name: TRUST_PROXY, value: "1" }
+            - { name: MAIN_POOL_MAX, value: "5" }
+            - { name: PUBLIC_POOL_MAX, value: "5" }
+            - { name: SHUTDOWN_GRACE_SECONDS, value: "25" }
+          volumeMounts:
+            - { name: site, mountPath: /app/config/site.ts, subPath: site.ts, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+          # Start migrates and runs the first publication before it listens.
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 5
+            failureThreshold: 2
+          lifecycle:
+            # Endpoints are removed while the pod still serves; then SIGTERM lets the node leave and drains it.
+            preStop: { exec: { command: [sleep, "5"] } }
+          resources:
+            requests: { cpu: 500m, memory: 512Mi }
+            limits: { memory: 1280Mi }
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - { name: site, configMap: { name: petitions-site } }
+        - { name: tmp, emptyDir: {} }
+  volumeClaimTemplates:
+    - metadata: { name: journal }
+      spec:
+        accessModes: [ReadWriteOnce]
+        # A class whose acknowledged writes survive the failures you declare (for example zone-redundant
+        # disks). Not an ephemeral or memory-backed class.
+        storageClassName: durable-redundant
+        resources: { requests: { storage: 20Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: petitions-app
+  labels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+spec:
+  selector: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+# Where the pods find each other: one stable name per pod, also before it is ready, so that a pod that joins
+# can be given its copies and one that leaves can still hand over.
+apiVersion: v1
+kind: Service
+metadata:
+  name: petitions-nodes
+  labels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+  ports: [{ name: link, port: 3001, targetPort: link }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: petitions-app
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+---
+# Only the ingress controller's pods reach the app, and only the app's own pods reach the link between them.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: petitions-app
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-nginx } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: ingress-nginx } }
+      ports: [{ port: 3000 }]
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: petitions, app.kubernetes.io/component: app }
+      ports: [{ port: 3001 }]

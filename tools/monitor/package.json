@@ -1,0 +1,14 @@
+{
+  "name": "@petitions/monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "exports": {
+    ".": "./src/checks.ts"
+  },
+  "dependencies": {
+    "@petitions/core": "workspace:*",
+    "@petitions/crypto": "workspace:*"
+  }
+}

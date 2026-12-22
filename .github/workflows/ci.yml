@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: petitions
+          POSTGRES_PASSWORD: petitions
+          POSTGRES_DB: petitions_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U petitions" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://petitions:petitions@localhost:5432/petitions_test
+      # The scratch nodes' journals, shared by the tests. The journal tests, which measure, pause and kill a Valkey, run on their own after.
+      SCRATCH_VALKEY_TEST_URL: valkey://127.0.0.1:16379
+      # The shared lists' store, a Garage of the tests' own with a fixed test key.
+      LIST_STORAGE_TEST_URL: http://GK0000000000000000000000aa:00000000000000000000000000000000000000000000000000000000000000aa@127.0.0.1:3900/petitions-lists-test?region=garage
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod --audit-level high
+      # The tests that kill a Valkey cut its log through a second container: /data must be a volume (the image has none).
+      - name: Start the scratch journals' Valkeys, one shared and one the journal tests kill
+        run: |
+          for valkey in petitions-valkey-test:16379 petitions-valkey-kill-test:16380; do
+            docker run -d --name "${valkey%:*}" -v /data -p "127.0.0.1:${valkey#*:}:6379" valkey/valkey:9.2.1 valkey-server --appendonly yes --appendfsync always --save "" --maxmemory-policy noeviction --protected-mode no
+          done
+          for name in petitions-valkey-test petitions-valkey-kill-test; do
+            for attempt in $(seq 1 30); do
+              if docker exec "$name" valkey-cli ping; then break; fi
+              sleep 1
+            done
+            docker exec "$name" valkey-cli ping || { docker logs "$name"; exit 1; }
+          done
+      - name: Start the shared lists' store, with its layout, the test key and the bucket
+        run: |
+          docker run -d --name petitions-garage-test -e GARAGE_RPC_SECRET="$(openssl rand -hex 32)" -v "$PWD/apps/server/deploy/garage.toml:/etc/garage.toml:ro" -p 127.0.0.1:3900:3900 dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013
+          garage() { docker exec petitions-garage-test /garage "$@"; }
+          for attempt in $(seq 1 30); do
+            if garage status >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          garage layout assign -z test -c 1G "$(garage node id -q | cut -d@ -f1)"
+          garage layout apply --version 1
+          garage key import --yes -n petitions-test GK0000000000000000000000aa 00000000000000000000000000000000000000000000000000000000000000aa
+          garage bucket create petitions-lists-test
+          garage bucket allow --read --write petitions-lists-test --key petitions-test
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm depcruise
+      - run: pnpm test --coverage
+      - name: The scratch journal on a Valkey of its own, which it measures, pauses and kills
+        run: pnpm exec vitest run packages/adapter-postgres/test/scratch-journal.test.ts
+        env:
+          SCRATCH_VALKEY_TEST_URL: valkey://127.0.0.1:16380
+          SCRATCH_VALKEY_TEST_CONTAINER: petitions-valkey-kill-test
+      - run: pnpm build
+      - run: pnpm size
+      - name: Reproducible build
+        run: |
+          cp apps/server/static/build/manifest.json /tmp/manifest-1.json
+          pnpm build
+          diff /tmp/manifest-1.json apps/server/static/build/manifest.json
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          TEST_DATABASE_URL: postgres://petitions:petitions@localhost:5432/petitions_test
+      - name: The scratch journal's Valkey keeps no time of a signature
+        run: python3 tools/privacy/journal-probe.py
+      - name: The production image builds, and holds no tests, source maps or development tools
+        run: |
+          docker build -q -f apps/server/deploy/Dockerfile -t petitions:ci .
+          found=$(docker run --rm petitions:ci sh -c "find /app -name node_modules -prune -o \( -name '*.test.ts' -o -name '*.spec.ts' -o -name '*.map' -o -path '*/test/*' -o -path '*/fixtures/*' -o -path '/app/tests/*' \) ! -type d ! -name package.json -print; ls /app/node_modules/.pnpm | grep -E '^(vitest|@playwright|playwright|typescript|eslint)[@+-]' || true")
+          test -z "$found" || { echo "$found"; exit 1; }
+
+  codeql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: github/codeql-action/init@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3

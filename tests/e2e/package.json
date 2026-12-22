@@ -1,0 +1,17 @@
+{
+  "name": "@petitions/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "devDependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "@petitions/adapter-postgres": "workspace:*",
+    "@petitions/adapter-smtp": "workspace:*",
+    "@petitions/core": "workspace:*",
+    "@petitions/crypto": "workspace:*",
+    "@petitions/region-pt": "workspace:*",
+    "@playwright/test": "1.63.0"
+  }
+}

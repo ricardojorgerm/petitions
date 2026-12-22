@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+packages:
+  - apps/*
+  - packages/*
+  # Only the plugin that ships here. Any other directory under plugins/ is its own project, with its own lockfile.
+  - plugins/attestation-none
+  - regions/*
+  - tools/*
+  - tests/*
+onlyBuiltDependencies:
+  - esbuild
+# Patched releases of transitive dependencies (same major versions): ws and underscore come with the
+# Semaphore packages, cross-spawn with eslint.
+overrides:
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  underscore@<1.13.8: 1.13.8
+  cross-spawn@>=7.0.0 <7.1.2: 7.1.2
+# GHSA-xp5g-jhg3-3rg2 affects snarkjs <= 0.6.11, which arrives only through circom_tester (a circuit test
+# tool inside @zk-kit/artifacts that nothing here runs). Proofs are made and checked with snarkjs 0.7.5.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-xp5g-jhg3-3rg2

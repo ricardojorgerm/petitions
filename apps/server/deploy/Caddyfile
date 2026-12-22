@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+# Reference deployment (docs/ops-checklist.md). Column B of the threat model
+# depends on these settings.
+{
+	# No admin API, not even on localhost: any local process could replace this configuration through it.
+	# Apply a changed file with `systemctl restart caddy` (a reload needs the admin API).
+	admin off
+	# Access logs are OFF: there is no `log` directive in the site block.
+	# If you must enable them, use the `log` block commented out below.
+}
+
+peticoes.example {
+	encode zstd gzip
+
+	# Only the app sets headers; Caddy adds none that identify clients.
+	reverse_proxy 127.0.0.1:3000 {
+		# The app keys in-memory rate limits on this, with a per-endpoint daily HMAC; it never stores it.
+		header_up X-Forwarded-For {remote_host}
+		header_down -Server
+	}
+
+	# Without this, a failed request (the app down, say) is written to Caddy's own log at error level with
+	# the client's address, the path and the headers. Handled here, it is logged at debug level only: off.
+	handle_errors {
+		respond {err.status_code}
+	}
+
+	# Optional, only if required: strip IPs and keep hour precision.
+	# log {
+	# 	output file /var/log/caddy/peticoes.log
+	# 	format filter {
+	# 		wrap json
+	# 		fields {
+	# 			request>remote_ip delete
+	# 			request>client_ip delete
+	# 			request>remote_port delete
+	# 			request>headers delete
+	# 			request>uri delete
+	# 			ts replace 0
+	# 		}
+	# 	}
+	# }
+}

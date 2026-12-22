@@ -1,0 +1,19 @@
+{
+  "name": "@petitions/test-helpers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "description": "Shared test helpers and integration fixtures: a real core context over PostgreSQL, and actors that sign, publish and withdraw through the browser protocol.",
+  "exports": {
+    "./*": "./*.ts"
+  },
+  "devDependencies": {
+    "@petitions/adapter-postgres": "workspace:*",
+    "@petitions/client": "workspace:*",
+    "@petitions/core": "workspace:*",
+    "@petitions/crypto": "workspace:*",
+    "@petitions/monitor": "workspace:*",
+    "iovalkey": "0.4.0"
+  }
+}

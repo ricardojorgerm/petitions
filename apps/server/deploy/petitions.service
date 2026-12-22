@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
+
+# systemd unit for the reference deployment. Secrets come from an
+# EnvironmentFile readable only by root; the app logs only 5xx route patterns.
+[Unit]
+Description=Petitions site
+# Ordering alone does not start the network target: without Wants the unit may start before the network.
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+User=petitions
+WorkingDirectory=/opt/petitions
+EnvironmentFile=/etc/petitions/env
+Environment=NODE_ENV=production TRUST_PROXY=1 HOST=127.0.0.1 PORT=3000
+ExecStart=/usr/bin/node apps/server/src/main.ts
+Restart=on-failure
+# The journal keeps no request data: the app writes none.
+StandardOutput=journal
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# The app needs the network and nothing else of the machine.
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

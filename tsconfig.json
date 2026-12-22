@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker.ImportScripts"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": [
+    "apps/*/src",
+    "apps/*/test",
+    "apps/*/bench",
+    "packages/*/src",
+    "packages/*/test",
+    "packages/*/bench",
+    "plugins/*/src",
+    "plugins/*/test",
+    "regions/*/src",
+    "regions/*/test",
+    "tools/*/src",
+    "tools/*/test",
+    "config",
+    "tests/*",
+    "*.ts"
+  ]
+}

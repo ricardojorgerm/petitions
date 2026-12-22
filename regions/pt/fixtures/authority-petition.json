@@ -1,0 +1,25 @@
+{
+  "form": "authority-petition",
+  "draft": {
+    "locale": "pt-PT",
+    "title": "Por uma passadeira segura junto à escola básica",
+    "summary": "Pedimos à Câmara Municipal que crie uma passadeira com semáforo junto à escola.",
+    "sections": [
+      {
+        "id": "pedido",
+        "title": "O que pedimos",
+        "body": "Uma passadeira com semáforo na rua da escola."
+      },
+      {
+        "id": "base-legal",
+        "title": "Base legal",
+        "body": "Lei n.º 43/90, art. 1.º e art. 9.º, n.º 4."
+      }
+    ],
+    "recipient": { "name": "Câmara Municipal de Évora", "suggestionId": "cm" },
+    "fieldIds": ["fullName", "identityDocument"],
+    "adhesionDays": 0
+  },
+  "milestones": [100],
+  "requiredFieldIds": ["fullName", "identityDocument"]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@petitions/crypto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "exports": {
+    ".": "./src/index.ts",
+    "./primitives": "./src/primitives/index.ts",
+    "./protocol": "./src/protocol/index.ts",
+    "./artifacts": "./src/primitives/artifacts.ts",
+    "./ml-dsa-verify": "./src/primitives/ml-dsa-verify.ts",
+    "./open": "./src/primitives/open.ts",
+    "./semaphore": "./src/protocol/semaphore.ts",
+    "./semaphore-identity": "./src/protocol/semaphore-identity.ts",
+    "./ticket-signing": "./src/protocol/ticket-signing.ts",
+    "./work": "./src/protocol/work.ts"
+  },
+  "imports": {
+    "#ml-dsa-verifier": "./src/primitives/ml-dsa-verify.ts"
+  },
+  "dependencies": {
+    "@cloudflare/blindrsa-ts": "^0.4.6",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@petitions/sealed-forms": "workspace:*",
+    "@semaphore-protocol/identity": "4.14.5"
+  },
+  "sideEffects": false
+}

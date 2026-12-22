@@ -1,0 +1,231 @@
+{
+  "format": "petitions-instance-archive",
+  "version": 4,
+  "createdAt": "2026-12-06T16:56:50.651Z",
+  "migrations": [
+    "001_release.sql",
+    "002_submissions_log_queue_id.sql",
+    "003_budgets_checks_caps.sql",
+    "004_publication_scale.sql",
+    "005_public_views.sql",
+    "006_storage_cleanup.sql"
+  ],
+  "records": {
+    "retiredLog": {
+      "file": "records/retiredLog.ndjson.gz",
+      "count": 0,
+      "bytes": 20,
+      "sha256": "abfbb86f9f5ddfbd9fc1a72c43ab384702ce8bae86b60f3324748485e235e61e"
+    },
+    "log": {
+      "file": "records/log.ndjson.gz",
+      "count": 21,
+      "bytes": 3389,
+      "sha256": "83c262fd6566421c965fdfa457d42bc026c5e56d8f5a991e32c8a0d07336c691"
+    },
+    "queuedLog": {
+      "file": "records/queuedLog.ndjson.gz",
+      "count": 1,
+      "bytes": 407,
+      "sha256": "f513d84a80a357823e8ba3ee32328f35daec3810418c53bf279dac077b4a1056"
+    },
+    "account": {
+      "file": "records/account.ndjson.gz",
+      "count": 6,
+      "bytes": 441,
+      "sha256": "9353b4c7bc24be7376a600b18dd0931a681b1b7b168802a8102aac0606dd50fe"
+    },
+    "credential": {
+      "file": "records/credential.ndjson.gz",
+      "count": 5,
+      "bytes": 651,
+      "sha256": "7c2fe135b380da79df7d8481bfb79643ec2f794ca1be549d9be2bf61e2396b3e"
+    },
+    "keyring": {
+      "file": "records/keyring.ndjson.gz",
+      "count": 6,
+      "bytes": 17985,
+      "sha256": "3fd819d799d61b896d91499a4eb3f7b938a4d18b6b3e654776b126c7d97d9940"
+    },
+    "profile": {
+      "file": "records/profile.ndjson.gz",
+      "count": 1,
+      "bytes": 195,
+      "sha256": "9a3571f3bbee4bce590b55750557de80c8945d46c9ae73d35ed938f095f54acf"
+    },
+    "blob": {
+      "file": "records/blob.ndjson.gz",
+      "count": 2,
+      "bytes": 263,
+      "sha256": "39cf63ae32a71a8c01d4c88b262222d35004511a9ae8f3a9310406ef05878092"
+    },
+    "administrator": {
+      "file": "records/administrator.ndjson.gz",
+      "count": 1,
+      "bytes": 138,
+      "sha256": "a03c8855aa53b3b88d71e91e7ee9289d9e8488c8b7c3a7e569851858509b412a"
+    },
+    "deletedAccount": {
+      "file": "records/deletedAccount.ndjson.gz",
+      "count": 1,
+      "bytes": 81,
+      "sha256": "66185d62d410a708ecaaea40df339f6fa2955fc416585c199747e7ad89ad46f9"
+    },
+    "group": {
+      "file": "records/group.ndjson.gz",
+      "count": 1,
+      "bytes": 150,
+      "sha256": "1a6c270eafaf9ca504a6d99b35299632a6ccd464256329b867c1da51a2c7ad5e"
+    },
+    "groupChange": {
+      "file": "records/groupChange.ndjson.gz",
+      "count": 2,
+      "bytes": 390,
+      "sha256": "4f3510b02cbbd3f83eb30067212735246b918933a0fc791ec88f7bf48a3cfd91"
+    },
+    "pendingCommitment": {
+      "file": "records/pendingCommitment.ndjson.gz",
+      "count": 1,
+      "bytes": 117,
+      "sha256": "6106ced9eb3b25ac7c5a3475e2e33e90e757a68081f7955246f3996c7d9db63e"
+    },
+    "ticketEpoch": {
+      "file": "records/ticketEpoch.ndjson.gz",
+      "count": 2,
+      "bytes": 18237,
+      "sha256": "634dacc8f85814088d6c508cb34ba426fccda0f23e7aee70ac35dd40ff7011a1"
+    },
+    "spentTicket": {
+      "file": "records/spentTicket.ndjson.gz",
+      "count": 5,
+      "bytes": 262,
+      "sha256": "fc6e0e1edd079b86a2149ff2f26285662d4e3b2d88248a8e1761fa82e8b6f0b7"
+    },
+    "spentAdmission": {
+      "file": "records/spentAdmission.ndjson.gz",
+      "count": 1,
+      "bytes": 102,
+      "sha256": "ad5099db0e89d73655efe8bdab7467428801c76441cfd8311e83ef34109fbf39"
+    },
+    "spentAllowance": {
+      "file": "records/spentAllowance.ndjson.gz",
+      "count": 1,
+      "bytes": 152,
+      "sha256": "93f3238d2b9ca5649d1563891528b1f4464b9dd3a918a4de1fca9fc3fe1331be"
+    },
+    "petition": {
+      "file": "records/petition.ndjson.gz",
+      "count": 3,
+      "bytes": 6087,
+      "sha256": "df163584d9e4a818aeeb50140547a60f1923d449308d7d34d6c4745f9f800a60"
+    },
+    "petitionChange": {
+      "file": "records/petitionChange.ndjson.gz",
+      "count": 10,
+      "bytes": 1132,
+      "sha256": "f6ec9c8bd977a79344d6b0aea4d59233390f6810fc2fa760405ce7d01134f0b4"
+    },
+    "removal": {
+      "file": "records/removal.ndjson.gz",
+      "count": 1,
+      "bytes": 124,
+      "sha256": "466f80ed37c937ebe9b427236e9f96805a1dbcebe52b47c94fe1c8db6d931626"
+    },
+    "moderationAction": {
+      "file": "records/moderationAction.ndjson.gz",
+      "count": 4,
+      "bytes": 377,
+      "sha256": "998eac3c5274ce109c2531bc326437dc3cbb78fb0de45876afe15a2eaf843541"
+    },
+    "limitChange": {
+      "file": "records/limitChange.ndjson.gz",
+      "count": 1,
+      "bytes": 387,
+      "sha256": "53be90241f10e9c371d61f5d45a1790b34824eec648524e00a364be4597aa370"
+    },
+    "limits": {
+      "file": "records/limits.ndjson.gz",
+      "count": 1,
+      "bytes": 297,
+      "sha256": "7a056f03ee329271fe01dead27b80891d057472bc5710c48b029df91901e32c2"
+    },
+    "report": {
+      "file": "records/report.ndjson.gz",
+      "count": 1,
+      "bytes": 203,
+      "sha256": "1681978147ac35e4db7eca88c84460accf3fa3bb8fe56ee67596da1363194056"
+    },
+    "submission": {
+      "file": "records/submission.ndjson.gz",
+      "count": 8,
+      "bytes": 15549,
+      "sha256": "3559f05d12b064a1189dbb6d185fc30a199aa44fb5506d498183e148cf1077a0"
+    },
+    "withdrawalNotice": {
+      "file": "records/withdrawalNotice.ndjson.gz",
+      "count": 1,
+      "bytes": 2632,
+      "sha256": "d03ff073ce3491a851ad07d051d9e652a19767aa6ef6634995cb2264210eb82b"
+    },
+    "retrieval": {
+      "file": "records/retrieval.ndjson.gz",
+      "count": 1,
+      "bytes": 541,
+      "sha256": "7952519c0c84f632e2672b33626b6c3480a8377f5b28b3454fb932217ca3e122"
+    },
+    "signatureLog": {
+      "file": "records/signatureLog.ndjson.gz",
+      "count": 7,
+      "bytes": 708,
+      "sha256": "0d58ab3c95d5132ccaece01fd0caae71a4bc1584f6f2bd93a5486b1cfc95b519"
+    },
+    "queuedSignatureLog": {
+      "file": "records/queuedSignatureLog.ndjson.gz",
+      "count": 1,
+      "bytes": 172,
+      "sha256": "35bc98700d76d2fbf24a226fa33845658759d555cacd3bac9589fd9995355775"
+    }
+  },
+  "plugins": {},
+  "blobRevision": 3,
+  "epochKeys": [
+    {
+      "epochId": "2026-10-22",
+      "publicKeys": {
+        "ticket": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwM1j6VqqDyaW9RXKoM2eUuH0u42mMc6N81lT4JJuUKcjlsEcUpAjNfL4NASsmVgEWlpI0IEiIN2cVrokIevLd6mFAD9GX_O8pNl5BM1BpkuZ8wNsxCX8TM2xrqW-3yxwMiv_LU3_Ib3c9plo0su3iWd8mEFg-9PhScPCvWl7G-iXh_dpUM14QT_oFK7He1_4YpR9fKMFYeZQk7RUR9TghHU83hOBn5r1ESILGE0vMZF99uQ2yWHcX2zgReL-tAIH8PRfDglBLZJs7186ZgmIyGxrS3Bluj11hqBOm_51PXu6_17wmMmG1K_8EF5Odqzklbu-ElEcVpDx1WcueIzxprzLtRobVol2yvrQmKYq6hGsNxdj6YxLGWMPeWZFn8Lw20aH-1a6efsimXdDzwViEk5CR5XGB9-tLYAJyq65l8PH0HFXKPiXRhA0SWuw4uSvtS3TXm-LVPH0ZdtCZrV5-OEOsznIXKxhGVaFN6i6Ky8XWw2AG-GJ46vgvm11I-bLAgMBAAE",
+        "admission": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAqY3rnhsaVZW33EY8YpEH8ogurO64VuEBdbEZl8eIR9G68ABgtBiuv4vRV6Omxr3h90Z2rKd_kDsjWG5GQt_ZO7OmuYEMEujL6Si1irh8tRLJ1m_U8V10OYydt8sJebn9P_FvHasuZ1HxBy7i1SeQhJdzjgw8i4u_ZgMFY23xcBjS938F_ZOU3_0zO2xj4kfu3tasaUpWqDynheTDtotrfOm3ySQe722LX2wFV76JLRmk9CC-Hk8YJUnnEJGSFKAQpi9bsjE2wzv00ZHmxQpYEER6kpV7R3wxJ3Do-hJmk0JsWRJHia_gVxmTfMYXNl8ONuAYQc-DEW18fPkZVHac-9eCbDMyjH65AYhui053YuOrT_lO9L7oy6TXiHW8E3boyvdttUziGS0Rm1P5FZTSqZAqT7N6PUnhlFBV5U32tVkH9KXPSKtKYXW5KVdE4Qwlu83NS0mzf9es62yI-TLtiSC4fVQ38sL9Er6PhFx72JobIiiNGbGf7545wn6kFZD7AgMBAAE",
+        "guest": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwpAMvnaDuSD3-lJtZvR8O9QhILY8lzntrFYP1HL6212QG6Egf8OuvJQPb9ny872eNzKQPzk0aZP67-E5KI2DxfsDW1nAXY0akNr9wp1-GfNQQIgU9sQZLyjEXEC1ynrTWvFRDPadKnJm8Q034XXqNIwuPTgafjDFYHXfYUZz8SU2VQz8XZPwoidA_j5dkZ6gH-uIdk6JIfFg94sV9wqpl_7AKKUeWJLlxr65m534j5igwhhcajf_H5OjtdxGjNKBBzuxBHM51A76g8FX3dx-nm576Qy4pMNKegr2871O5jwxPaKrZvOkrLdNHe8QAPQpHmyDTGBPffBYyr0lcol2zFA0iUtWnlfhd0f1yi48n68Q2BnGMUAkUIJgV397X5eDB82RBSvMGc3aUo1OEKc6KPsCE06u6IZDCzDuUq_bc2ATkMcPvzSCKTDrMKR8qUDwm35bH3qOREcTe7KaCJtORJdhTGn6Ll2r323kn_cJ1FVhFg51z5mg9tbHQmh84QWTAgMBAAE",
+        "guest-withdrawal": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApkXo7l0xII2CIviWUWQHZpWiBeAs9IvJQglfoqWZDNAHOFSoVtz5QnOnaS6kZuVel2EMZcl3f_dRsmuhYmUBaqU3RUTz2pQWHfDl5-fhFb0dh-yuY7fWw7gYOFHKXHLHFG8uJ4uJwq9Evz4gOM5ubqvGkXDwwMbjRjNH_4n_DQlR2lN_IrpiRrQA4nAjAWIn3qLuJLraDDHDKav6r9hRND_q-KmOpCeuda2wnKNjeaidFWhvZdIT8IQQysR3Kk72Jv8xZOQeyNPZArcjFBTxqb3bdFxEkYTNJ1p9yOQ_ow4b4TQm_cuqYlK6SylB3NgGNMICJUbbIP4ocpmvS-ujjvRT-0zHSQeottqLWACMCCemNZfnJ_OIQo7qb5YGyJ-Xryb_jjLCGS780zzbSAFZJRkQevNNLb2O5k55iTANgX7aKfnC3DKDfdKXWBnI8KxlyDZBiOTvYvmMevcsi0CqYnZDmDN8jMLVZddXVuBPycc_fFINXqngrABFAEItytk7AgMBAAE"
+      }
+    },
+    {
+      "epochId": "2026-10-29",
+      "publicKeys": {
+        "ticket": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA10OVFSTWZ2VHU53kFMbk92jgM3xYDqRCy7BvDzEBrWBCxRpEP9f6CtzzV4dJQ8gxj85hlZMvmA3ueJl64SVaIHdG7B1Rc5velsMHiJnor1s28qWY2aSzyQrbzmQIdnMrsKNlVl9SfrbNsYi6jEFzVK5WGjKlZEn8YRfrP5KoHe6zq3dp0MOByhUsTMHddeSsRGb95zTib8MyPjdJLM2xuV7PYa1FQqQs105_wrhalxjeOsEJ4KeKEqjTnkdPyBlD2d7ooOTvhvhTs5PfBx5sGtw6Sgv11mKaq4p1pIHhbUNKWlQWtV-T9r2e74aFSzhM8YR2jtKQ1FpbBD7s4zoh0_eR-H7V3_36BzVdqTNBAqxin9gLGP02QN1CufjddvagUrENGt6XuH2GKfDm0pXnut04onCFHkUMQ4Pd4KnmCCtYk12fJN9lvMsF0TrzkgK5TZZfcgvGkt-R709s8S1gX_01bOT0pu7SmlUZdEEMAsCIyU-JOzxPocfOhARf86mNAgMBAAE",
+        "admission": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApdYTM9NJKE9U1Bu_KDeDIklMImN3TLY4i4jIR0YJbm2055e5pvTf_5NIkDG1VFzsXvY7f8Nz4pwJ62O2PKdcxG4MYstQdkQbInfzfAUm8AqgvRB7diFczb_9ft8IbLfcL9EkED4wUyLb1HdIZSsL1xpJQRSI_OFf49O40I_ACKEZYY4lCRlrxryr96KLi9YyXAGXqgJ2YaEQ0KWxBnd3-cYIqhuauyruKQ-yXQciWXHnfcI7zLf6Z4W9cLV9ZzpHF5BsXabY6dzxEDgjrtCOvKaZ5y_iinHbU8Mpg6S_ttRjQJHqFq0TCACrqzbMgkTr-nR3hgEjzp2_tqehlG-8w3dJmH-DU71QkYNPH9XwxOo_rNn7ctdd4Vf-ijiKEs_jSPlW4Cgfzax93U2rZlgRRu8MVbaGj6AZuSLZ2mO45bcbLptVcvxup-XkZ8fc1vJfy05NoAmw8QnrmAlSaVomuqcxT0iRph2lV6_Q9D863sLtC2-KlKV8WFciTbpaUQcPAgMBAAE",
+        "guest": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuM9T8a5qyH_agQGHk_FKDzQzazLTAFYTJXxm6ChExPLaiKGS0szirLXK95d7WoOrgxdrL_pMLwMrYntZINLXZX--OtHkJO3jX6i41QYXtkDQDG1B8Jw-aAgAX973Xy03Kh0-ylhOoHMFoGZJVr7J2dZ4PvZgiSmV9YyEff0qeP1_3QjZ1Eqd-CncEz9wyE7LjzyMWSYTfcCDS-TKgy1JBxyUbFfTMxwPumPr_hdc7uxJJu8eI4CnrpkpVmZsQ9KKEl9wJg1NQHHKFZezdvy4Hf5juuIoPbDpXeWCLm1fx7W74d3NC2xIo2M-LDs2lTR2iy77rONVOIXyXp0P47FH5yrfEtVPm8Nw8Gom-S636s2jFLVr5ss7pZIoGG5VAWoaQTqqYah4s1wSo_4buRIyAKIup-E3kUn0axOBCrwiG-NxC56MzZzYyMOQe2_JjhERwbZOppKq5TmJRwPSOl6Y0gdCHFL4qHS0uJd79zBKW4qUc8ts1PxiGwzOUUw42OLXAgMBAAE",
+        "guest-withdrawal": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuho7N9-R8Bj1O_DF3HYGO0UcckXKcfnFNTAN--mp96aso272pIm6ovaX7rUn496DgK27nXKCl-FwrcBDpLHwbqs6eo9C5H2VpLEZz55LjOQZEycaxUARr3ALv_tqfbHl_j3xrdXTuNLqEmRQJJApHe2ESQP128DJs_0nBFGHS5k7MBOHv6UqqFIvJyTBodQZaclJ_CaCCgRXqQToGVF0-P3IHhPESAl41mVoSuby9dumrdVviE-rLFjbHkzxX1Bq5GShD0-hSo0YchKoLMty1OUh_H9GgPCxgQAwjXRvM_xYd3kCAOEkYhC-19jkzu6TnG2BDsZ_y3ItAieVBmMTkRZ1JMo3etehn4c3QFjw1vPiT4uBwLnHniV4o6tzzFrMiu7wiQGfLHkxGmo_1rtu9HUuYLAtRyByFB-1JYGGJxsN4ik8AQZJ7HBqrglE_bOSAGEEtMUg1O3kQ0VFPRDnh1Vsahd_HZCDLgrkkFyGDQDGrdahn6KtM0P-EK_LeVHvAgMBAAE"
+      }
+    }
+  ],
+  "excluded": [
+    "challenges",
+    "ticket_issuance_cache",
+    "email_queue",
+    "budgets",
+    "admission_upgrades",
+    "explore_snapshot",
+    "submissions_log_days",
+    "publication_state",
+    "attestation_statements",
+    "public read schema",
+    "intake_*",
+    "scratch_*",
+    "SERVER_SECRET",
+    "config"
+  ],
+  "serverSecretFingerprint": "5ecec21a933b90b810e41c931149ac8f68d5ff994e2c5aeef17da98e3d5695ce",
+  "problems": [],
+  "raw": {},
+  "digest": "f8b5149605b736336b01462efd5877286db32734d26a9b7d640e583a5919bcec"
+}

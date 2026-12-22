@@ -1,0 +1,227 @@
+{
+  "format": "petitions-instance-archive",
+  "version": 3,
+  "createdAt": "2026-11-29T15:23:47.444Z",
+  "migrations": [
+    "001_release.sql",
+    "002_blob_revisions.sql",
+    "002_goals.sql",
+    "003_issuance_request_fingerprint.sql",
+    "004_publication_anonymity_floor.sql",
+    "005_public_read_schema.sql"
+  ],
+  "records": {
+    "log": {
+      "file": "records/log.ndjson.gz",
+      "count": 21,
+      "bytes": 3398,
+      "sha256": "e1611bfdbc37223866eabe0bd65f3d82ad8d481238e13068d83f0aa278473548"
+    },
+    "queuedLog": {
+      "file": "records/queuedLog.ndjson.gz",
+      "count": 1,
+      "bytes": 407,
+      "sha256": "6272a0afaceb6c559617ecb57f7f739e3028d028a89cc6186ac0ace93416f200"
+    },
+    "account": {
+      "file": "records/account.ndjson.gz",
+      "count": 6,
+      "bytes": 423,
+      "sha256": "2978cc1bb11ed07c111028d2717c67b6da4b021fbfacbbdc247f175761b0beb7"
+    },
+    "credential": {
+      "file": "records/credential.ndjson.gz",
+      "count": 5,
+      "bytes": 652,
+      "sha256": "edab500bf59946b03d56033ac5a582aa3abdd70cb7cd2c04a1a75ea8fd68370c"
+    },
+    "keyring": {
+      "file": "records/keyring.ndjson.gz",
+      "count": 6,
+      "bytes": 1315,
+      "sha256": "4c3e7f9aa81177a5b3e4a9061b686b7bc2f6cf4b4fdf260e150975dfe65f1522"
+    },
+    "profile": {
+      "file": "records/profile.ndjson.gz",
+      "count": 1,
+      "bytes": 194,
+      "sha256": "d9210f339999d03b20d37e13f2f52857486df5f08c7ae9a27196b01720041119"
+    },
+    "blob": {
+      "file": "records/blob.ndjson.gz",
+      "count": 2,
+      "bytes": 260,
+      "sha256": "1264a0682909b708c0120a2b085a658f35efeda8a573bb5143168547531f05e3"
+    },
+    "administrator": {
+      "file": "records/administrator.ndjson.gz",
+      "count": 1,
+      "bytes": 138,
+      "sha256": "2072488d05d1b546a5e7c0d590d06682b132dde8736f5ca08310bf84735e0b41"
+    },
+    "deletedAccount": {
+      "file": "records/deletedAccount.ndjson.gz",
+      "count": 1,
+      "bytes": 81,
+      "sha256": "ebff3faae441169e19d235e80c21069010c050bc6094b65a3dad61f2c2cbf853"
+    },
+    "group": {
+      "file": "records/group.ndjson.gz",
+      "count": 1,
+      "bytes": 150,
+      "sha256": "9781f244b12cc4f99bf769fb954dccb0f639600a8737a4a4470978a458b30284"
+    },
+    "groupChange": {
+      "file": "records/groupChange.ndjson.gz",
+      "count": 2,
+      "bytes": 395,
+      "sha256": "fbbdfe1d07e191c74bc0e96474acf1660640347818f4efa8e526aa6331c0933c"
+    },
+    "pendingCommitment": {
+      "file": "records/pendingCommitment.ndjson.gz",
+      "count": 1,
+      "bytes": 115,
+      "sha256": "c34bd619e515c1943e9e97a3122769d9a981a589b373517b762fc17a35aacaf2"
+    },
+    "ticketEpoch": {
+      "file": "records/ticketEpoch.ndjson.gz",
+      "count": 2,
+      "bytes": 12519,
+      "sha256": "5eb482b1535f5720ca626dc5b98cfaf4d022dd019f96cb2dd3882c3cc307e548"
+    },
+    "spentTicket": {
+      "file": "records/spentTicket.ndjson.gz",
+      "count": 5,
+      "bytes": 264,
+      "sha256": "671cfe7c772cbbdd24ec9c885e1b7032631890feb8f9e7036a6730bf75bafe9d"
+    },
+    "spentAdmission": {
+      "file": "records/spentAdmission.ndjson.gz",
+      "count": 1,
+      "bytes": 102,
+      "sha256": "6ead568e062a93e8e6ecf652fe6279df05cc4cbbfd6591ed38c1a3df89e1b9b2"
+    },
+    "spentAllowance": {
+      "file": "records/spentAllowance.ndjson.gz",
+      "count": 1,
+      "bytes": 152,
+      "sha256": "676963a782d9a8db5d79d6287dff0ba1d67c9fd4fd9161540f9d4c2e8c283ac8"
+    },
+    "petition": {
+      "file": "records/petition.ndjson.gz",
+      "count": 3,
+      "bytes": 2372,
+      "sha256": "13a553e9f7c7b152716c1da2df76a31a2c4343897ff38540f22705e21e344cca"
+    },
+    "petitionChange": {
+      "file": "records/petitionChange.ndjson.gz",
+      "count": 10,
+      "bytes": 1122,
+      "sha256": "981466e887d4c678c7c78f9270d89cc0468c5263002ff71bfb79e5d916b1a804"
+    },
+    "removal": {
+      "file": "records/removal.ndjson.gz",
+      "count": 1,
+      "bytes": 126,
+      "sha256": "1d2dec4a9bc99b96df50c6dfc33d10bb9bc6303142c765f860a6721fddf9fb6a"
+    },
+    "moderationAction": {
+      "file": "records/moderationAction.ndjson.gz",
+      "count": 4,
+      "bytes": 367,
+      "sha256": "965957141797cbd9e5442f29ce18dd01181e4662c69f61ff06076d4ce2cbaa62"
+    },
+    "limitChange": {
+      "file": "records/limitChange.ndjson.gz",
+      "count": 1,
+      "bytes": 387,
+      "sha256": "6fddc9ef1f20f04c000fc4b767e4d1a11e1ff6437149a6b833a6824d516f9fd2"
+    },
+    "limits": {
+      "file": "records/limits.ndjson.gz",
+      "count": 1,
+      "bytes": 297,
+      "sha256": "7a056f03ee329271fe01dead27b80891d057472bc5710c48b029df91901e32c2"
+    },
+    "report": {
+      "file": "records/report.ndjson.gz",
+      "count": 1,
+      "bytes": 201,
+      "sha256": "bd7b97406d17962ef1b837bcadf4fc9876976394c42f0e2818f45ec639442929"
+    },
+    "submission": {
+      "file": "records/submission.ndjson.gz",
+      "count": 8,
+      "bytes": 6722,
+      "sha256": "fa065ff6872db9fe478830afb62ce1898d8189fda6f1f85983fa6baaad4a19da"
+    },
+    "withdrawalNotice": {
+      "file": "records/withdrawalNotice.ndjson.gz",
+      "count": 1,
+      "bytes": 1535,
+      "sha256": "3da79415b5cb69076c3cf0221aaa4f488b8d010084d45c35e05b1836f789f54f"
+    },
+    "retrieval": {
+      "file": "records/retrieval.ndjson.gz",
+      "count": 1,
+      "bytes": 540,
+      "sha256": "5ef350b015b5ec65d0604b28b146ea12746291fa5ac88cbc18616327272df03f"
+    },
+    "signatureLog": {
+      "file": "records/signatureLog.ndjson.gz",
+      "count": 7,
+      "bytes": 706,
+      "sha256": "9065a0a388615d84fe29674329ace365eb2a15bb779cd6367122250e3de92b53"
+    },
+    "queuedSignatureLog": {
+      "file": "records/queuedSignatureLog.ndjson.gz",
+      "count": 1,
+      "bytes": 177,
+      "sha256": "4c872ca70beb8ff3026d5ed2b3ac205789af17dbc6ef2f19205179c548e11150"
+    }
+  },
+  "plugins": {},
+  "blobRevision": 3,
+  "epochKeys": [
+    {
+      "epochId": "2026-10-22",
+      "publicKeys": {
+        "ticket": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu8nIOfLOdd027QNWPRXdHr0QCOta1-7F1xsvA8vYoShvxxw6QR0qj07kfAiNkJ2gxXFPSi20WCSJtEQbzuWqx2dKBxYAUFIforLGkcJY8Plo7WvRhkDQ3ZEsTIFY5hGbKW3MNgh9aLNqFq52dGZfDgv0PXidhBAkiijyRv-sthQNnl4icOOJviiqRJO3j1KKyUZfVDYuStLBR30893THnBwkNO4miMqI8dtp1jGPaJ3aVLSW8Dd2pZ7I8fD-8lWj07hj42z1mKvSoCWS8ddAM7wwFrdrTbTlYUqb9ABPQNtZ4fbO4ZUc12EKVH-k-xE4IPZQ0PkqaU6tXpFG04W7EQIDAQAB",
+        "admission": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxm4M9QsUACUA6kQwsSsSHlh41D-bPkQadbdOOK3Ys1hV9i4LHrqPqGQW9MUfGCwadtuvgEk3AQxO5uyhlub0qpXU-6OfBFBB7Sp4PxdGs3B0YGwZGwbSGt4DsEtNIpZMIo6S967gvTSevT7nkvVMz-URzuiuTMwafhAhocKJVgi3Gs1whDmT5rBSwuUvHWXwCMEsJibZLxEhi8AWddlVThW_nhU5Eurc5o9xiEV9NCRJr_bri0pUwSlKTLrnFpys2WG8wNJtCnpYAbWx_68dNHyykrZlswB1uaeqvZ0_YH27P-RObh1KXe1LxowKgWPyInTsSOBaf27oMBsT3cK7ywIDAQAB",
+        "guest": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx31p1-HGgUCCwKPo2XSd1R5e7PRTm3WkQfdVFR7Pmm7I0lbKy9CzpCpPlhMDTDAH9OqghAr-53WcFkJKCNPh7_IPcWVJBMuCFstVWjQ0oeVz_flhjtwAButPdRChsw_5lz_o18Cfm0jNfucER5xHj8f1GkWYdCTQcvDzh8r9PUSDs_5a46zaZuDEnZfjKhHEKt8KwWNKCzUN900n9hqaKkikGhdtP88x7ZLbdyt3bjIwKRnJYouC_6yLW1OworL3q3jqK0FLfpym-IXWQDj227DXmw22aZxhAEn6QkQSvtpmvmNE5s5bw1laFmRm7-KWy6_U1PdSUZJkGBD_bCGFcQIDAQAB",
+        "guest-withdrawal": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5INIgrBNe3YE4vExg4ejC7XEQfiL9XPcqHAFFd9is8ma0vCSXMYoqYKxIeoX4c2OuvcdPBsiqfVZaecSazeXjIv64MuUBh5pAQixDFa1IcLap0UGbHGJ8hfM16kEgRiB8Vr_ggwO_SnB-BB9OrxTjNyD3oNGXGV6CW5zjU4PsbO1GyC2GoxiCYju7E9rihVJQFn2tjGenzCU3QvTGAu8lQEEadoWAITAiFAhOXh-8z-ov8D03VHii4a2U37jmTHuWtQV73KiBcSD80NyLWAikKygwEAdsaB1rhYJmpKtlTVousnzcjp2vrMqazHadJSgoctOgFkIfEhgVLepNKWMeQIDAQAB"
+      }
+    },
+    {
+      "epochId": "2026-10-29",
+      "publicKeys": {
+        "ticket": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoFce5jiOfRIaF1Z9fPTylPvWohfSu7MniGC00GN8PmxsvP9r2moZTVbgLJA9w2X3Y_rdtBIjqZf5GPnBXZW8z3mb8WZuJT6gAcGMHdo16Ctv-2RB6ack9qgJqy9Axf1cAQUV94SdFkjLL4qgDo5aR8Ha00mX6vn9ctGA6QZRO46eBZ4YgsbH6eNt_SUmPR46cxzTbvH_QhXM5SAHjSwRQLeXKJG7zaNGOZQ2CD5sgwAGOUHiTaRziGr_tn_pc7q5zih2QzXPU13q57fcUIo7SwSdf_LIxJBowPYgj96ZUyb3Jn4PI4NMRGSnkL9mAy_n6bKqtYfJrRY4HGnKgWlmtwIDAQAB",
+        "admission": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA35C9cwWwFH1XRiL7fPdW_SDaOLU4NepqnU9_Q1s8v0osj6I4ZyuBVoZ8BIvhdO5TejF7k5ErCnBz-SyNgmswL0fU3QOd_QFf37fU0vyp2UZXS9_5U-4nB8IL1MMEeEgB6GwK7rNlTdgnVBIhOwz8HhucYGYEXQuC6JSuswZmHH-KZ4w_dQO3FY25Sfnj0WF_LkV3VMKwhfiKMjczhHVmwofTphZMihctmgd7wNk7pDjP0CmYEaz-Htwqz490-BPVFXj_JjZ3_Gndkw2R_rDcutHQ6PqeJV1_vG9aahCqksvqHKZgnkgRDkRFJ07hqlCRMlLHRYPVHJdhME7wdEGeDwIDAQAB",
+        "guest": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo034pE54x7zjCs-d-5LkNc4kgdgthsaYErFkh1jm9HiK_X1PeBA44KZH8c__x3G_LkqJRI-K92G2OQQQI9CwbrPHr3VX3aluA9ndpCSk9q5chIMRoInUbq0_qU3gZgmtB0GMNKJaej-VQs-HO9COzcDpjhxsjEttKUSJ4BDyZhQeFM9Fz_R0EnUx5m5Dzz1SS8yYjImB7Ay8-bPRN5hyT9Xz93OfwuslLh8rRCeVFygVcoPaL3XrlO6M2zr1t1RUTmJLCQC-Fx8oOtcUX7QP89ueaLOjQu79HLGmZLFwRhLEqsSB5HHFv_LDUbyhGIgdH5DmE6RVzHmnbDGS9_uViQIDAQAB",
+        "guest-withdrawal": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAi9-GXnOUDF2Ph6h1sYDw75Otf0zRC3zqjNM5-8WUJGQsSW7rAEb_NUFjgHL_UCySTXitz40uHE6uw7O4JlYsVKGFoi76rkyRoqWjyJ1vtBUS95joFjKJv4vVZ0n8cHYZpPpbfJuO5x1NOIjvGIcdkjIbm59x9qpAYt90UAPM0fMUJ7tz7Sl4BKMoVS8qfDMD5kG2Pjk0A8TcGeHG3rlysDO8CFrKzoMD9YxYqpOsYcyOaidlUKlwwnQSSG7nRXAz9wOJTrM09wMIiERaeorO4XC9PyL6UBdXBrXQaWVBvm6eWci3E7mZL8Rqvz4MV6NkEmWGeFFCP1SCuz-zaKa7GwIDAQAB"
+      }
+    }
+  ],
+  "excluded": [
+    "challenges",
+    "ticket_issuance_cache",
+    "email_queue",
+    "email_rate",
+    "admission_places",
+    "admission_upgrades",
+    "guest_places",
+    "admission_domains",
+    "report_slots",
+    "withdrawal_places",
+    "explore_snapshot",
+    "publication_state",
+    "public read schema",
+    "intake_*",
+    "attestation_statements",
+    "scratch_*",
+    "SERVER_SECRET",
+    "config"
+  ],
+  "serverSecretFingerprint": "5ecec21a933b90b810e41c931149ac8f68d5ff994e2c5aeef17da98e3d5695ce",
+  "digest": "7c0524ea1d50812b39840c310b753164aacd955d07147db054746542e0d64222"
+}
