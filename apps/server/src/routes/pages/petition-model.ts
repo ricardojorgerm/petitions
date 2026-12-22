@@ -40,8 +40,14 @@ export async function buildPetitionViewModel(
   const { storage } = dependencies.context;
   const { slotMinutes } = dependencies.context.settings();
   const publicDay = today(dependencies.context);
-  const activity = await storage.submissionActivity(petition.id, addDays(publicDay, -29), publicDay);
-  const profile = await storage.getProfileByAccount(petition.authorAccountId);
+  // Asked together, they reach the database in one trip.
+  const [activity, profile, received, downloads, history] = await Promise.all([
+    storage.submissionActivity(petition.id, addDays(publicDay, -29), publicDay),
+    storage.getProfileByAccount(petition.authorAccountId),
+    storage.countLoggedSubmissions(petition.id),
+    storage.countRetrievals([petition.id]),
+    storage.listPetitionChanges(petition.id),
+  ]);
   const identity = await dependencies.hook(
     "author identity",
     dependencies.resolveAuthorIdentity?.({ accountId: petition.authorAccountId, petitionId: petition.id }),
@@ -61,8 +67,8 @@ export async function buildPetitionViewModel(
     signaturesBlocked: petition.moderation.signaturesBlocked,
     // What the closed slots show, and since when: the counts move one slot at a time.
     counts: {
-      received: await storage.countLoggedSubmissions(petition.id),
-      downloads: await storage.countRetrievals([petition.id]),
+      received,
+      downloads,
       delayed: publicClockDelayed(dependencies),
       slotMinutes,
       asOf: floorToSlot(dependencies.context.clock.now(), slotMinutes).toISOString(),
@@ -86,7 +92,7 @@ export async function buildPetitionViewModel(
     // Used only to suppress relative labels if publication has stalled across midnight.
     relativeDays: siteDay(dependencies.context, actualNow(dependencies)) === publicDay,
     preview: false,
-    history: await storage.listPetitionChanges(petition.id),
+    history,
   };
 }
 
