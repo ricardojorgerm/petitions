@@ -107,6 +107,13 @@ export function clientMessages(dependencies: ServerDependencies, locale: string,
   return kept;
 }
 
+/** The administration section's messages: there "illegal" is named in full, as in the terms. */
+export function adminMessages(dependencies: ServerDependencies, locale: string): Messages {
+  const messages = clientMessages(dependencies, locale, "administration");
+  const illegal = dependencies.translator(dependencies.offeredLocale(locale)).t("terms.hosting.short.illegal");
+  return { ...messages, "moderation.category.illegal": illegal };
+}
+
 /** A delivery list's words, its fields' names too, in its petition's language (`offeredLocale` when not offered). */
 export function listMessages(dependencies: ServerDependencies, document: PetitionDocument) {
   const locale = dependencies.offeredLocale(document.locale);

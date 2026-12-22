@@ -20,7 +20,7 @@ import {
 import { fromBase64Url, verifyKeyringWrite } from "@petitions/crypto";
 import type { ServerDependencies } from "../dependencies.ts";
 import { errorResponse, readJson, type SignedInContext, type SignedInEnvironment } from "../http.ts";
-import { clientMessages } from "./pages/messages.ts";
+import { adminMessages } from "./pages/messages.ts";
 import { adminModerationRoutes } from "./admin/moderation.ts";
 import { adminQueueRoutes } from "./admin/queue.ts";
 import { adminSettingsRoutes } from "./admin/settings.ts";
@@ -79,7 +79,7 @@ export function adminRoutes(dependencies: ServerDependencies): Hono<SignedInEnvi
   app.get("/messages", async (c) => {
     const administrator = await storage.getAdministrator();
     if (administrator?.accountId !== session(c).accountId) return errorResponse(c, "not-administrator");
-    return c.json(clientMessages(dependencies, c.get("t").locale, "administration"));
+    return c.json(adminMessages(dependencies, c.get("t").locale));
   });
 
   // Everything below is for the administrator only, after the handoff.

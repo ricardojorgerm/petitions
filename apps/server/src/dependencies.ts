@@ -72,7 +72,8 @@ interface ModerationSignal {
 
 /** Optional automated checks a deployment module provides; the host knows nothing of how they work. */
 interface ModerationChecks {
-  signals(petitionId: string): Promise<ModerationSignal[]>;
+  /** Its findings, newest first, their summaries in `locale`. */
+  signals(petitionId: string, locale: string): Promise<ModerationSignal[]>;
   /**
    * Extra lists for the administrator's queue, with the module's own title and help in `locale`. Items are
    * petition ids with an optional plain-text note. The host adds the petition details and the actions.

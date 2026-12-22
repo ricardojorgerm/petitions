@@ -95,7 +95,7 @@ export function adminQueueRoutes(dependencies: ServerDependencies): Hono<AppEnvi
         })),
       ),
       reports: await storage.listReports({ petitionId: petition.id }),
-      signals: await signals(petition.id),
+      signals: await signals(petition.id, c.get("t").locale),
     });
   });
 
@@ -124,9 +124,9 @@ export function adminQueueRoutes(dependencies: ServerDependencies): Hono<AppEnvi
   };
 
   /** What a check module found; its failure only hides the findings. */
-  const signals = (petitionId: string) =>
+  const signals = (petitionId: string, locale: string) =>
     dependencies
-      .hook("moderation signals", dependencies.moderationChecks?.signals(petitionId), [])
+      .hook("moderation signals", dependencies.moderationChecks?.signals(petitionId, locale), [])
       .then((found) => found ?? []);
 
   /**
@@ -142,7 +142,7 @@ export function adminQueueRoutes(dependencies: ServerDependencies): Hono<AppEnvi
           storage.listModerationActions(petitionId),
           storage.getPetition(petitionId),
           storage.getPetitionVersion(petitionId),
-          signals(petitionId),
+          signals(petitionId, c.get("t").locale),
         ]);
         const last = history.at(-1);
         // Removed, or decided on, since it was listed: no longer waiting (and a removed one has no document).
@@ -203,7 +203,7 @@ export function adminQueueRoutes(dependencies: ServerDependencies): Hono<AppEnvi
                   state: petition.state,
                   moderation: petition.moderation,
                   note: item.note ?? "",
-                  signals: await signals(petition.id),
+                  signals: await signals(petition.id, locale),
                 };
               }),
             )
@@ -249,7 +249,7 @@ export function adminQueueRoutes(dependencies: ServerDependencies): Hono<AppEnvi
           state: petition.state,
           publishedOn: petition.publishedOn,
           moderation: petition.moderation,
-          signals: await signals(petition.id),
+          signals: await signals(petition.id, c.get("t").locale),
         })),
       ),
     });
