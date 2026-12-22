@@ -65,19 +65,19 @@ export const portugal: RegionPack = {
   officialPetitionLinks: [
     {
       label: {
-        "pt-PT": "Assembleia da República: o direito de petição",
-        mwl: "Assembleia de la República: l dreito de petiçon",
-        en: "Assembly of the Republic: the right of petition",
+        "pt-PT": "Assembleia da República: portal de participação (petições oficiais)",
+        mwl: "Assembleia da República: portal de participaçon (petiçones oufeciales)",
+        en: "Assembleia da República: participation portal (official petitions)",
       },
-      url: "https://www.parlamento.pt/Cidadania/Paginas/DireitoPeticao.aspx",
+      url: "https://participacao.parlamento.pt/",
     },
     {
       label: {
-        "pt-PT": "Assembleia da República: portal de participação (petições oficiais)",
-        mwl: "Assembleia de la República: portal de participaçon (petiçones oufeciales)",
-        en: "Assembly of the Republic: participation portal (official petitions)",
+        "pt-PT": "Assembleia da República: o direito de petição",
+        mwl: "Assembleia da República: l dreito de petiçon",
+        en: "Assembleia da República: the right of petition",
       },
-      url: "https://participacao.parlamento.pt/",
+      url: "https://www.parlamento.pt/Cidadania/Paginas/DireitoPeticao.aspx",
     },
   ],
 };
