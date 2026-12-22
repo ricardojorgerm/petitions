@@ -53,7 +53,7 @@ export const MODERATION_BATCH_MAX = 50;
 export const PENDING_ID = /^[A-Za-z0-9_-]{16,64}$/;
 /** How to reach a person: a web address or an email address. */
 export const isContact = (value: string) =>
-  /^https?:\/\/[^\s]+$/.test(value) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  /^https?:\/\/[^\s]+$/.test(value) || /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/.test(value);
 
 /** The smallest anonymity floor a site can set. */
 export const SMALLEST_ANONYMITY_FLOOR = 2;
