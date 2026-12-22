@@ -17,8 +17,7 @@ overrides:
   ws@>=8.0.0 <8.23.0: 8.23.0
   underscore@<1.13.8: 1.13.8
   cross-spawn@>=7.0.0 <7.1.2: 7.1.2
-# GHSA-xp5g-jhg3-3rg2 affects snarkjs <= 0.6.11, which arrives only through circom_tester (a circuit test
-# tool inside @zk-kit/artifacts that nothing here runs). Proofs are made and checked with snarkjs 0.7.5.
-auditConfig:
-  ignoreGhsas:
-    - GHSA-xp5g-jhg3-3rg2
+  semver@>=7.0.0 <7.8.6: 7.8.6
+  # GHSA-xp5g-jhg3-3rg2: circom_tester, a circuit test tool inside @zk-kit/artifacts that nothing here runs,
+  # asks for 0.5.0. Proofs are made and checked with this same 0.7.5.
+  snarkjs@<0.6.12: 0.7.5

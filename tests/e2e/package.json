@@ -6,7 +6,7 @@
   "license": "EUPL-1.2",
   "devDependencies": {
     "@hono/node-server": "^2.1.11",
-    "hono": "^4.13.23",
+    "hono": "^4.13.27",
     "@petitions/adapter-postgres": "workspace:*",
     "@petitions/adapter-smtp": "workspace:*",
     "@petitions/core": "workspace:*",
