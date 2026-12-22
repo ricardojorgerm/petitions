@@ -43,12 +43,11 @@ export function petitionCard(
   const progress = goals(result.milestones ?? [], received);
   const { next, previous } = progress;
   const standing = signingStanding(result, today);
-  // Listed entries give the count alone; the featured one gives it against the next goal, as the petition does.
+  // An entry with a goal bar gives its count against that goal, as the petition does.
   const showGoalMeter = (featured || compact) && next !== undefined;
-  const unit =
-    featured && showGoalMeter
-      ? t.t("petition.ofGoal", { target: next })
-      : t.t(received === 1 ? "home.signatures.one" : "home.signatures");
+  const unit = showGoalMeter
+    ? t.t("petition.ofGoal", { target: next })
+    : t.t(received === 1 ? "home.signatures.one" : "home.signatures");
   const lang = result.locale ? html`lang="${result.locale}"` : "";
   return html`<li class="${featured ? "petition-card petition-featured" : "petition-card"}">
     <div class="card-main">
