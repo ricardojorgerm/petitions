@@ -20,6 +20,7 @@ function pageWithSolver(failures = 0) {
   vi.stubGlobal("window", window);
   const asset = { dataset: { src: "/static/build/form-work.js", integrity: "sha384-x" } as Record<string, string> };
   vi.stubGlobal("document", {
+    documentElement: { lang: "en" },
     getElementById: () => (window.petitionsSolver ? null : asset),
     createElement: () => {
       const listeners: Record<string, () => void> = {};

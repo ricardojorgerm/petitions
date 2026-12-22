@@ -32,6 +32,7 @@ export interface EmailRouteRequest {
   blinded: Uint8Array;
   email: string;
   morePrivate: boolean;
+  locale?: string | undefined;
   /** Random client-chosen id of the device-local pending signature. */
   pendingId: string;
   /** The blinded admission token, when this device's identity is not in the group. */
@@ -263,6 +264,7 @@ export async function issueWithEmail(
             ]),
             kind: "signature",
             morePrivate: request.morePrivate,
+            locale: request.locale,
             requestedAt: now,
             epoch,
           }),
@@ -284,6 +286,7 @@ export async function issueWithdrawalEmail(
     email: string;
     pendingId: string;
     morePrivate: boolean;
+    locale?: string | undefined;
     epochId?: string | undefined;
     admissionBlinded?: Uint8Array | undefined;
   },
@@ -325,6 +328,7 @@ export async function issueWithdrawalEmail(
             ]),
             kind: "withdrawal",
             morePrivate: request.morePrivate,
+            locale: request.locale,
             requestedAt: now,
           }),
         });
@@ -342,6 +346,7 @@ export interface GuestEmailRequest {
   blinded: Uint8Array;
   email: string;
   morePrivate: boolean;
+  locale?: string | undefined;
   /** Random client-chosen id of what the device keeps waiting for the email. */
   pendingId: string;
 }
@@ -412,6 +417,7 @@ export async function issueGuestEmail(
           ]),
           kind: "signature",
           morePrivate: request.morePrivate,
+          locale: request.locale,
           requestedAt: now,
           epoch,
         });
@@ -475,6 +481,7 @@ export async function issueGuestWithdrawalEmail(
             ]),
             kind: "withdrawal",
             morePrivate: request.morePrivate,
+            locale: request.locale,
             requestedAt: now,
             epoch,
           }),

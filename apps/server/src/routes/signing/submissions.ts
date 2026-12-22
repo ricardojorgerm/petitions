@@ -41,6 +41,7 @@ const withdrawalEmailSchema = z.object({
   email: z.string().max(254),
   pendingId: z.string().max(64),
   morePrivate: z.boolean(),
+  locale: z.string().max(35).optional(),
   epochId: z.string().max(20).optional(),
   admissionBlinded: bytes.optional(),
 });

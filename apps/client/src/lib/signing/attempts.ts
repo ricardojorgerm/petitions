@@ -97,11 +97,11 @@ export function submissionVerdict(error: unknown, retry: boolean): Verdict {
  */
 export async function requestEmail(
   path: string,
-  body: unknown,
+  body: object,
   forgetPending: () => Promise<void>,
 ): Promise<"queued" | "maybe"> {
   try {
-    await postUniform(path, body, "queued");
+    await postUniform(path, { ...body, locale: document.documentElement.lang }, "queued");
     return "queued";
   } catch (error) {
     // No definite answer came: the email may still arrive.

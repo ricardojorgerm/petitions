@@ -283,7 +283,6 @@ export async function buildDependencies(options: BuildOptions): Promise<ServerDe
     }
     return existing;
   };
-  const defaultTranslator = translator(config.site.defaultLocale);
   const context: CoreContext = {
     // Into main at once; a split publication replaces it with scratch (`attachSplitPublication`).
     intake: directIntake,
@@ -301,11 +300,14 @@ export async function buildDependencies(options: BuildOptions): Promise<ServerDe
     secretBox,
     assertions: createAssertionVerifier(options.storage, relyingParty),
     regionPack: regionPackInfo(region),
-    renderConfirmationEmail: (link, kind) => ({
-      subject: defaultTranslator.t(kind === "withdrawal" ? "email.withdraw.subject" : "email.confirm.subject"),
-      text: confirmationEmailText(defaultTranslator, link, kind),
-      html: confirmationEmailHtml(defaultTranslator, link, kind, options.brand),
-    }),
+    renderConfirmationEmail: (link, kind, locale = "") => {
+      const t = translator(config.site.locales.includes(locale) ? locale : config.site.defaultLocale);
+      return {
+        subject: t.t(kind === "withdrawal" ? "email.withdraw.subject" : "email.confirm.subject"),
+        text: confirmationEmailText(t, link, kind),
+        html: confirmationEmailHtml(t, link, kind, options.brand),
+      };
+    },
     ...(options.sharedFiles && { sharedFiles: options.sharedFiles }),
   };
   const rateKeyBase = await secretBox.deriveSubkey("rate-limit");

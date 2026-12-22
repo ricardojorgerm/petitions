@@ -81,6 +81,7 @@ export const guestEmailSchema = z.object({
   blinded: bytes,
   email: z.string().max(254),
   morePrivate: z.boolean(),
+  locale: z.string().max(35).optional(),
   pendingId: z.string().max(64),
 });
 

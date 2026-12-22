@@ -201,8 +201,8 @@ export const PUBLIC_ENDPOINTS: readonly PublicEndpoint[] = [
     kind: "write",
     description: {
       "pt-PT":
-        "Pede por email um bilhete para assinar sem conta: `{ epochId, blinded, email, morePrivate, pendingId }`, com o bilhete cego para a chave de convidado da época. A assinatura cega, a chave da caixa de correio e uma cápsula selada da caixa de correio seguem só na ligação do email adiado, que não nomeia a petição. Quotas: a da caixa de correio, a de assinaturas sem conta por caixa de correio e por dia, e a parte do domínio. A mesma resposta e o mesmo tempo que `/api/tickets/email`; nada é emitido enquanto o administrador o tiver desligado.",
-      en: "Asks by email for a ticket to sign without an account: `{ epochId, blinded, email, morePrivate, pendingId }`, with the blinded ticket for the epoch's guest key. The blind signature, the mailbox key and a sealed mailbox capsule travel only in the delayed email's link, which names no petition. Quotas: the mailbox's, signatures without an account per mailbox and per day, and the domain share. The same answer and timing as `/api/tickets/email`; nothing is issued while the administrator has it switched off.",
+        "Pede por email um bilhete para assinar sem conta: `{ epochId, blinded, email, morePrivate, pendingId, locale? }`, com o bilhete cego para a chave de convidado da época. A assinatura cega, a chave da caixa de correio e uma cápsula selada da caixa de correio seguem só na ligação do email adiado, que não nomeia a petição. Quotas: a da caixa de correio, a de assinaturas sem conta por caixa de correio e por dia, e a parte do domínio. A mesma resposta e o mesmo tempo que `/api/tickets/email`; nada é emitido enquanto o administrador o tiver desligado.",
+      en: "Asks by email for a ticket to sign without an account: `{ epochId, blinded, email, morePrivate, pendingId, locale? }`, with the blinded ticket for the epoch's guest key. The blind signature, the mailbox key and a sealed mailbox capsule travel only in the delayed email's link, which names no petition. Quotas: the mailbox's, signatures without an account per mailbox and per day, and the domain share. The same answer and timing as `/api/tickets/email`; nothing is issued while the administrator has it switched off.",
     },
   },
   {
@@ -231,8 +231,8 @@ export const PUBLIC_ENDPOINTS: readonly PublicEndpoint[] = [
     kind: "write",
     description: {
       "pt-PT":
-        "Pede por email um bilhete de retirada sem conta: `{ epochId, blinded, email, morePrivate, pendingId }`. A assinatura cega e a chave da caixa de correio seguem só na ligação do email adiado, que não nomeia a petição. A quota normal da caixa de correio; nunca desligado. A mesma resposta e o mesmo tempo que os outros pedidos de email.",
-      en: "Asks by email for a withdrawal ticket without an account: `{ epochId, blinded, email, morePrivate, pendingId }`. The blind signature and the mailbox key travel only in the delayed email's link, which names no petition. The ordinary mailbox quota; never switched off. The same answer and timing as the other email requests.",
+        "Pede por email um bilhete de retirada sem conta: `{ epochId, blinded, email, morePrivate, pendingId, locale? }`. A assinatura cega e a chave da caixa de correio seguem só na ligação do email adiado, que não nomeia a petição. A quota normal da caixa de correio; nunca desligado. A mesma resposta e o mesmo tempo que os outros pedidos de email.",
+      en: "Asks by email for a withdrawal ticket without an account: `{ epochId, blinded, email, morePrivate, pendingId, locale? }`. The blind signature and the mailbox key travel only in the delayed email's link, which names no petition. The ordinary mailbox quota; never switched off. The same answer and timing as the other email requests.",
     },
   },
   {

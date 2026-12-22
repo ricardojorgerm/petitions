@@ -26,7 +26,7 @@ export interface RegionPackInfo {
 
 export interface ConfirmationEmailRenderer {
   /** `withdrawal`: the link confirms a withdrawal kept on the device; neither kind names a petition. */
-  (link: string, kind: "signature" | "withdrawal"): { subject: string; text: string; html?: string };
+  (link: string, kind: "signature" | "withdrawal", locale?: string): { subject: string; text: string; html?: string };
 }
 
 export interface CoreContext extends SettingsCell {

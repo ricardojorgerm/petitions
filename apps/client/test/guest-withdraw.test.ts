@@ -71,6 +71,7 @@ describe("withdrawing a guest signature with its email link", () => {
     privateKey = pair.privateKeyPkcs8;
   });
   beforeEach(() => {
+    vi.stubGlobal("document", { documentElement: { lang: "en" } });
     state.store.clear();
     state.key = { epochId: EPOCH, keys: { "guest-withdrawal": pair.publicKeySpki } };
   });

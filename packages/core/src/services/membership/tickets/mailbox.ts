@@ -115,6 +115,7 @@ export async function queuedEmail(
     link: string;
     kind: "signature" | "withdrawal";
     morePrivate: boolean;
+    locale?: string | undefined;
     requestedAt: Date;
     epoch?: TicketKeyRow;
   },
@@ -122,7 +123,7 @@ export async function queuedEmail(
   const windows = context.config.windows;
   const { slotMinutes } = context.settings();
   const delays = email.morePrivate ? windows.emailPrivateDelayMinutes : windows.emailDelayMinutes;
-  const message = { to: email.to, ...context.renderConfirmationEmail(email.link, email.kind) };
+  const message = { to: email.to, ...context.renderConfirmationEmail(email.link, email.kind, email.locale) };
   const pendingEnds = minutesFrom(email.requestedAt, windows.pendingSignatureHours * 60);
   const redeemUntil = email.epoch?.redeemUntil ?? pendingEnds;
   return {
