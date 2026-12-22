@@ -142,20 +142,20 @@ export const language = (locale: string): Language =>
 
 export function layout(input: LayoutInput): SafeHtml {
   const { t, colours = BRAND } = input;
+  const languageLink = (locale: string) => {
+    const url = new URL(input.currentUrl ?? "http://localhost/");
+    url.searchParams.set("lang", locale);
+    return url.pathname + url.search + url.hash;
+  };
   const languages = (input.locales ?? ["pt-PT", "en"]).map((locale) => {
     const { code, name } = language(locale);
-    return { locale, code, name };
+    return { locale, code, name, href: languageLink(locale) };
   });
   const path = new URL(input.currentUrl ?? "http://localhost/").pathname;
   // A petition's pages belong to Explore: the link is marked as the current section ("true"), not the page.
   const section = currentSection(path) ?? (input.social ? "/" : undefined);
   const current = (href: string) =>
     section === href ? html` aria-current="${path === href || path.startsWith(`${href}/`) ? "page" : "true"}"` : "";
-  const languageLink = (locale: string) => {
-    const url = new URL(input.currentUrl ?? "http://localhost/");
-    url.searchParams.set("lang", locale);
-    return url.pathname + url.search + url.hash;
-  };
   const navigation = () =>
     html`${NAVIGATION.map(({ href, key }) => html`<a href="${href}" ${current(href)}>${t.t(key)}</a>`)}<a
         href="/conta"
@@ -170,9 +170,9 @@ export function layout(input: LayoutInput): SafeHtml {
   const shortLanguages = html`${languages
     .filter(({ locale }) => !menu || menu.includes(locale) || locale === t.locale)
     .map(
-      ({ locale, code, name }) =>
+      ({ locale, code, name, href }) =>
         html`<a
-          href="${languageLink(locale)}"
+          href="${href}"
           hreflang="${locale}"
           lang="${locale}"
           title="${name}"
@@ -187,9 +187,9 @@ export function layout(input: LayoutInput): SafeHtml {
     return url.pathname + url.search;
   };
   const languageLinks = html`${languages.map(
-    ({ locale, name }, index) =>
+    ({ locale, name, href }, index) =>
       html`${index ? html`<span aria-hidden="true"> · </span>` : ""}<a
-          href="${languageLink(locale)}"
+          href="${href}"
           hreflang="${locale}"
           lang="${locale}"
           aria-current="${t.locale === locale ? "true" : "false"}"
@@ -270,7 +270,7 @@ ${input.body}
 </div>
 ${input.aside ? privacyAside(t) : ""}
 </main>
-${input.tour ? tourDialog(t, { ...input.tour, brand: brandMark(t, input.brand), texts: input.iconTexts }) : ""}
+${input.tour ? tourDialog(t, { ...input.tour, brand: brandMark(t, input.brand), texts: input.iconTexts, languages }) : ""}
 ${brandImages(input.brand?.footerImage, "footer-strip")}
 <footer class="site-footer">
   <div class="frame footer-map">

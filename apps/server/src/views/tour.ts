@@ -14,19 +14,50 @@ import { iconText, type IconTexts } from "./text-icon.ts";
 type Text = SafeHtml | string;
 const point = ([name, text]: readonly [IconName, Text]) => html`<li>${icon(name)}<span>${text}</span></li>`;
 
+const languageMenu = (t: Translator, languages: readonly { locale: string; name: string; href: string }[]) =>
+  html`<details class="sort-menu tour-languages">
+    <summary>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg
+      ><span class="visually-hidden">${t.t("site.language")}:</span>
+      ${languages.find(({ locale }) => locale === t.locale)?.name}
+    </summary>
+    <ul>
+      ${languages.map(
+        ({ locale, name, href }) =>
+          html`<li>
+            <a
+              href="${href}"
+              hreflang="${locale}"
+              lang="${locale}"
+              ${locale === t.locale ? html`aria-current="page"` : ""}
+              >${name}</a
+            >
+          </li>`,
+      )}
+    </ul>
+  </details>`;
+
 /** `brand` is the header's mark and name; `guest`, whether the site takes signatures by email without an account. */
 export function tourDialog(
   t: Translator,
-  options: { brand: SafeHtml; guest: boolean; firstVisit: boolean; texts?: IconTexts | undefined },
+  options: {
+    brand: SafeHtml;
+    guest: boolean;
+    firstVisit: boolean;
+    texts?: IconTexts | undefined;
+    languages?: readonly { locale: string; name: string; href: string }[];
+  },
 ): SafeHtml {
-  const { texts } = options;
+  const { texts, languages = [] } = options;
   const steps: {
     title: string;
     brand?: true;
     lead?: Text;
     points: (readonly [IconName, Text])[];
     /** Shown under the points. */
-    example?: SafeHtml;
+    below?: SafeHtml | "";
   }[] = [
     {
       title: "tour.welcome",
@@ -36,6 +67,7 @@ export function tourDialog(
         ["lock", t.t("tour.welcome.locked")],
         ["check", t.t("tour.welcome.unknown")],
       ],
+      below: options.firstVisit && languages.length > 1 ? languageMenu(t, languages) : "",
     },
     {
       title: "tour.travels",
@@ -44,7 +76,7 @@ export function tourDialog(
         ["mail", iconText(t, "tour.travels.site", texts)],
         ["pen", t.t("tour.travels.author")],
       ],
-      example: sealingExample(t),
+      below: sealingExample(t),
     },
     {
       title: "tour.charge",
@@ -86,7 +118,7 @@ export function tourDialog(
             <ul class="check-list">
               ${step.points.map(point)}
             </ul>
-            ${step.example ?? ""}
+            ${step.below ?? ""}
             <p class="tour-footer">
               <button class="link">${t.t("tour.skip")}</button>
               <span class="help-dots" aria-hidden="true"

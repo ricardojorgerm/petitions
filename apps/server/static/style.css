@@ -2812,6 +2812,27 @@ a.visually-hidden:focus {
 .tour .sealing-example > * {
   animation: none;
 }
+.tour-languages {
+  align-self: start;
+  margin: auto 0 0;
+}
+.tour-languages summary {
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+}
+/* The button's touch area, taller than it looks. */
+.tour-languages summary::before {
+  all: unset;
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+.tour-languages ul {
+  inset: auto auto 100% 0;
+}
 .tour-close {
   position: absolute;
   top: var(--space-3);
