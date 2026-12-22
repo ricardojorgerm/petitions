@@ -65,13 +65,11 @@ describe("the petition page's header", () => {
 });
 
 describe("the petition page's support panel", () => {
-  it("offers to sign, share and see the dates in one box, to take a signature back in a second one, then the tour", () => {
+  it("offers to sign, share and see the dates in one box, then to take a signature back", () => {
     const page = petitionView(en, { ...model(), currentDay: "2026-11-01" }).value;
     expect(sidePanel(page)).toBe(
-      "1 signature received Sign Spread the message 30 days left Start: 26 Oct 2026 · End: 1 Dec 2026 Already signed? Withdraw my signature New here? How signing works",
+      "1 signature received Sign Spread the message 30 days left Start: 26 Oct 2026 · End: 1 Dec 2026 Already signed? Withdraw my signature",
     );
-    // Without JavaScript, the tour's link leads to the help page.
-    expect(page).toMatch(/<a id="tour-open" href="\/ajuda">New here\? How signing works<\/a>/);
   });
 
   it("says when the count was last updated under the count, and keeps the fuller sentence further down", () => {

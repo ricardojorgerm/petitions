@@ -14,6 +14,18 @@ import { iconText, type IconTexts } from "./text-icon.ts";
 type Text = SafeHtml | string;
 const point = ([name, text]: readonly [IconName, Text]) => html`<li>${icon(name)}<span>${text}</span></li>`;
 
+/** The way into the tour from a petition, beside the operator's tip image where there is one. */
+export function tourLink(t: Translator, tipImage: SafeHtml | "" | undefined): SafeHtml {
+  const text = t.t("tour.link");
+  const [question, action] = text.split("\n");
+  if (!tipImage || !action) return html`<p class="small"><a id="tour-open" href="/ajuda">${text}</a></p>`;
+  return html`<div class="tour-link">
+    ${tipImage}
+    <h2>${question}</h2>
+    <a id="tour-open" class="button secondary" href="/ajuda">${action}</a>
+  </div>`;
+}
+
 const languageMenu = (t: Translator, languages: readonly { locale: string; name: string; href: string }[]) =>
   html`<details class="sort-menu tour-languages">
     <summary>

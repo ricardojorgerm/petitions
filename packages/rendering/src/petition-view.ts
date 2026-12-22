@@ -153,6 +153,7 @@ export function petitionView(
   model: PetitionViewModel,
   published: () => SafeHtml | string = () => "",
   sharing: SafeHtml | string = "",
+  tour: SafeHtml | string = "",
 ): SafeHtml {
   const document = model.document;
   const chosen = model.textLocale ?? t.locale;
@@ -282,7 +283,7 @@ export function petitionView(
         </div>
       </section>
       ${model.state !== "purged" && model.state !== "draft" ? html`<p class="withdraw-line small">${t.t("petition.alreadySigned")} <a class="withdraw-link inline-target" href="/${model.slug}/retirar">${t.t("petition.withdraw")}</a></p>` : ""}
-      ${model.preview ? "" : html`<p class="small"><a id="tour-open" href="/ajuda">${t.t("tour.link")}</a></p>`}
+      ${tour}
     </aside>
     <div class="petition-main">
       <section class="petition-text" aria-label="${t.t("petition.text")}" lang="${language}">

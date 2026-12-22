@@ -14,6 +14,7 @@ import {
   type WithdrawPageData,
 } from "@petitions/rendering";
 import { downloadedQr, sharingControls } from "../../views/share.ts";
+import { tourLink } from "../../views/tour.ts";
 import { toHex } from "@petitions/crypto/primitives";
 import {
   currentLimits,
@@ -98,6 +99,7 @@ export function registerPetitionPage(app: Hono<AppEnvironment>, kit: PageKit, ca
             )}
             ${statusRegion()}
           </div>`,
+          tourLink(c.get("t"), kit.tipImage),
         )}`,
       {
         script: "share",

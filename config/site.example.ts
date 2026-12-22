@@ -46,7 +46,7 @@ const config: SiteConfigInput = {
     // nameImageDark: "name-dark.svg",
     // A simpler mark (SVG) for the tab's icon and the other icons up to 64 pixels; larger ones keep the logo.
     // icon: "icon.svg",
-    // A decorative image (SVG) beside the editor's first writing tip.
+    // A decorative image (SVG) beside the editor's first writing tip and a petition's link to the welcome tour.
     // tipImage: "tip.svg",
     // A small decorative image (SVG) in the background: beside the home page's search, and above the footer.
     // skyImage: "sky.svg",

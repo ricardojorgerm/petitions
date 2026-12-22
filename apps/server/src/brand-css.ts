@@ -32,10 +32,11 @@ const RECEIVED_IMAGE = `.received-image { display: none; }
 `;
 const FOOTER_IMAGE = `.footer-strip { display: block; flex: none; width: 100%; height: auto; }\n`;
 /** The writing tip heads the editor's side column in the first step; phones have no room for it. */
-const TIP_IMAGE = `.writing-tip { display: none; }
+const TIP_IMAGE = `.tip-image { width: auto; max-width: 100%; height: 5rem; margin-bottom: var(--space-3); object-fit: contain; }
+.tour-link h2 { margin: 0 0 var(--space-3); }
+.writing-tip { display: none; }
 @media (min-width: 56rem) {
   #editor[data-current-step="1"]:not(.hidden) ~ .editor-tools > .writing-tip { display: block; margin-bottom: var(--space-6); }
-  .tip-image { width: auto; max-width: 100%; height: 5rem; margin-bottom: var(--space-3); object-fit: contain; }
 }
 `;
 
