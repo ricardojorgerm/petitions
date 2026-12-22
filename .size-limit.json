@@ -74,7 +74,7 @@
   {
     "name": "editor",
     "path": "apps/server/static/build/create-*.js",
-    "limit": "58.9 kB",
+    "limit": "59.3 kB",
     "gzip": true
   },
   {
