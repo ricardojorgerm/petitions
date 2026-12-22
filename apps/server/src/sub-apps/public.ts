@@ -100,9 +100,10 @@ export function publicApp(
     }, c.req.raw.signal);
   };
   // Every read (HEAD is answered by the GET handler, so it reads and is labelled the same way) and the reveal, but
-  // those of the live database.
+  // those of the live database and the files kept in memory (the ones of no family).
   app.get("*", (c, next) => {
-    return routePolicy<ApiTable>(c, SITE_API)?.live ? next() : inSnapshot(c, next);
+    const { file, family }: PageRoute = routePolicy(c, pages) ?? {};
+    return routePolicy<ApiTable>(c, SITE_API)?.live || (file && !family) ? next() : inSnapshot(c, next);
   });
   for (const contactPath of CONTACT_PATHS) app.post(contactPath, inSnapshot);
   // Inside the snapshot, whose slot length it reads.
