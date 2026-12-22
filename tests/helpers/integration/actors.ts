@@ -6,8 +6,11 @@
  * protocol functions against the core services (no HTTP in between).
  */
 import {
+  blindTicket,
   deriveAccountId,
+  deriveTicketTokenV2,
   fromBase64Url,
+  importTicketPublicKey,
   keyringWriteKeyPair,
   randomBytes,
   recoveryAuthKeyPair,
@@ -243,6 +246,19 @@ export async function prepareSignature(
   return prepareSignatureOf(harness, member, petition, sealed, commitments, matchTicket);
 }
 
+/** `prepareTicket` for a token that `matches`: only that one is blinded, as blinding is slow. */
+async function prepareMatchingTicket(
+  { epochId, epochPublicKeySpki }: Parameters<typeof prepareTicket>[0],
+  matches: (token: Uint8Array) => Promise<boolean>,
+): ReturnType<typeof prepareTicket> {
+  for (;;) {
+    const salt = randomBytes(32);
+    const token = await deriveTicketTokenV2({ epochId, salt });
+    if (await matches(token))
+      return { epochId, salt, token, ...(await blindTicket(await importTicketPublicKey(epochPublicKeySpki), token)) };
+  }
+}
+
 /** Ticket → proof for a sealed record. For one a signature already carried: the repeat only a modified client sends. */
 export async function prepareSignatureOf(
   harness: TestHarness,
@@ -258,8 +274,7 @@ export async function prepareSignatureOf(
     epochId: epoch.epochId,
     epochPublicKeySpki: epoch.keys.ticket.publicKeySpki,
   };
-  let ticket = await prepareTicket(ticketEpoch);
-  while (matchTicket && !(await matchTicket(ticket.token))) ticket = await prepareTicket(ticketEpoch);
+  const ticket = matchTicket ? await prepareMatchingTicket(ticketEpoch, matchTicket) : await prepareTicket(ticketEpoch);
   const blindSignature = await signBlinded(harness.context, epoch, ticket.blinded);
   if (!blindSignature) throw new Error("issuance failed");
   const ticketSignature = await finalizeBlindedToken(ticket, epoch.keys.ticket.publicKeySpki, blindSignature);
