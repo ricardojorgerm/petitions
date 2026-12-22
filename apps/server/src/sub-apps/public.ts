@@ -25,6 +25,7 @@ import {
   type ApiTable,
   type PageRoute,
 } from "../security/route-policy.ts";
+import { keptPages } from "../kept-pages.ts";
 import { signingRoutes } from "../routes/signing.ts";
 import { groupRoutes } from "../routes/groups.ts";
 import { slugRoutes } from "../routes/slugs.ts";
@@ -88,6 +89,8 @@ export function publicApp(
   app.use("/api/*", apiEntrance(dependencies, SITE_API), ...apiGuards(dependencies, SITE_API));
   for (const contactPath of CONTACT_PATHS)
     app.use(contactPath, bodyLimit({ maxSize: 1024, onError: (c) => errorResponse(c, "request-too-large") }));
+
+  app.get("*", keptPages(dependencies, pages));
 
   const inSnapshot = async (c: Context<AppEnvironment>, next: Next) => {
     if (!dependencies.readPublicSnapshot) return next();

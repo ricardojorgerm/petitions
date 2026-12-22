@@ -161,6 +161,7 @@ export async function startServer(settings: ServerSettings): Promise<RunningServ
     dependencies.ready = async () => !draining && databases.check();
     const modules = await loadServerPlugins(settings.plugins ?? [], { dependencies, sql });
     plugins = modules;
+    if (settings.production) dependencies.keepPagesSeconds = 60;
     const app = createApp(dependencies, (line) => console.error(line), {
       registerExtraRoutes: (app) => {
         modules.routes(app);

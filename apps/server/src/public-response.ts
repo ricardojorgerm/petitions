@@ -5,7 +5,7 @@
  * What a browser or proxy may keep of an answer. A route's row (security/route-policy.ts) names its policy; a
  * handler names only what the row cannot know (a full log page is `immutable`) and the validator of its answer.
  */
-import { brotliCompressSync } from "node:zlib";
+import { brotliCompressSync, constants } from "node:zlib";
 import type { Handler, MiddlewareHandler } from "hono";
 import { floorToSlot, minutesFrom } from "@petitions/core";
 import { publicReadContext, type ServerDependencies } from "./dependencies.ts";
@@ -20,15 +20,24 @@ const FIXED_POLICIES = {
 
 /** A file kept in memory and compressed once. A browser keeps it for a year when its address names this `version` (`?v=`). */
 export function keptFile(content: string | Uint8Array, type: string, version: string): Handler<AppEnvironment> {
+  const answer = keptBody(content, type, constants.BROTLI_MAX_QUALITY);
+  return (c) => {
+    c.header("cache-control", c.req.query("v") === version ? FIXED_POLICIES.immutable : "public, max-age=3600");
+    return answer(c);
+  };
+}
+
+/** The answer with `content`, compressed on the first request that takes it so. */
+export function keptBody(content: string | Uint8Array, type: string, quality: number) {
   const plain = Buffer.from(content);
   let compressed: Buffer<ArrayBuffer> | undefined;
-  return (c) => {
-    const brotli = /\bbr\b/.test(c.req.header("accept-encoding") ?? "");
+  return (c: AppContext): Response => {
     c.header("content-type", type);
-    c.header("cache-control", c.req.query("v") === version ? FIXED_POLICIES.immutable : "public, max-age=3600");
     c.header("vary", "Accept-Encoding", { append: true });
-    if (brotli) c.header("content-encoding", "br");
-    return c.body(brotli ? (compressed ??= brotliCompressSync(plain)) : plain);
+    if (!/\bbr\b/.test(c.req.header("accept-encoding") ?? "")) return c.body(plain);
+    c.header("content-encoding", "br");
+    compressed ??= brotliCompressSync(plain, { params: { [constants.BROTLI_PARAM_QUALITY]: quality } });
+    return c.body(compressed);
   };
 }
 

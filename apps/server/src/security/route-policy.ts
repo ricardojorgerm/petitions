@@ -53,13 +53,15 @@ export type PageRoute = {
   family?: "petition" | "profile" | "explore" | "image";
   cache?: CachePolicy;
   localized?: true;
+  /** What the page reads of its address after `?`, the language apart. A page that names it is kept (kept-pages.ts). */
+  query?: readonly string[];
   /** A page for its own people (an author's tools, a revealed contact) that search engines must not list. */
   noindex?: true;
 };
 
 export type ApiTable = Table<ApiRoute>;
 
-type Table<Row> = Readonly<Record<`${"GET" | "POST" | "PUT" | "DELETE"} /${string}`, Row>>;
+export type Table<Row> = Readonly<Record<`${"GET" | "POST" | "PUT" | "DELETE"} /${string}`, Row>>;
 
 const read = { rate: "read" } as const;
 const auth = { rate: "auth" } as const;
@@ -167,11 +169,12 @@ export const SITE_API = {
   "GET /api/shared/:fileId/parts/:n": { rate: "read", cache: "noStore", live: true },
 } as const satisfies Table<ApiRoute>;
 
-const page = {} as const;
+const page = { query: [] } as const;
 const privatePage = { noindex: true } as const;
 const file = { file: true } as const;
 /** A page of a petition, or a static page, which counts as one petition. */
-const petitionPage = { family: "petition" } as const;
+const petitionPage = { family: "petition", query: [] } as const;
+const signingPage = { family: "petition", query: ["text"] } as const;
 const image = { file: true, family: "image" } as const;
 const captionedImage = { ...image, localized: true } as const;
 /** A petition's page that moderation may take down at any moment, or that carries a fresh challenge. */
@@ -188,15 +191,15 @@ export const sitePages = (guidePath: string): Table<PageRoute> => ({
   "GET /square-card.png": file,
   "GET /site-card.png": file,
   "GET /site.webmanifest": file,
-  "GET /": { family: "explore" },
-  "GET /ajuda": petitionPage,
+  "GET /": { family: "explore", query: ["q", "estado", "ordem", "pagina"] },
+  "GET /ajuda": { family: "petition", query: ["sec"] },
   [`GET ${guidePath}`]: page,
-  "GET /ajuda/compromisso": page,
+  "GET /ajuda/compromisso": { query: ["versao"] },
   "GET /termos": petitionPage,
   "GET /privacidade": petitionPage,
   "GET /programadores": petitionPage,
   "GET /registos": petitionPage,
-  "GET /denunciar": petitionPage,
+  "GET /denunciar": { family: "petition", query: ["p"] },
   "GET /retirar": petitionPage,
   "GET /confirmar": petitionPage,
   "GET /criar": petitionPage,
@@ -208,10 +211,10 @@ export const sitePages = (guidePath: string): Table<PageRoute> => ({
   "GET /l": { noindex: true, cache: "noStore" },
   "GET /u/:handle": { family: "profile", cache: "noStore" },
   "POST /u/:handle/contacto": { cache: "noStore", noindex: true },
-  "GET /:slug": unkeptPetitionPage,
+  "GET /:slug": { ...unkeptPetitionPage, query: ["text", "dias"] },
   "GET /:slug/documento.json": { file: true, family: "petition", cache: "noStore" },
-  "GET /:slug/assinar": petitionPage,
-  "GET /:slug/retirar": petitionPage,
+  "GET /:slug/assinar": signingPage,
+  "GET /:slug/retirar": signingPage,
   "GET /:slug/autor": unkeptPetitionPage,
   "POST /:slug/autor/contacto": { cache: "noStore", noindex: true },
   "GET /:slug/partilhar": petitionPage,

@@ -70,7 +70,7 @@ Each node keeps its shards in memory and writes a journal block to its own Valke
 
 At each slot boundary main imports the closed batches with idempotent receipts. One transaction publishes roots, logs, lifecycle and Explore changes, the public projection and the clock. Scratch cleanup follows the commit. A failed transaction keeps the previous cutoff. Without scratch, [direct intake](../packages/core/src/services/direct-intake.ts) runs the [same import](../packages/core/src/services/intake-import.ts) in the request's transaction.
 
-Public reads use one repeatable snapshot with the read schema first (`public_read` beside `public`). Views expose published columns and reflect removals, moderation and author changes at commit.
+Public reads use one repeatable snapshot with the read schema first (`public_read` beside `public`). Views expose published columns and reflect removals, moderation and author changes at commit. In production each server keeps a finished [page](../apps/server/src/kept-pages.ts) for a minute, so a page can show a change that much later.
 
 Boot configuration is frozen. [Runtime settings](../packages/core/src/settings.ts) replace snapshots after limit and epoch changes.
 

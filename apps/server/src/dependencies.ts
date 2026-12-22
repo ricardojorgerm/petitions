@@ -111,6 +111,8 @@ export interface ServerDependencies {
   actualClock?: CoreContext["clock"];
   publicContext?: CoreContext;
   readPublicSnapshot?: SplitPublication["readSnapshot"];
+  /** How long a finished page is kept (kept-pages.ts); unset, each request draws its own. */
+  keepPagesSeconds?: number;
   provisionalCounts?: () => boolean;
   completeThrough?: () => string | undefined;
   config: SiteConfig;
