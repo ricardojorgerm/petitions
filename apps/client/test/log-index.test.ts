@@ -581,6 +581,7 @@ describe("the epoch whose keys the device uses", () => {
   });
 
   it("a guest's withdrawal email asks for a ticket of that epoch, and for none of an epoch handed to it", async () => {
+    vi.stubGlobal("document", { documentElement: { lang: "en" } });
     const page = { petitionId: "p-1", slug: "peticao-p-1" };
     await site([old, current, next], [old, current, next]);
     await requestGuestWithdrawal(page, "ana@example.org", false);

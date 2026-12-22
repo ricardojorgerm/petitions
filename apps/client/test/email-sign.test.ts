@@ -21,6 +21,7 @@ const calls = vi.hoisted(() => ({
   changeover: 0,
 }));
 const element = (id: string) => ({ id, value: "ana@example.test", checked: false, focus: () => undefined });
+vi.stubGlobal("document", { documentElement: { lang: "en" } });
 vi.mock("../src/lib/site/dom.ts", () => ({
   byId: (id: string) => element(id),
   hide: () => undefined,
