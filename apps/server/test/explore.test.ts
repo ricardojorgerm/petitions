@@ -83,7 +83,7 @@ describe("Explore: filters, orders and pages", () => {
     await runExploreSnapshot(harness.context);
 
     const dependencies = await buildDependencies({
-      config: harness.context.config,
+      config: { ...harness.context.config, site: { ...harness.context.config.site, sitemap: true } },
       region: portugal,
       storage: harness.context.storage,
       serverSecret: randomBytes(32),
@@ -104,6 +104,18 @@ describe("Explore: filters, orders and pages", () => {
       "dunas",
       "escolas",
     ]);
+  });
+
+  it("lists the home page and the public petitions in the sitemap, without drafts or hidden ones", async () => {
+    const { sql } = harness.database;
+    const listed = async () => {
+      const xml = await (await app.request("/sitemap.xml")).text();
+      return [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => new URL(url!).pathname);
+    };
+    expect(await listed()).toEqual(["/", "/escolas", "/dunas", "/casas", "/bicicletas", "/arvores"]);
+    await sql`update petitions set moderation_hidden = true where slug = 'casas'`;
+    expect(await listed()).not.toContain("/casas");
+    await sql`update petitions set moderation_hidden = false where slug = 'casas'`;
   });
 
   it("orders by newest, signatures received, closing date and title", async () => {

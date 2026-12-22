@@ -172,6 +172,8 @@ export interface PetitionStore {
   explorePetitions(
     query: ExploreQuery,
   ): Promise<{ total: number; rows: Rows.PetitionSummary[]; snapshotDay: Day | null }>;
+  /** The slugs of the public petitions, newest first. */
+  listPublicSlugs(limit: number): Promise<string[]>;
   /** Headline figures for the home page, over public petitions only: open now, signatures received, delivered. */
   publicStats(today: Day): Promise<{ open: number; signatures: number; delivered: number }>;
   latestExploreSnapshotDay(): Promise<Day | null>;

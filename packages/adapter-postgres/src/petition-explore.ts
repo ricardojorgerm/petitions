@@ -94,6 +94,7 @@ export function petitionExploreQueries(
 ): Pick<
   PetitionStore,
   | "explorePetitions"
+  | "listPublicSlugs"
   | "publicStats"
   | "latestExploreSnapshotDay"
   | "exploreDayCounts"
@@ -138,6 +139,11 @@ export function petitionExploreQueries(
         rows: rows.map((row) => translated(toSummary(row), row.translation, query.locale)),
         snapshotDay,
       };
+    },
+    async listPublicSlugs(limit) {
+      const rows = await sql<{ slug: string }[]>`select p.slug from petitions p where ${publicPetition(sql)}
+        order by p.published_on desc nulls last, p.id limit ${limit}`;
+      return rows.map(({ slug }) => slug);
     },
     async publicStats(today) {
       const [row] = await sql<{ open: number; signatures: number; delivered: number }[]>`select

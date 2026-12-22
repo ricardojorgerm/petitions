@@ -149,6 +149,8 @@ export const siteConfigSchema = z
       contactRelay: z.string().optional(),
       /** The text of /robots.txt, which says what crawlers may read; without it the site has none. */
       robots: z.string().min(1).optional(),
+      /** Whether /sitemap.xml lists the home page and the public petitions, for search engines. */
+      sitemap: z.boolean().default(false),
       /** A local or test deployment: the header shows a small "Demo" badge beside the name. */
       demo: z.boolean().optional(),
       /**

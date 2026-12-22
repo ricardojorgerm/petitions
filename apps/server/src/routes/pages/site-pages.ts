@@ -27,6 +27,8 @@ import type { PageKit } from "./kit.ts";
 
 /** How long the home page's site-wide figures are reused. */
 const STATS_MILLISECONDS = 30_000;
+/** The most addresses a sitemap may list (sitemaps.org). */
+const SITEMAP_ADDRESSES = 50_000;
 
 export function registerSitePages(app: Hono<AppEnvironment>, kit: PageKit): void {
   const { dependencies, context, config, render } = kit;
@@ -64,6 +66,17 @@ export function registerSitePages(app: Hono<AppEnvironment>, kit: PageKit): void
     app.get("/robots.txt", (c) => {
       c.header("cache-control", "public, max-age=3600");
       return c.text(robots);
+    });
+
+  if (config.site.sitemap)
+    app.get("/sitemap.xml", async (c) => {
+      const slugs = await context.storage.listPublicSlugs(SITEMAP_ADDRESSES - 1);
+      const urls = ["", ...slugs].map((path) => `<url><loc>${config.site.origin}/${path}</loc></url>`);
+      return c.body(
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+        200,
+        { "content-type": "application/xml; charset=utf-8" },
+      );
     });
 
   // The figures are the same for everyone and change once a slot, so they are read once per STATS_MILLISECONDS, on

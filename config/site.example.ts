@@ -101,6 +101,9 @@ const config: SiteConfigInput = {
     // iconDark: "icon-dark.svg",
     // What crawlers may read, as the text of /robots.txt.
     // robots: "User-agent: *\nAllow: /\n",
+    // A list of the public petitions for search engines, at /sitemap.xml. Name it in `robots` for them to find it:
+    // "Sitemap: https://your-domain.example/sitemap.xml".
+    // sitemap: true,
   },
   fields: { allowCustom: true },
   undertakingVersion: "pt-1",

@@ -192,6 +192,7 @@ export const sitePages = (guidePath: string): Table<PageRoute> => ({
   "GET /site-card.png": file,
   "GET /site.webmanifest": file,
   "GET /robots.txt": file,
+  "GET /sitemap.xml": { file: true, family: "explore", query: [] },
   "GET /": { family: "explore", query: ["q", "estado", "ordem", "pagina"] },
   "GET /ajuda": { family: "petition", query: ["sec"] },
   [`GET ${guidePath}`]: page,
