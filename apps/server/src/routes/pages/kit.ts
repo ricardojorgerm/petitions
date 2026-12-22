@@ -17,7 +17,7 @@ import {
 import { html, type AuthorIdentity, type SafeHtml } from "@petitions/rendering";
 import { sriHash } from "../../build/sri.ts";
 import type { ServerDependencies } from "../../dependencies.ts";
-import { rateLimit, type AppContext } from "../../http.ts";
+import { rateLimit, type AppContext, type ErrorPage } from "../../http.ts";
 import { contactFormPage } from "../../public-document.ts";
 import { brandImages, layout, type LayoutInput, type PageBrand } from "../../views/layout.ts";
 import { brandCss } from "../../brand-css.ts";
@@ -82,18 +82,18 @@ export function createPageKit(dependencies: ServerDependencies) {
       }),
     );
 
-  const render = (
-    c: AppContext,
+  /** A finished page in the language of `t`, whose links keep to `url`. */
+  const draw = (
+    t: Translator,
+    url: string,
     title: string,
     body: SafeHtml,
     options: {
+      demo?: boolean;
       script?: PageScript;
       /** The fields the page may draw: their area pickers and address boxes are scripts it loads. */
       fields?: readonly FieldDefinition[];
       data?: unknown;
-      /** The address the page's language links and canonical link name, where it is not the request's. */
-      currentUrl?: string;
-      status?: ContentfulStatusCode;
       description?: string;
       explorePage?: boolean;
       aside?: boolean;
@@ -103,17 +103,13 @@ export function createPageKit(dependencies: ServerDependencies) {
       tour?: LayoutInput["tour"];
     } = {},
   ) => {
-    const t: Translator = c.get("t");
     const capabilities = pageCapabilities(options.script);
     const content = capabilities.passkeyHelp ? html`${body}${passkeyHelp(t)}` : body;
     const page = layout({
       t,
       title,
-      body: dependencies.provisionalCounts?.()
-        ? html`<p class="notice">${t.t("publication.provisionalCounts")}</p>
-            ${content}`
-        : content,
-      currentUrl: options.currentUrl ?? c.req.url,
+      body: content,
+      currentUrl: url,
       script: options.script ? dependencies.assets.entries[options.script] : undefined,
       optionalScripts: optionalScripts([
         ...(capabilities.loads ?? []),
@@ -131,7 +127,7 @@ export function createPageKit(dependencies: ServerDependencies) {
         ? { social: options.social }
         : siteCard && {
             social: {
-              url: config.site.origin + new URL(options.currentUrl ?? c.req.url).pathname,
+              url: config.site.origin + new URL(url).pathname,
               image: siteCard,
               imageAlt: t.t("site.name"),
               title: options.explorePage ? t.t("site.tagline") : title,
@@ -151,9 +147,42 @@ export function createPageKit(dependencies: ServerDependencies) {
       brandLocale: config.site.defaultLocale,
       locales: config.site.locales,
       ...(config.site.menuLocales ? { menuLocales: config.site.menuLocales } : {}),
-      ...(c.get("demoNotice") ? { demo: true } : {}),
+      ...(options.demo ? { demo: true } : {}),
     });
-    return c.html(page.value, options.status ?? 200);
+    return page.value;
+  };
+  const render = (
+    c: AppContext,
+    title: string,
+    body: SafeHtml,
+    options: Parameters<typeof draw>[4] & {
+      /** The address the page's language links and canonical link name, where it is not the request's. */
+      currentUrl?: string;
+      status?: ContentfulStatusCode;
+    } = {},
+  ) => {
+    const t: Translator = c.get("t");
+    const content = dependencies.provisionalCounts?.()
+      ? html`<p class="notice">${t.t("publication.provisionalCounts")}</p>
+          ${body}`
+      : body;
+    const demo = c.get("demoNotice");
+    return c.html(
+      draw(t, options.currentUrl ?? c.req.url, title, content, { ...options, demo }),
+      options.status ?? 200,
+    );
+  };
+  const errorPages = new Map<string, string>();
+  /** An error's page, drawn once in each language: its first sentence is the title. */
+  const errorPage: ErrorPage = (t, message) => {
+    const key = `${t.locale} ${message}`;
+    let page = errorPages.get(key);
+    if (!page) {
+      const [, title = message, rest = ""] = /^(.+?[.?!])\s+(.+)$/s.exec(message) ?? [];
+      page = draw(t, `${config.site.origin}/`, title, messageView(t, title, rest));
+      errorPages.set(key, page);
+    }
+    return page;
   };
   /**
    * The levels of each area catalog the region's fields use, for the browser's pickers: the names come from the
@@ -293,6 +322,7 @@ export function createPageKit(dependencies: ServerDependencies) {
     iconTexts,
     steps,
     render,
+    errorPage,
     sharedPageScriptData,
     notFound,
     resolvePublicPetitionPage,

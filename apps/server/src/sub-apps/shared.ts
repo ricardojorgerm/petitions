@@ -54,14 +54,14 @@ export function createSubApp(log: (line: string) => void): Hono<AppEnvironment> 
     // A thrown error is logged once, by onError below.
     if (c.res.status >= 500 && !c.error) log(`${c.req.method} ${c.req.routePath} ${c.res.status}`);
   });
-  subApp.notFound((c) => (isApiPath(c.req.path) ? errorResponse(c, "not-found") : c.text("404", 404)));
+  // The files' sub-app has no language to answer in.
+  subApp.notFound((c) => (c.get("t") ? errorResponse(c, "not-found") : c.text("404", 404)));
   subApp.onError((error, c) => {
     if (error instanceof Busy || error instanceof OffThreadBusy) return errorResponse(c, "busy");
-    const api = isApiPath(c.req.path);
     // Only the API answers "busy" when no challenge can be issued; a page answers 500.
-    if (error instanceof ChallengesFull && api) return errorResponse(c, "busy");
+    if (error instanceof ChallengesFull && isApiPath(c.req.path)) return errorResponse(c, "busy");
     log(`${c.req.method} ${c.req.routePath} 500`);
-    return api ? errorResponse(c, "server-error") : c.text("500", 500);
+    return c.get("t") ? errorResponse(c, "server-error") : c.text("500", 500);
   });
   return subApp;
 }
@@ -97,6 +97,7 @@ export function translate(dependencies: ServerDependencies): MiddlewareHandler<A
           ? site.defaultLocale
           : negotiateLocale(c.req.header("accept-language"), site.locales, site.defaultLocale);
     c.set("t", dependencies.translator(locale));
+    c.set("errorPage", dependencies.errorPage);
     await next();
   };
 }

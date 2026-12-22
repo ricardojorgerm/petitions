@@ -6,7 +6,7 @@ Run [Docker Compose](compose.yaml) with PostgreSQL 16 for main, one Valkey 9.2 j
 
 Install Docker Engine and Compose v2. Point DNS at the host. Compose publishes Caddy on ports 80 and 443. The app (3000), node link (3001) and databases stay on internal networks.
 
-The [Caddy configuration](Caddyfile.container) disables access logs and replaces `X-Forwarded-For` with the socket address. `TRUST_PROXY=1` accepts forwarded addresses from loopback and private peers. An explicit list such as `TRUST_PROXY=10.0.0.5,10.0.1.0/24` narrows that trust.
+The [Caddy configuration](Caddyfile.container) disables access logs and replaces `X-Forwarded-For` with the socket address. While no app server answers, it serves [down.html](down.html). `TRUST_PROXY=1` accepts forwarded addresses from loopback and private peers. An explicit list such as `TRUST_PROXY=10.0.0.5,10.0.1.0/24` narrows that trust.
 
 From the repository root, copy [config/site.example.ts](../../../config/site.example.ts) to a private absolute path such as `/etc/petitions/site.ts`, readable by the image's user (UID 1000). Set `site.origin`, `site.rpId` and optionally `site.operator` for the terms page. Use literal production values or explicitly pass the variables your config reads into the container.
 

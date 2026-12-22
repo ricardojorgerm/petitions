@@ -19,6 +19,10 @@
     }
     # A failed request is otherwise logged at error level with the client's address and the path.
     handle_errors {
-        respond {err.status_code}
+        @page header Accept *text/html*
+        header Cache-Control no-store
+        header @page Content-Type "text/html; charset=utf-8"
+        respond @page {file./etc/caddy/down.html} {err.status_code}
+        respond `{"error":"generic"}` {err.status_code}
     }
 }

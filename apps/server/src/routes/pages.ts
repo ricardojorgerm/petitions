@@ -25,6 +25,7 @@ export function pageRoutes(dependencies: ServerDependencies): Hono<AppEnvironmen
   const pageDependencies = publicReads(dependencies);
   const app = new Hono<AppEnvironment>();
   const kit = createPageKit(pageDependencies);
+  dependencies.errorPage = kit.errorPage;
 
   // Other sites may show the card.
   app.use("/site-card.png", async (c, next) => {

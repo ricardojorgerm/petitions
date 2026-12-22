@@ -54,7 +54,7 @@ export interface AssetManifest {
 }
 
 import type { AuthorIdentity } from "@petitions/rendering";
-import type { ProxyTrust } from "./http.ts";
+import type { ErrorPage, ProxyTrust } from "./http.ts";
 
 /** A same-origin module or stylesheet a deployment module adds to pages where someone is signed in, with its SRI hash. */
 export interface PageExtension {
@@ -111,6 +111,8 @@ export interface ServerDependencies {
   actualClock?: CoreContext["clock"];
   publicContext?: CoreContext;
   readPublicSnapshot?: SplitPublication["readSnapshot"];
+  /** Set with the pages (routes/pages.ts). */
+  errorPage?: ErrorPage;
   /** How long a finished page is kept (kept-pages.ts); unset, each request draws its own. */
   keepPagesSeconds?: number;
   provisionalCounts?: () => boolean;

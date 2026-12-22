@@ -31,10 +31,19 @@ import {
   type RateVerdict,
 } from "./security/rate-limit.ts";
 
+/** The finished page that says `message`, in the language of `t`. */
+export type ErrorPage = (t: Translator, message: string) => string;
+
 export interface AppEnvironment {
   Bindings: HttpBindings;
   /** `demoNotice`: on the public site, whether a page shows the demo banner (sub-apps/public.ts). */
-  Variables: { t: Translator; session: Session | undefined; demoNotice: boolean; partBytes: number };
+  Variables: {
+    t: Translator;
+    session: Session | undefined;
+    demoNotice: boolean;
+    partBytes: number;
+    errorPage: ErrorPage | undefined;
+  };
 }
 
 export type AppContext = Context<AppEnvironment>;
@@ -51,7 +60,10 @@ export interface AuthorEnvironment extends SignedInEnvironment {
 }
 
 /** What the helpers below need of a context, whatever variables its sub-app declares. */
-export type RequestContext = Pick<AppContext, "req" | "env" | "header" | "json"> & { get(key: "t"): Translator };
+export type RequestContext = Pick<AppContext, "req" | "env" | "header" | "json" | "html"> & {
+  get(key: "t"): Translator;
+  get(key: "errorPage"): ErrorPage | undefined;
+};
 
 export const requireSession: MiddlewareHandler<AppEnvironment> = async (c, next) =>
   c.get("session") ? next() : errorResponse(c, "session-needed");
@@ -84,6 +96,7 @@ const LIMITS: Readonly<Record<string, { limit: number }>> = {
 /**
  * A refusal in the one shape every route answers: its code, its words and its status (`ERROR_STATUS`). `of` is what
  * was refused (a draft, a goal change), where the refusal has words for each; `extra` adds fields (a fresh challenge).
+ * A browser that opens the address gets its words as a page.
  */
 export function errorResponse(
   c: RequestContext,
@@ -93,7 +106,11 @@ export function errorResponse(
   const t = c.get("t");
   const words = ERROR_WORDS[error] ?? `error.${error}`;
   const key = [`${words}.${of}`, words].find((key) => t.t(key) !== key) ?? "error.generic";
-  return c.json({ error, message: t.t(key, LIMITS[error]), ...extra }, ERROR_STATUS[error]);
+  const message = t.t(key, LIMITS[error]);
+  const page = c.req.header("accept")?.includes("text/html") && c.get("errorPage")?.(t, message);
+  if (!page) return c.json({ error, message, ...extra }, ERROR_STATUS[error]);
+  c.header("cache-control", "no-store");
+  return c.html(page, ERROR_STATUS[error]);
 }
 
 /** The value of x-robots-tag for an answer that is not for search engines. */

@@ -168,6 +168,8 @@ services:
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile.container:/etc/caddy/Caddyfile:ro
+      # The page a browser gets while no app server answers.
+      - ./down.html:/etc/caddy/down.html:ro
       - caddy_data:/data
       - caddy_config:/config
     networks: [edge]
