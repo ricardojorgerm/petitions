@@ -5,7 +5,7 @@
 import { goals } from "@petitions/core/goals";
 import { type SocialCardInput, closesText, type PetitionViewModel, identityName } from "@petitions/rendering";
 import { createHash } from "node:crypto";
-import { createTranslator, documentText, signingStanding, today } from "@petitions/core";
+import { documentText, signingStanding, today } from "@petitions/core";
 import { buildPetitionViewModel, type LoadedPetition } from "./petition-model.ts";
 import type { PageKit } from "./kit.ts";
 
@@ -18,10 +18,7 @@ export function createShareCards(kit: PageKit) {
     preloadedModel?: PetitionViewModel,
   ): Promise<SocialCardInput> => {
     const { petition, document } = loaded;
-    const t = createTranslator(
-      locale,
-      dependencies.locales[locale] ?? dependencies.locales[config.site.defaultLocale] ?? {},
-    );
+    const t = dependencies.translator(locale);
     const model = preloadedModel ?? (await buildPetitionViewModel(dependencies, petition, document));
     const receivedCount = model.counts.received;
     const { next, previous } = goals(petition.goals.milestones, receivedCount);
@@ -89,10 +86,7 @@ export function createShareCards(kit: PageKit) {
     const card = knownCard ?? (await cardInput(loaded, locale));
     // "19 de 25 assinaturas, faltam 6" (the same words as the share message).
     const left = !card.closed && card.goal && card.received !== undefined ? card.goal - card.received : 0;
-    const t = createTranslator(
-      locale,
-      dependencies.locales[locale] ?? dependencies.locales[config.site.defaultLocale] ?? {},
-    );
+    const t = dependencies.translator(locale);
     const remaining = left > 0 ? t.t(left === 1 ? "share.remaining.one" : "share.remaining", { count: left }) : "";
     const progress = `${card.text.count ?? ""}${remaining}`;
     return progress ? `${progress}. ${summary}` : summary;

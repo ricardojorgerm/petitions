@@ -7,7 +7,6 @@ import type { Hono } from "hono";
 import { readFileSync } from "node:fs";
 import { BRAND } from "@petitions/core/brand";
 import {
-  createTranslator,
   currentLimits,
   EXPLORE_PAGE_SIZE,
   parseExploreParams,
@@ -36,7 +35,7 @@ export function registerSitePages(app: Hono<AppEnvironment>, kit: PageKit): void
   app.get("/site.webmanifest", (c) => {
     const asked = c.req.query("lang") ?? "";
     const locale = config.site.locales.includes(asked) ? asked : config.site.defaultLocale;
-    const t = createTranslator(locale, dependencies.locales[locale] ?? {});
+    const t = dependencies.translator(locale);
     c.header("content-type", "application/manifest+json");
     c.header("cache-control", "public, max-age=86400");
     return c.body(
