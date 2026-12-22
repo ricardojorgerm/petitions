@@ -98,6 +98,9 @@ it("keeps the signed contact opening off both public document routes", async () 
 });
 
 it("names page extensions, with their integrity, to a signed-in browser and on no page", async () => {
+  const extensions = { file: "extensions.js", integrity: "sha384-c" };
+  const built = () =>
+    createApp({ ...deps, assets: { ...deps.assets, entries: { ...deps.assets.entries, extensions } } });
   deps.pageExtensions = [
     {
       script: { src: "/plugins/x/hook.js", integrity: "sha384-a" },
@@ -117,16 +120,14 @@ it("names page extensions, with their integrity, to a signed-in browser and on n
       expect(await answer.text(), path).not.toContain("/plugins/x/");
     }
     // The loader itself is offered only where there is something to load.
-    const loader = async () =>
-      (await (await createApp(deps).request("/conta")).text()).includes('id="extensions-script"');
-    expect(await loader()).toBe(true);
+    expect(await (await built().request("/conta")).text()).toContain('id="extensions-script"');
     const anonymous = await app.request("/api/account/extensions");
     expect(anonymous.status).toBe(401);
     expect(await anonymous.text()).not.toContain("/plugins/x/");
   } finally {
     delete deps.pageExtensions;
   }
-  expect(await (await createApp(deps).request("/conta")).text()).not.toContain('id="extensions-script"');
+  expect(await (await built().request("/conta")).text()).not.toContain('id="extensions-script"');
 });
 
 it("escapes identity fields and never renders unsafe navigation or verified fields for an unverified identity", () => {
