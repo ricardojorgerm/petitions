@@ -95,8 +95,7 @@ export function applyTransition(
       if (!facts.reopenAllowed || facts.state !== "closed" || !facts.closedOn) return err("transition-not-allowed");
       if (!isDay(request.closesOn) || !closingDayPassed(facts, today) || compareDays(request.closesOn, today) <= 0)
         return err("invalid-date");
-      if (pastRetention(facts, request.closesOn, policy) || daysBetween(today, request.closesOn) > policy.maxOpenDays)
-        return err("extension-too-long");
+      if (compareDays(request.closesOn, reopenUntil(facts, today, policy)) > 0) return err("extension-too-long");
       return changed({ state: "open", closesOn: request.closesOn });
     case "extend":
       if (!isDay(request.closesOn)) return err("invalid-date");
@@ -106,11 +105,7 @@ export function applyTransition(
       if (compareDays(request.closesOn, facts.closesOn) <= 0 || compareDays(request.closesOn, today) <= 0) {
         return err("invalid-date");
       }
-      if (
-        pastRetention(facts, request.closesOn, policy) ||
-        daysBetween(facts.closesOn, request.closesOn) > policy.maxExtensionDays
-      )
-        return err("extension-too-long");
+      if (compareDays(request.closesOn, extendUntil(facts, policy)) > 0) return err("extension-too-long");
       return changed({ closesOn: request.closesOn, extended: true });
     case "close":
       if (facts.state === "open") {
@@ -145,26 +140,28 @@ export interface AvailableTransitions {
   close?: true;
   /** The delivery day lies from `from` through `until`; `asksAdmission`: the petition had an adhesion period. */
   recordDelivery?: { from: Day | null; until: Day; asksAdmission: boolean };
-  /** The new closing day lies after `from` and before `until`. */
+  /** The new closing day lies after `from` and by `until`. */
   reopen?: { from: Day; until: Day };
 }
 
 export function availableTransitions(facts: LifecycleFacts, today: Day, policy: LifecyclePolicy): AvailableTransitions {
-  const reopenBefore = facts.closedOn && addDays(facts.closedOn, policy.autoArchiveAfterCloseDays - 1);
+  const extend = { from: facts.closesOn, until: extendUntil(facts, policy) };
+  const reopen = { from: today, until: reopenUntil(facts, today, policy) };
+  const hasDays = ({ from, until }: { from: Day; until: Day }) => compareDays(from, until) < 0;
   return {
-    ...(facts.state === "open" && !facts.extended
-      ? { extend: { from: facts.closesOn, until: addDays(facts.closesOn, policy.maxExtensionDays) } }
+    ...(facts.state === "open" && !facts.extended && !closingDayPassed(facts, today) && hasDays(extend)
+      ? { extend }
       : {}),
     ...(facts.state === "open" || facts.state === "adhesion" ? { close: true as const } : {}),
     ...(facts.state === "closed" && !facts.deliveredOn
       ? { recordDelivery: { from: facts.closedOn, until: today, asksAdmission: facts.adhesionDays > 0 } }
       : {}),
     ...(facts.state === "closed" &&
+    facts.closedOn &&
     facts.reopenAllowed &&
     closingDayPassed(facts, today) &&
-    reopenBefore &&
-    compareDays(today, reopenBefore) < 0
-      ? { reopen: { from: today, until: reopenBefore } }
+    hasDays(reopen)
+      ? { reopen }
       : {}),
   };
 }
@@ -174,11 +171,18 @@ function closingDayPassed(facts: Pick<LifecycleFacts, "closesOn">, today: Day): 
   return compareDays(today, facts.closesOn) > 0;
 }
 
+/** The last closing day an extension may set. */
+const extendUntil = (facts: LifecycleFacts, policy: LifecyclePolicy) =>
+  withinRetention(facts, addDays(facts.closesOn, policy.maxExtensionDays), policy);
+
+/** The last closing day a reopening may set. */
+const reopenUntil = (facts: LifecycleFacts, today: Day, policy: LifecyclePolicy) =>
+  withinRetention(facts, addDays(today, policy.maxOpenDays), policy);
+
 /** A reopened petition keeps its first closing's archive and purge horizon: no new closing day may pass it. */
-function pastRetention(facts: LifecycleFacts, closesOn: Day, policy: LifecyclePolicy): boolean {
-  return (
-    facts.closedOn !== null && compareDays(closesOn, addDays(facts.closedOn, policy.autoArchiveAfterCloseDays)) >= 0
-  );
+function withinRetention(facts: LifecycleFacts, day: Day, policy: LifecyclePolicy): Day {
+  const last = facts.closedOn && addDays(facts.closedOn, policy.autoArchiveAfterCloseDays - 1);
+  return last && compareDays(last, day) < 0 ? last : day;
 }
 
 function recordDelivery(
