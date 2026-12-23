@@ -321,6 +321,7 @@ const completionShare = (t: Translator): SafeHtml =>
     </template>
   </section>`;
 
+/** `#done` is emptied as the page is left (`guardPrivatePage`): what shows a code stays inside it. */
 export function confirmView(t: Translator, received: SafeHtml | "" = "", steps = stepBars()): SafeHtml {
   return html`<div class="signing-flow" data-phase="3">
     <div id="signing-header" class="signing-header">
@@ -337,23 +338,27 @@ export function confirmView(t: Translator, received: SafeHtml | "" = "", steps =
     <section id="author-thanks" class="author-thanks hidden" aria-label="${t.t("thanks.author")}"></section>
     ${completionShare(t)}
     <p id="confirm-petition-link" class="hidden"></p>
-    <div id="done">
-      <details class="disclosure hidden" id="guest-code">
-        <summary>${t.t("confirm.guest.code")}</summary>
-        <p>${t.t("confirm.guest.code.body")}</p>
-        ${recoveryCode(t, "guest-code-value")}
-      </details>
-      <section id="guest-account" class="card hidden" aria-labelledby="guest-account-title">
-        <h2 id="guest-account-title">${t.t("confirm.guest.account")}</h2>
-        <p>${t.t("confirm.guest.account.body")}</p>
-        <div class="actions" id="guest-account-actions">
-          <button type="button" id="guest-adopt">${t.t("sign.createAccount")}</button>
-          <button type="button" class="secondary" id="guest-adopt-existing">
-            ${t.t("confirm.guest.account.have")}
-          </button>
-        </div>
-      </section>
-      ${recoveryBox(t)}
+    <div id="done" class="guest-next">
+      <div>
+        <section id="guest-account" class="card hidden" aria-labelledby="guest-account-title">
+          <h2 id="guest-account-title">${t.t("confirm.guest.account")}</h2>
+          <p>${t.t("confirm.guest.account.body")}</p>
+          <div class="actions" id="guest-account-actions">
+            <button type="button" id="guest-adopt">${t.t("sign.createAccount")}</button>
+            <button type="button" class="secondary" id="guest-adopt-existing">
+              ${t.t("confirm.guest.account.have")}
+            </button>
+          </div>
+        </section>
+      </div>
+      <div>
+        ${recoveryBox(t)}
+        <section class="hidden" id="guest-code">
+          <h2>${t.t("confirm.guest.code")}</h2>
+          <p>${t.t("confirm.guest.code.body")}</p>
+          ${recoveryCode(t, "guest-code-value")}
+        </section>
+      </div>
     </div>
     <div id="confirm-recovery" class="actions"></div>
     <p class="small muted" id="confirm-device-hint">${sameDeviceNote(t)}</p>

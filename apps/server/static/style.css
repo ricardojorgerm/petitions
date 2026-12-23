@@ -2541,7 +2541,6 @@ a.visually-hidden:focus {
   height: 1em;
 }
 /* Status tones: the same tone looks the same on a chip, a badge or a notice. */
-.chip-ok,
 .badge-verified {
   color: var(--ok);
   border-color: var(--ok);
@@ -3577,6 +3576,12 @@ body:not(.page-explore) .page-body > :is(#editor-workspace, #live-preview) {
       margin: 0;
       padding: 0;
       border: 0;
+    }
+    & > .guest-next {
+      display: contents;
+      & > div {
+        grid-row: 21;
+      }
     }
   }
 }

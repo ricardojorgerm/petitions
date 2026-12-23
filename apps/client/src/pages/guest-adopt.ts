@@ -64,9 +64,14 @@ async function adopt({ mailboxKey, capsule }: GuestAdoption, created?: NewAccoun
   // Pressing a button again after a failure repeats only this.
   for (const { receipt, expiresAt } of await openGuestReceipts(fromBase64Url(mailboxKey)))
     if (receipt.status === "received") await adoptGuestReceipt(unlocked, receipt, expiresAt);
-  const synced = syncReceipts(unlocked);
-  // A new account is ready either way; one the signer had is only said to hold them once the site does.
-  await (created ? synced.catch(() => undefined) : synced);
+  try {
+    await syncReceipts(unlocked);
+    // The account keeps the withdrawal code from here on.
+    show(byId("guest-code"), false);
+  } catch (error) {
+    // A new account is ready either way.
+    if (!created) throw error;
+  }
   return t.t(`confirm.guest.account.${created ? (joined ? "joined" : "later") : "saved"}`);
 }
 

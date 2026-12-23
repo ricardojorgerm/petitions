@@ -222,6 +222,7 @@ test.describe.serial("signing without an account", () => {
       timeout: 60_000,
     });
     await expect(newcomer.page.locator("#recovery-code")).toHaveText(/^[A-Z2-7]{4}-/);
+    await expect(newcomer.page.locator("#guest-code")).toBeHidden();
     expect(newcomer.authenticator.prompts.creates).toBe(1);
     await hook(newcomer.page, "advance?minutes=20");
     await hook(newcomer.page, "tick");
