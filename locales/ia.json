@@ -355,6 +355,7 @@
   "withdraw.guest.needsCode": "Codice necessari.\nNos non trovava in iste navigator un recibo pro iste petition e iste adresse de e-mail. Si vos conservava vostre codice de retiro, scribe lo infra.",
   "withdraw.guest.noReceipt": "Sin effecto.\nIste navigator non ha registro de vostre signatura. Retira lo in le apparato e navigator ubi vos signava, o scribe infra vostre codice de retiro.",
   "withdraw.guest.useCode": "Retirar con iste codice",
+  "withdraw.guest.inAccount": "Vos signava iste petition ante haber un conto. Pro retirar vostre signatura, confirma per e-mail.",
   "withdraw.account.title": "Signate con un conto",
   "profile.memberSince": "Membro desde le {day}",
   "profile.petitions": "Petitiones: {count}",

@@ -14,7 +14,7 @@ import { CodedError, errorMessage } from "../lib/site/api.ts";
 import { byId, element, hide, setBusy, withBusy, show, sleep, status } from "../lib/site/dom.ts";
 import { readPageData } from "../lib/site/page.ts";
 import { commitmentFor } from "../lib/membership/prover.ts";
-import { signIn, unlockOnDevice } from "../lib/account/index.ts";
+import { signIn, unlockOnDevice, type UnlockedAccount } from "../lib/account/index.ts";
 import { identifiedRecently } from "../lib/site/identified.ts";
 import { epochKeyById, inGroup } from "../lib/membership/groups.ts";
 import { admitIdentity } from "../lib/membership/admission.ts";
@@ -22,6 +22,7 @@ import { looksLikeEmailAddress } from "../lib/site/email-address.ts";
 import { guestLinkFromFragment, submitDelay } from "../lib/signing/confirmation.ts";
 import { refusal, WITHDRAWAL } from "../lib/signing/attempts.ts";
 import { sendMemberNotice, withdrawSignature } from "../lib/signing/member-withdraw.ts";
+import { knownReceipts, syncReceipts } from "../lib/signing/state.ts";
 import { showWaitCard } from "../lib/signing/wait-card.ts";
 import {
   activeWithdrawal,
@@ -181,25 +182,35 @@ button?.addEventListener("click", async () => {
       status(t.t("auth.waiting"));
       // The same rules as signing: unlock on the device when it can; right after an
       // identified request, the withdrawal goes by email instead.
-      const unlocked = (await unlockOnDevice(data.rpId)) ?? (await signIn(data.rpId));
+      const local = await unlockOnDevice(data.rpId);
+      const unlocked = local ?? (await signIn(data.rpId));
       // The author's signature opened the petition and stays: nothing is sent, the page says why.
       if (unlocked.keyring.petitionKeys[data.petitionId]) {
         status(t.t("withdraw.author"), "info");
         return;
       }
+      const guestSecret = document.getElementById("guest-withdraw") && (await adoptedGuestSecret(unlocked, !local));
+      if (guestSecret) {
+        offerEmail(t.t("withdraw.guest.inAccount"), (email, morePrivate) =>
+          requestGuestWithdrawal(data, email, morePrivate, fromBase64Url(guestSecret)),
+        );
+        return;
+      }
+      const { identitySecret } = unlocked.keyring;
+      const byEmail = (rejoinCommitment?: string) => (email: string, morePrivate: boolean) =>
+        requestMemberWithdrawal(data, email, morePrivate, identitySecret, rejoinCommitment);
       // An identity whose group closed after a renewal rejoins with one email confirmation.
-      const commitment = await commitmentFor(fromBase64Url(unlocked.keyring.identitySecret));
+      const commitment = await commitmentFor(fromBase64Url(identitySecret));
       if (!(await inGroup(data.eligibleGroup, commitment))) {
-        offerEmail(unlocked.keyring.identitySecret, commitment);
-        status(t.t("withdraw.rejoin"), "info");
+        offerEmail(t.t("withdraw.rejoin"), byEmail(commitment));
         return;
       }
       if (await identifiedRecently()) {
-        offerEmail(unlocked.keyring.identitySecret);
+        offerEmail(t.t("sign.confirmByEmail"), byEmail());
         return;
       }
       status("");
-      await withdrawSignature(data, unlocked.keyring.identitySecret, t);
+      await withdrawSignature(data, identitySecret, t);
       done(t.t("withdraw.received"));
     } catch (error) {
       showWithdrawalError(error);
@@ -207,10 +218,24 @@ button?.addEventListener("click", async () => {
   });
 });
 
-function offerEmail(identitySecret: string, rejoinCommitment?: string): void {
-  button?.classList.add("hidden");
+/**
+ * The withdrawal secret of a guest signature the account took over: the account's own proof would not match it. A
+ * device that knows of no signature here asks the site, since another device may have taken it over.
+ */
+async function adoptedGuestSecret(unlocked: UnlockedAccount, signedIn: boolean): Promise<string | undefined> {
+  const receipts = await (signedIn ? syncReceipts : knownReceipts)(unlocked);
+  const here = receipts.filter((receipt) => receipt.petitionId === data.petitionId);
+  if (!here.length && !signedIn) return adoptedGuestSecret(await signIn(data.rpId), true);
+  return here.find((receipt) => receipt.guest)?.guest?.secret;
+}
+
+function offerEmail(
+  message: string,
+  request: (email: string, morePrivate: boolean) => Promise<"queued" | "maybe">,
+): void {
+  leaveForms();
   show(byId("withdraw-email"));
-  status(t.t("sign.confirmByEmail"), "info");
+  status(message, "info");
   const send = byId<HTMLButtonElement>("withdraw-email-send");
   send.addEventListener("click", async () => {
     const email = typedEmail("email");
@@ -218,7 +243,7 @@ function offerEmail(identitySecret: string, rejoinCommitment?: string): void {
     await withBusy(send, async () => {
       try {
         const morePrivate = byId<HTMLInputElement>("more-private").checked;
-        const answer = await requestMemberWithdrawal(data, email, morePrivate, identitySecret, rejoinCommitment);
+        const answer = await request(email, morePrivate);
         byId<HTMLInputElement>("email").value = "";
         awaitEmail(email, morePrivate, answer);
       } catch (error) {

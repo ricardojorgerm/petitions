@@ -209,7 +209,9 @@ test.describe.serial("signing without an account", () => {
     expect(dump).not.toContain(code.replaceAll("-", ""));
   });
 
-  test("an account made after a guest signature joins without a second email", async ({ browser }) => {
+  test("an account made after a guest signature joins without a second email, and withdraws that signature", async ({
+    browser,
+  }) => {
     const newcomer = await actor(browser);
     await signAsGuest(newcomer.page, slug, "Tiago Novo", "tiago@example.test");
     await confirm(newcomer.page, (await emailTo(newcomer.page, "tiago@example.test")).link);
@@ -224,6 +226,16 @@ test.describe.serial("signing without an account", () => {
     await hook(newcomer.page, "advance?minutes=20");
     await hook(newcomer.page, "tick");
     expect(((await hook(newcomer.page, "emails", "GET")) as unknown[]).length).toBe(emailsBefore);
+
+    // The account's own proof would not match a guest's signature: its code goes by email instead.
+    await newcomer.page.goto(`/${slug}/retirar`);
+    await newcomer.page.click("#withdraw");
+    await expect(newcomer.page.locator("#status")).toContainText(copy("withdraw.guest.inAccount"));
+    await newcomer.page.fill("#email", "outro@example.test");
+    await newcomer.page.click("#withdraw-email-send");
+    await expect(newcomer.page.locator("#wait-address")).toHaveText("outro@example.test");
+    await newcomer.page.goto((await emailTo(newcomer.page, "outro@example.test")).link);
+    await expect(newcomer.page.locator("#done-message")).toContainText(copy("withdraw.received"));
   });
 
   test("a members-only petition keeps today's page", async ({ browser }) => {
@@ -258,7 +270,7 @@ test.describe.serial("signing without an account", () => {
     await author.page.goto(`/autor/${petitionId}/lista`);
     await author.page.click("#extract");
     await expect(author.page.locator("#pages img").first()).toBeVisible();
-    // The guests' two withdrawals, and nothing set aside.
-    await expect(author.page.locator("#opened-summary")).toHaveText(copy("delivery.review.withdrawn", { count: 2 }));
+    // The guests' three withdrawals, one through an account, and nothing set aside.
+    await expect(author.page.locator("#opened-summary")).toHaveText(copy("delivery.review.withdrawn", { count: 3 }));
   });
 });

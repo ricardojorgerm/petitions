@@ -355,6 +355,7 @@
   "withdraw.guest.needsCode": "Potrěbny jest kod.\nV tutom prěgledaču ne našli smo zapis o podpisu za tutu peticiju s tutoj adresy e-pošty. Ako ste sohranili kod za odzvanje, vpišite ga niže.",
   "withdraw.guest.noReceipt": "Bez efekta.\nV tutom prěgledaču ne jest zapisa o vašem podpisu. Odzovite go na ustrojstvu i v prěgledaču, kde ste podpisali, ili vpišite niže kod za odzvanje.",
   "withdraw.guest.useCode": "Odzvati s tutym kodom",
+  "withdraw.guest.inAccount": "Podpisali ste tutu peticiju prěd tym, kako ste iměli račun. Da by odzvati svoj podpis, potvrdite e-poštoju.",
   "withdraw.account.title": "Podpisano s računom",
   "profile.memberSince": "Člen od {day}",
   "profile.petitions": "Peticije: {count}",

@@ -355,6 +355,7 @@
   "withdraw.guest.needsCode": "Ye preciso l código.\nNun ancontrámos neste nabegador un registo d'assinatura desta petiçon cun esse email. Se arrecadou l código de retirada, screba-lo ambaixo.",
   "withdraw.guest.noReceipt": "Sin efeito.\nEste nabegador nun ten registo de la sue assinatura. Retire-la ne l çpositibo i nabegador adonde assinou, ou screba ambaixo l sou código de retirada.",
   "withdraw.guest.useCode": "Retirar cun este código",
+  "withdraw.guest.inAccount": "Assinou esta petiçon antes de tener cuonta. Para retirar l'assinatura, cunfirme por email.",
   "withdraw.account.title": "Assinou cun ua cuonta",
   "profile.memberSince": "Nembro zde {day}",
   "profile.petitions": "Petiçones: {count}",

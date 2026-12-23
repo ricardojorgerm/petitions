@@ -355,6 +355,7 @@
   "withdraw.guest.needsCode": "o pana e nanpa weka.\nmi alasa e sona pi sitelen nimi sina lon ilo lukin ni kepeken nimi tawa ni kepeken lipu wile ni. mi kama jo ala e ona. sina awen e nanpa weka la o sitelen e ona lon anpa.",
   "withdraw.guest.noReceipt": "ala li ante.\nilo lukin ni li sona ala e sitelen nimi sina. o weka e ona kepeken ilo pi sitelen sina, anu o sitelen e nanpa weka sina lon anpa.",
   "withdraw.guest.useCode": "o weka kepeken nimi nanpa ni",
+  "withdraw.guest.inAccount": "sina sitelen e nimi lon lipu wile ni la, sina jo ala e lipu jan. sina wile weka e sitelen nimi sina la, o kepeken lipu tawa.",
   "withdraw.account.title": "sina sitelen e nimi lon lipu jan",
   "profile.memberSince": "jan kulupu tan {day}",
   "profile.petitions": "lipu wile: {count}",

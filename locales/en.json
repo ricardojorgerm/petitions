@@ -355,6 +355,7 @@
   "withdraw.guest.needsCode": "Code needed.\nWe couldn’t find a receipt for this petition and email address in this browser. If you saved your withdrawal code, enter it below.",
   "withdraw.guest.noReceipt": "No change.\nThis browser has no record of your signature. Withdraw on the device and browser where you signed, or enter your withdrawal code below.",
   "withdraw.guest.useCode": "Withdraw with this code",
+  "withdraw.guest.inAccount": "You signed this petition before you had an account. To withdraw your signature, confirm by email.",
   "withdraw.account.title": "Signed with an account",
   "profile.memberSince": "Member since {day}",
   "profile.petitions": "Petitions: {count}",

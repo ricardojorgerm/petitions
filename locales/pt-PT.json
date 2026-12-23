@@ -355,6 +355,7 @@
   "withdraw.guest.needsCode": "É preciso o código.\nNão encontrámos neste navegador um comprovativo desta petição associado a esse email. Se guardou o código de retirada, introduza-o abaixo.",
   "withdraw.guest.noReceipt": "Sem efeito.\nEste navegador não tem registo da sua assinatura. Retire-a no dispositivo e navegador onde assinou, ou introduza abaixo o seu código de retirada.",
   "withdraw.guest.useCode": "Retirar com este código",
+  "withdraw.guest.inAccount": "Assinou esta petição antes de ter conta. Para retirar a assinatura, confirme por email.",
   "withdraw.account.title": "Assinou com uma conta",
   "profile.memberSince": "Membro desde {day}",
   "profile.petitions": "Petições: {count}",
