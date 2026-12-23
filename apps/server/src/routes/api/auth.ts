@@ -18,10 +18,10 @@ import {
   registrantFor,
   type SessionVerifier,
 } from "@petitions/core";
-import type { ServerDependencies } from "../dependencies.ts";
-import { bytes, errorResponse, readJson, type AppEnvironment } from "../http.ts";
-import { SESSION_COOKIE, SESSION_COOKIE_PATH } from "../security/session.ts";
-import { registrationOptions, verifyRegistration } from "../security/webauthn.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import { bytes, errorResponse, readJson, type AppEnvironment } from "../../http.ts";
+import { SESSION_COOKIE, SESSION_COOKIE_PATH } from "../../security/session.ts";
+import { registrationOptions, verifyRegistration } from "../../security/webauthn.ts";
 
 /**
  * Sets the session cookie. The answer goes into the response body: the browser cannot read the cookie, and

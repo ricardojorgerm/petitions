@@ -22,8 +22,8 @@ import {
   type ErrorCode,
   type SharedFiles,
 } from "@petitions/core";
-import type { ServerDependencies } from "../dependencies.ts";
-import { workChallenge } from "../security/form-work.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import { workChallenge } from "../../security/form-work.ts";
 import { inTurns } from "@petitions/core/turns";
 import {
   errorResponse,
@@ -32,7 +32,7 @@ import {
   type AppContext,
   type AppEnvironment,
   type AuthorEnvironment,
-} from "../http.ts";
+} from "../../http.ts";
 
 const UPLOADS_AT_ONCE = 4;
 const PART_TIMEOUT_MS = 4 * 60_000;
@@ -87,7 +87,7 @@ async function readPart(request: Request, length: number): Promise<Uint8Array<Ar
   }
 }
 
-/** The author's side, below `/petitions/:id/shared`: always the session's own petition (`routes/author.ts`). */
+/** The author's side, below `/petitions/:id/shared`: always the session's own petition (`routes/api/author.ts`). */
 export function sharedListAuthorRoutes(dependencies: ServerDependencies, files: SharedFiles): Hono<AuthorEnvironment> {
   const app = new Hono<AuthorEnvironment>();
   const { context } = dependencies;

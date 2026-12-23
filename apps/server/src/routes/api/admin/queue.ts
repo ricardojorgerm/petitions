@@ -18,8 +18,8 @@ import {
   addDays,
   freshSession,
 } from "@petitions/core";
-import type { ServerDependencies } from "../../dependencies.ts";
-import { errorResponse, readJson, type AppEnvironment } from "../../http.ts";
+import type { ServerDependencies } from "../../../dependencies.ts";
+import { errorResponse, readJson, type AppEnvironment } from "../../../http.ts";
 import { MODERATION_BATCH_MAX, REPORT_STATUSES } from "@petitions/core/constants";
 
 const reportStatus = z.enum(REPORT_STATUSES);

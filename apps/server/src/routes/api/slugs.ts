@@ -8,8 +8,8 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { isPetitionSlug, SLUG_PATTERN } from "@petitions/core/slugs";
-import type { ServerDependencies } from "../dependencies.ts";
-import { errorResponse, readJson, type AppEnvironment } from "../http.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import { errorResponse, readJson, type AppEnvironment } from "../../http.ts";
 
 export function slugRoutes(dependencies: ServerDependencies): Hono<AppEnvironment> {
   const app = new Hono<AppEnvironment>();

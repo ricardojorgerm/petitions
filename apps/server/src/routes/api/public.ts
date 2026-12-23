@@ -10,10 +10,10 @@ import { z } from "zod";
 import { COMPLETENESS_HEADERS } from "@petitions/core/public-rules";
 import { parseChangeObject, floorToSlot, storedDocument, type TransparencyRow } from "@petitions/core";
 import { toHex } from "@petitions/crypto/primitives";
-import type { ServerDependencies } from "../dependencies.ts";
-import { errorResponse, pageParam, type AppContext, type AppEnvironment } from "../http.ts";
-import { alreadyHeld, setCachePolicy } from "../public-response.ts";
-import { publicDocument, publicPetitionOrRefusal } from "../public-document.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import { errorResponse, pageParam, type AppContext, type AppEnvironment } from "../../http.ts";
+import { alreadyHeld, setCachePolicy } from "../../public-response.ts";
+import { publicDocument, publicPetitionOrRefusal } from "../../public-document.ts";
 
 export function publicRoutes(dependencies: ServerDependencies): Hono<AppEnvironment> {
   const app = new Hono<AppEnvironment>();

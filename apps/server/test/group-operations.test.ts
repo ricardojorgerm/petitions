@@ -19,7 +19,7 @@ import { createHarness, type TestHarness } from "@petitions/test-helpers/integra
 import { registerMember } from "@petitions/test-helpers/integration/actors";
 import { buildDependencies } from "../src/dependencies.ts";
 import { createApp } from "../src/app.ts";
-import { groupLeafReader } from "../src/routes/groups.ts";
+import { groupLeafReader } from "../src/routes/api/groups.ts";
 import { verifyDatabase } from "../src/archive/instance-archive.ts";
 
 interface GroupResponse {

@@ -7,8 +7,8 @@
  * answer through `uniformResponse()` only.
  */
 import { Hono } from "hono";
-import type { ServerDependencies } from "../dependencies.ts";
-import type { AppEnvironment } from "../http.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import type { AppEnvironment } from "../../http.ts";
 import { reportRoutes } from "./signing/reports.ts";
 import { submissionRoutes } from "./signing/submissions.ts";
 import { ticketRoutes } from "./signing/tickets.ts";

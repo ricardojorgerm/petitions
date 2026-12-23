@@ -6,8 +6,8 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { toBase64Url } from "@petitions/crypto/primitives";
 import { err, requestReportChallenge, fileReport, REPORT_REASONS, slugFromReference, written } from "@petitions/core";
-import { announceReport, type ServerDependencies } from "../../dependencies.ts";
-import { bytes, errorResponse, type AppEnvironment } from "../../http.ts";
+import { announceReport, type ServerDependencies } from "../../../dependencies.ts";
+import { bytes, errorResponse, type AppEnvironment } from "../../../http.ts";
 import { proofSchema, isRateLimited, writeRoute } from "./shared.ts";
 
 const reportSchema = z.object({

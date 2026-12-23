@@ -16,9 +16,9 @@ import { NO_INDEX, type AppEnvironment } from "../http.ts";
 import { SESSION_COOKIE } from "../security/session.ts";
 import { cachePolicy } from "../public-response.ts";
 import { ACCOUNT_API } from "../security/route-policy.ts";
-import { authRoutes } from "../routes/auth.ts";
-import { accountRoutes } from "../routes/account.ts";
-import { authorRoutes } from "../routes/author.ts";
+import { authRoutes } from "../routes/api/auth.ts";
+import { accountRoutes } from "../routes/api/account.ts";
+import { authorRoutes } from "../routes/api/author.ts";
 import { addRoutes, apiEntrance, apiGuards, createSubApp, securityHeaders, translate } from "./shared.ts";
 
 export function accountApp(

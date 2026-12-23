@@ -54,7 +54,7 @@ export interface SignedInEnvironment extends AppEnvironment {
 }
 export type SignedInContext = Context<SignedInEnvironment>;
 
-/** An author route under `/petitions/:id/`: also the session's own petition (`routes/author.ts`). */
+/** An author route under `/petitions/:id/`: also the session's own petition (`routes/api/author.ts`). */
 export interface AuthorEnvironment extends SignedInEnvironment {
   Variables: SignedInEnvironment["Variables"] & { petition: PetitionRow };
 }

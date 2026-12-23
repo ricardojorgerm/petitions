@@ -26,12 +26,12 @@ import {
   type PageRoute,
 } from "../security/route-policy.ts";
 import { keptPages } from "../kept-pages.ts";
-import { signingRoutes } from "../routes/signing.ts";
-import { groupRoutes } from "../routes/groups.ts";
-import { slugRoutes } from "../routes/slugs.ts";
-import { publicRoutes } from "../routes/public.ts";
+import { signingRoutes } from "../routes/api/signing.ts";
+import { groupRoutes } from "../routes/api/groups.ts";
+import { slugRoutes } from "../routes/api/slugs.ts";
+import { publicRoutes } from "../routes/api/public.ts";
 import { pageRoutes } from "../routes/pages.ts";
-import { sharedListRoutes } from "../routes/shared-lists.ts";
+import { sharedListRoutes } from "../routes/api/shared-lists.ts";
 import { addRoutes, apiEntrance, apiGuards, createSubApp, securityHeaders, translate } from "./shared.ts";
 
 /** The pages whose POST reveals an author's contact: a read, so it runs inside the snapshot too. */

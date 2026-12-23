@@ -9,9 +9,9 @@ import { createHash } from "node:crypto";
 import { Hono } from "hono";
 import { groupSnapshot, latestPublicRoot, usableCheckpoint, type CoreContext, type GroupLeaf } from "@petitions/core";
 import { GROUP_OPERATIONS_PAGE } from "@petitions/core/constants";
-import { publicReadContext, type ServerDependencies } from "../dependencies.ts";
-import { errorResponse, pageParam, type AppEnvironment } from "../http.ts";
-import { alreadyHeld, setCachePolicy } from "../public-response.ts";
+import { publicReadContext, type ServerDependencies } from "../../dependencies.ts";
+import { errorResponse, pageParam, type AppEnvironment } from "../../http.ts";
+import { alreadyHeld, setCachePolicy } from "../../public-response.ts";
 
 export function groupRoutes(dependencies: ServerDependencies): Hono<AppEnvironment> {
   const app = new Hono<AppEnvironment>();

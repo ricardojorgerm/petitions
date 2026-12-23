@@ -16,8 +16,8 @@ import {
   submitGuestWithdrawal,
   issueGuestWithdrawalEmail,
 } from "@petitions/core";
-import type { ServerDependencies } from "../../dependencies.ts";
-import { bytes, errorResponse, type AppEnvironment } from "../../http.ts";
+import type { ServerDependencies } from "../../../dependencies.ts";
+import { bytes, errorResponse, type AppEnvironment } from "../../../http.ts";
 import { guestEmailSchema, proofSchema, ticketSchema, isRateLimited, uniformRoute } from "./shared.ts";
 
 const submitSchema = z.object({

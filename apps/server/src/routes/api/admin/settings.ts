@@ -23,8 +23,8 @@ import {
 } from "@petitions/core";
 import { RENEWAL_OVERLAP_DAYS } from "@petitions/core/constants";
 import { limitsChallenge, renewalChallenge, toBase64Url, toHex } from "@petitions/crypto";
-import type { ServerDependencies } from "../../dependencies.ts";
-import { bytes, errorResponse, readJson, type AppEnvironment } from "../../http.ts";
+import type { ServerDependencies } from "../../../dependencies.ts";
+import { bytes, errorResponse, readJson, type AppEnvironment } from "../../../http.ts";
 import { sameRequest } from "./exact-retry.ts";
 
 // The hard bounds are checked by limitsIssue (LIMIT_BOUNDS); this is only the shape.

@@ -17,8 +17,8 @@ import {
   upgradeAdmission,
   KEY_PURPOSES,
 } from "@petitions/core";
-import { publicReadContext, type ServerDependencies } from "../../dependencies.ts";
-import { bytes, type AppEnvironment } from "../../http.ts";
+import { publicReadContext, type ServerDependencies } from "../../../dependencies.ts";
+import { bytes, type AppEnvironment } from "../../../http.ts";
 import { guestEmailSchema, proofSchema, ticketSchema, uniformRoute, writeRoute, alertFullBudgets } from "./shared.ts";
 
 /** A member's ticket email: the guest's request, and the blinded admission ticket that joins the group. */

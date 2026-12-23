@@ -23,8 +23,8 @@ import {
   writeKeyring,
   type BlobKind,
 } from "@petitions/core";
-import type { ServerDependencies } from "../dependencies.ts";
-import { errorResponse, readJson, requireSession, type SignedInContext, type SignedInEnvironment } from "../http.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import { errorResponse, readJson, requireSession, type SignedInContext, type SignedInEnvironment } from "../../http.ts";
 import { adminRoutes } from "./admin.ts";
 import { endSession, keyringSnapshot, startSession } from "./auth.ts";
 

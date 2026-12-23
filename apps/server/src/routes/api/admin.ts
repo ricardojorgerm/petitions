@@ -18,9 +18,9 @@ import {
   written,
 } from "@petitions/core";
 import { fromBase64Url, verifyKeyringWrite } from "@petitions/crypto";
-import type { ServerDependencies } from "../dependencies.ts";
-import { errorResponse, readJson, type SignedInContext, type SignedInEnvironment } from "../http.ts";
-import { adminMessages } from "./pages/messages.ts";
+import type { ServerDependencies } from "../../dependencies.ts";
+import { errorResponse, readJson, type SignedInContext, type SignedInEnvironment } from "../../http.ts";
+import { adminMessages } from "../pages/messages.ts";
 import { adminModerationRoutes } from "./admin/moderation.ts";
 import { adminQueueRoutes } from "./admin/queue.ts";
 import { adminSettingsRoutes } from "./admin/settings.ts";

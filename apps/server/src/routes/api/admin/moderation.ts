@@ -27,8 +27,8 @@ import {
 } from "@petitions/core";
 import { canonicalBytes, moderationBatchChallenge, moderationNoteHash, sha256, toBase64Url } from "@petitions/crypto";
 import { MODERATION_BATCH_MAX } from "@petitions/core/constants";
-import type { ServerDependencies } from "../../dependencies.ts";
-import { bytes, errorResponse, readJson, type AppContext, type AppEnvironment } from "../../http.ts";
+import type { ServerDependencies } from "../../../dependencies.ts";
+import { bytes, errorResponse, readJson, type AppContext, type AppEnvironment } from "../../../http.ts";
 import { sameRequest } from "./exact-retry.ts";
 
 const batchSchema = z.object({
