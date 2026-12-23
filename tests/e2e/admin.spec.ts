@@ -47,7 +47,9 @@ test.describe.serial("administration in the browser", () => {
     await author.page.goto("/conta");
     await expect(author.page.locator("#petition-list")).toContainText("Petição para rever");
     await author.page.waitForLoadState("networkidle");
-    expect(await author.page.content()).not.toMatch(/administra/i);
+    const html = await author.page.content();
+    expect(html.replace(/<script[^>]*application\/json[^]*?<\/script>/g, "")).not.toMatch(/administra/i);
+    expect(html).not.toContain('"admin.');
 
     const { code } = (await hook(admin.page, "admin-code")) as { code: string };
     await useRecoveryCode(admin.page, code);

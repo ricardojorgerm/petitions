@@ -159,7 +159,9 @@ describe("footer, developers page, terms and the official-site help entry", () =
       expect(html).toContain('<a class="button secondary" href="/">');
       expect(html).toContain('href="/criar"');
       expect(html).not.toContain('id="create-account"');
-      expect(html).not.toMatch(/administra/i);
+      // Neither the page nor the texts sent with it show that there is an administration section.
+      expect(html.replace(/<script[^>]*application\/json[^]*?<\/script>/g, "")).not.toMatch(/administra/i);
+      expect(html).not.toContain('"admin.');
     }
     expect((await app.request("/entrar")).headers.get("location")).toBe("/conta");
   });
