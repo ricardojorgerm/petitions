@@ -109,7 +109,8 @@ it.skipIf(!hasScratchStores(1))(
     const stores = await withScratchStores(1);
     const signature = await stores.sign("In the journal", 5);
     expect(await stores.submit(signature)).toBe("ok");
-    const [slot] = await stores.journalSlots(0);
+    // The newest list: a slow run may still have older ones, already imported.
+    const slot = (await stores.journalSlots(0)).at(-1);
 
     const heal = await stores.breakMain();
     await expect(stores.publish()).rejects.toThrow(MAIN_BROKEN);
