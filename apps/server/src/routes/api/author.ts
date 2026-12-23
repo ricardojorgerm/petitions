@@ -34,7 +34,7 @@ import {
 } from "@petitions/core";
 import { announceReport, type ServerDependencies } from "../../dependencies.ts";
 import { bytes, errorResponse, readJson, requireSession, type AuthorEnvironment } from "../../http.ts";
-import { listMessages } from "../pages/messages.ts";
+import { listMessages } from "../../client-messages.ts";
 import { sharedListAuthorRoutes } from "./shared-lists.ts";
 
 const publishSchema = z.object({

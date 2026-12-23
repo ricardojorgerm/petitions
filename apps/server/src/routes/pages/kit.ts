@@ -27,7 +27,7 @@ import { contactView, type PublicIdentity } from "../../views/contact.ts";
 import { messageView, moderatedView } from "../../views/info.ts";
 import { passkeyHelp } from "../../views/passkey-help.ts";
 import { pageCapabilities, type PageScript } from "@petitions/core/bundles";
-import { clientMessages } from "./messages.ts";
+import { clientMessages } from "../../client-messages.ts";
 import { loadPetition, type LoadedPetition } from "./petition-model.ts";
 
 const BRAND_FILE_TYPES: Readonly<Record<string, string>> = {

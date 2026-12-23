@@ -10,7 +10,7 @@ import { contactChallenge, contactFormPage, contactRefusal } from "../../public-
 import { refusedNotice } from "../../views/form-work.ts";
 import { moderatedView } from "../../views/info.ts";
 import { authorToolsView, deliveryView, manageShellView, manageView, profileView } from "../../views/author.ts";
-import { clientMessages } from "./messages.ts";
+import { clientMessages } from "../../client-messages.ts";
 import type { PageKit } from "./kit.ts";
 
 export function registerAuthorPages(app: Hono<AppEnvironment>, kit: PageKit): void {

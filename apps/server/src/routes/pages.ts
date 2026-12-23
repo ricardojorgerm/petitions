@@ -17,7 +17,7 @@ import { registerAuthorPages } from "./pages/author-pages.ts";
 import { registerPetitionActions, registerPetitionPage } from "./pages/petition-pages.ts";
 import { registerSharePages } from "./pages/share-pages.ts";
 
-export { clientMessages } from "./pages/messages.ts";
+export { clientMessages } from "../client-messages.ts";
 export { loadPetition, buildPetitionViewModel } from "./pages/petition-model.ts";
 
 export function pageRoutes(dependencies: ServerDependencies): Hono<AppEnvironment> {

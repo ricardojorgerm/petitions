@@ -21,7 +21,7 @@ import { actualNow, type AppEnvironment } from "../../http.ts";
 import { homeView } from "../../views/home.ts";
 import { documentView, helpView, logsView, reportView, termsView } from "../../views/info.ts";
 import { developersView } from "../../views/developers.ts";
-import { clientMessages } from "./messages.ts";
+import { clientMessages } from "../../client-messages.ts";
 import { loadPetition, publicClockDelayed } from "./petition-model.ts";
 import type { PageKit } from "./kit.ts";
 

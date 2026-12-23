@@ -40,7 +40,7 @@ import { refusedNotice } from "../../views/form-work.ts";
 import { messageView } from "../../views/info.ts";
 import { statusRegion } from "../../views/layout.ts";
 import { signView, withdrawView } from "../../views/signing.ts";
-import { clientMessages } from "./messages.ts";
+import { clientMessages } from "../../client-messages.ts";
 import { loadPetition, buildPetitionViewModel } from "./petition-model.ts";
 import type { PageKit } from "./kit.ts";
 import type { ShareCards } from "./share-card.ts";

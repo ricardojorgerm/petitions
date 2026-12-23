@@ -3,7 +3,7 @@
 
 /** Which translation strings travel to a page's script, and which stay on the server. */
 import type { Messages, PetitionDocument } from "@petitions/core";
-import type { ServerDependencies } from "../../dependencies.ts";
+import type { ServerDependencies } from "./dependencies.ts";
 
 const PAGE_PREFIXES = [
   "sign.",
