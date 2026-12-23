@@ -215,6 +215,8 @@ export async function reviewForPublish(
   await page.setChecked("#guest-signatures", guests);
   await page.fill("#slug", slug);
   await page.click("#editor-next");
+  // The step changes once the server has checked the address.
+  await page.locator('[data-step="3"]').waitFor();
   await chooseFields(page);
   await page.click("#editor-next");
   // A new account creates its public profile here; later petitions reuse it.
