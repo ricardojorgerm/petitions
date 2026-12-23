@@ -24,8 +24,6 @@ interface ExploreResults {
   pageSize: number;
   rows: readonly PetitionSummary[];
   today: Day;
-  /** The day of the momentum snapshot in use, if any. */
-  snapshotDay: Day | null;
   delayed?: boolean;
   slotMinutes?: number;
   asOf?: string;
@@ -57,7 +55,7 @@ export function homeView(
   layout: ExploreLayout = "list",
   texts?: IconTexts,
 ): SafeHtml {
-  const { params, total, pageSize, rows, today, snapshotDay } = results;
+  const { params, total, pageSize, rows, today } = results;
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const filtered = params.text !== "" || params.status !== "open";
   // The default view leads with the petition gaining most momentum, given more room, above the others.
@@ -169,21 +167,6 @@ export function homeView(
                 : ""
             }`
     }
-    <div class="explore-footnote">
-      ${statLine(t, results.stats)}
-      <details class="explore-explainer small">
-        <summary>${t.t("explore.momentum.how")}</summary>
-        <p>${t.t("explore.selection.help")}</p>
-        ${results.asOf ? html`<p class="explore-clock muted">${countsClock(t, results.asOf, results.slotMinutes)}</p>` : ""}
-        ${
-          params.order === "momentum" && snapshotDay && rows.length > 0
-            ? html`<p class="explore-ranking muted">
-                ${t.t(snapshotDay === today ? "explore.momentum.today" : "explore.momentum.from", { day: t.day(snapshotDay) })}
-              </p>`
-            : ""
-        }
-        <p>${t.t("explore.momentum.help")}</p>
-      </details>
-    </div>
-    <p class="trust-line">${t.t("home.trust")} <a class="inline-target" href="/ajuda">${t.t("aside.more")}</a></p>`;
+    ${statLine(t, results.stats)}
+    ${results.asOf ? html`<p class="explore-clock">${countsClock(t, results.asOf, results.slotMinutes)}</p>` : ""}`;
 }

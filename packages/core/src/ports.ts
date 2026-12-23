@@ -167,11 +167,9 @@ export interface PetitionStore {
   slugExists(slug: string): Promise<boolean>;
   /**
    * One page of Explore, ordered over the whole result set; `total` counts every match. Momentum and
-   * "most received" read the latest snapshot (`snapshotDay`), petitions missing from it count as 0.
+   * "most received" read the latest snapshot, petitions missing from it count as 0.
    */
-  explorePetitions(
-    query: ExploreQuery,
-  ): Promise<{ total: number; rows: Rows.PetitionSummary[]; snapshotDay: Day | null }>;
+  explorePetitions(query: ExploreQuery): Promise<{ total: number; rows: Rows.PetitionSummary[] }>;
   /** The slugs of the public petitions, newest first. */
   listPublicSlugs(limit: number): Promise<string[]>;
   /** Headline figures for the home page, over public petitions only: open now, signatures received, delivered. */

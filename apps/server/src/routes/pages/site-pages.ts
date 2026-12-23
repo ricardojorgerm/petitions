@@ -94,7 +94,7 @@ export function registerSitePages(app: Hono<AppEnvironment>, kit: PageKit): void
     const params = parseExploreParams(c.req.query());
     const { slotMinutes } = context.settings();
     const query = { ...params, today: today(context), pageSize: EXPLORE_PAGE_SIZE, locale: c.get("t").locale };
-    const [{ total, rows, snapshotDay }, stats, limits] = await Promise.all([
+    const [{ total, rows }, stats, limits] = await Promise.all([
       context.storage.explorePetitions(query),
       siteStats(query.today),
       currentLimits(context),
@@ -106,7 +106,6 @@ export function registerSitePages(app: Hono<AppEnvironment>, kit: PageKit): void
       rows,
       stats,
       today: query.today,
-      snapshotDay,
       delayed: publicClockDelayed(dependencies),
       slotMinutes,
       asOf: context.clock.now().toISOString(),

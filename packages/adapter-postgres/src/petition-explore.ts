@@ -137,7 +137,6 @@ export function petitionExploreQueries(
       return {
         total,
         rows: rows.map((row) => translated(toSummary(row), row.translation, query.locale)),
-        snapshotDay,
       };
     },
     async listPublicSlugs(limit) {

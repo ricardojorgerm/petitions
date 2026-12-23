@@ -771,7 +771,6 @@ describe("the operator's text font, name image, decorative images and small icon
           pageSize: 20,
           rows: [row("first"), row("second")],
           today: "2026-11-01" as Day,
-          snapshotDay: null,
         },
         layout,
       ).value;

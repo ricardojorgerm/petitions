@@ -770,7 +770,7 @@ img.brand-mark {
 .chart-dates,
 .author-status,
 .stat-line,
-.trust-line,
+.explore-clock,
 .explore-total,
 .card-count,
 .activity-entry time,
@@ -2512,19 +2512,12 @@ a.visually-hidden:focus {
 .empty-state .actions {
   margin-bottom: 0;
 }
-/* Under the list: the site's figures and how the list is chosen, then the privacy promise. */
-.explore-footnote {
-  margin-top: var(--space-4);
-}
+/* Under the list: the site's figures, then when the counts were updated. */
 .stat-line {
-  margin: 0;
+  margin: var(--space-4) 0 0;
   font-variant-numeric: tabular-nums;
 }
-.page-explore .explore-explainer {
-  max-width: 72ch;
-  margin: var(--space-1) 0 0;
-}
-.trust-line {
+.explore-clock {
   margin: var(--space-6) 0 0;
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);

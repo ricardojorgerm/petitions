@@ -126,22 +126,17 @@ describe("Explore: gaining momentum from the daily snapshot", () => {
     expect(await order()).not.toContain("publicada-hoje");
   });
 
-  it("explains today's order behind the list and shows the leading petition's recent signatures, not its score", async () => {
+  it("shows the leading petition's recent signatures, not its score", async () => {
     const page = await (await app.request("/")).text();
-    expect(page).toContain("Ordem de hoje (");
-    expect(page).toContain("Sobre esta lista");
     // The leading petition shows signatures received in the last three days; the ranking score stays private.
     expect(page).toContain("+10 em 3 dias");
     expect(page).not.toMatch(/score|pontuação/i);
   });
 
-  it("uses the latest snapshot, with its day, until the next one is computed", async () => {
+  it("uses the latest snapshot until the next one is computed", async () => {
     harness.clock.advanceDays(1);
-    const page = await (await app.request("/?estado=todas")).text();
-    expect(page).toContain("Ordem de ");
-    expect(page).not.toContain("Ordem de hoje");
+    expect((await order())[0]).toBe("a-crescer");
     expect(await runExploreSnapshot(harness.context)).toBe(true);
-    expect(await (await app.request("/?estado=todas")).text()).toContain("Ordem de hoje");
   });
 
   it("keeps a week of snapshots", async () => {
