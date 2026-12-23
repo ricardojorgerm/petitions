@@ -913,7 +913,7 @@
   "moderation.reason.other": "wile pi jan lawa pi lipu ni, tan lawa ale (lawa en len, “lipu ni li pana e seme”).",
   "account.moderation.title": "wile lawa pi lipu ni",
   "account.moderation.detailsPending": "lon tenpo kama ni: sina kama sama lon lipu jan sina anu sina open e lipu lawa pi lipu wile la, sina ken lukin e sona pi wile lawa ni.",
-  "account.moderation.byPeople": "jan li toki e wile ni.",
+  "account.moderation.byPeople": "jan lawa pi lipu ni li toki e wile ni.",
   "account.moderation.note": "toki tan jan lawa pi lipu ni: {note}",
   "account.moderation.request": "o wile e lukin sin",
   "account.moderation.requestHint": "sina ken toki e tan pi wile sina (sina wile la).",
