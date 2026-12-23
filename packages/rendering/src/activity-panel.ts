@@ -264,7 +264,7 @@ export function activityPanel(t: Translator, model: PetitionViewModel, span: 7 |
     ${
       entries.length
         ? html`${activityChart(t, model, signatures, span)}
-            <p class="small muted">${t.t("petition.activity.private")}</p>
+            <p class="small muted">${t.t("petition.activity.perDay")}</p>
             <ul class="activity-list" aria-label="${t.t("petition.activity.total", { count: signatures })}">
               ${visible.map(row)}
             </ul>

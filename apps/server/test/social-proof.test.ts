@@ -58,7 +58,6 @@ describe("public social proof", () => {
     expect(body).toContain('class="momentum"');
     expect(body).toMatch(/class="momentum"><svg class="icon"[^>]*aria-hidden="true"/);
     expect(body).toContain("Closes in 5 days");
-    expect(body).toContain("Names are never shown.");
     expect(body).not.toContain("999999999");
     expect(body).not.toContain("About an hour");
     // One panel, one line per day with signatures (two days here), never one per signature.
