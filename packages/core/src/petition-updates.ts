@@ -17,6 +17,8 @@ export interface PublicUpdate extends PetitionUpdate {
   seq: number;
   day: string;
 }
+/** The most characters each part of an update may have. */
+export const UPDATE_LIMITS = { title: 120, body: 2_000, evidenceUrl: 1_000 } as const;
 const text = (value: unknown, max: number) =>
   typeof value === "string" && value.length > 0 && value.length <= max && value.trim() === value;
 /** One of `allowed`, checked on the value itself (never its string conversion: ["won"] is not "won"). */
@@ -27,8 +29,8 @@ export function isPetitionUpdate(value: unknown): value is PetitionUpdate {
     !isObject(value) ||
     Object.keys(value).length !== 5 ||
     !oneOf(value["type"], ["progress", "response", "outcome"] as const) ||
-    !text(value["title"], 120) ||
-    !text(value["body"], 2000)
+    !text(value["title"], UPDATE_LIMITS.title) ||
+    !text(value["body"], UPDATE_LIMITS.body)
   )
     return false;
   if (
@@ -38,7 +40,7 @@ export function isPetitionUpdate(value: unknown): value is PetitionUpdate {
   )
     return false;
   const link = value["evidenceUrl"];
-  if (typeof link !== "string" || link.length > 1000 || link.trim() !== link) return false;
+  if (typeof link !== "string" || link.length > UPDATE_LIMITS.evidenceUrl || link.trim() !== link) return false;
   if (!link) return true;
   try {
     const url = new URL(link);

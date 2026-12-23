@@ -7,6 +7,7 @@
  * entries live here together.
  */
 import type { ReportStatus } from "@petitions/core";
+import { MODERATION_NOTE_MAX } from "@petitions/core/constants";
 import { lifecycleChallenge } from "@petitions/crypto";
 import { get, post } from "../../lib/site/api.ts";
 import { CodedError } from "../../lib/site/coded-error.ts";
@@ -172,7 +173,7 @@ export async function renderPetition(
     );
     const reports = element("ul", {}, ...petition.reports.map((row) => reportItem(row, refreshPetitionView, false)));
     const action = element("select", { id: `${prefix}-action` });
-    const note = element("textarea", { id: `${prefix}-note`, maxlength: "2000", rows: "3" });
+    const note = element("textarea", { id: `${prefix}-note`, maxlength: String(MODERATION_NOTE_MAX), rows: "3" });
     for (const name of petition.actions) action.append(element("option", { value: name }, t.t(`admin.action.${name}`)));
     const category = reasonPicker(action, `${prefix}-category`);
     const apply = element("button", { type: "button" }, t.t("admin.action.apply"));

@@ -48,6 +48,8 @@ export const LINE_BREAKERS = "\\p{Cc}\\p{Cs}\\p{Zl}\\p{Zp}";
 
 /** The most petitions one bulk moderation decision, and its one passkey prompt, may cover. */
 export const MODERATION_BATCH_MAX = 50;
+/** The longest private note a moderation decision may carry. */
+export const MODERATION_NOTE_MAX = 2_000;
 
 /** A request id the device chose for what it keeps waiting for the email. */
 export const PENDING_ID = /^[A-Za-z0-9_-]{16,64}$/;

@@ -8,7 +8,7 @@
  */
 import { LAYERED_KEY_LIMITS, PASSKEY_LIMITS, fromBase64Url } from "@petitions/crypto";
 import { z } from "zod";
-import { isContact, LINE_BREAKERS } from "./constants.ts";
+import { isContact, LINE_BREAKERS, MODERATION_NOTE_MAX } from "./constants.ts";
 import { MAX_GOAL, MAX_GOALS } from "./goals.ts";
 
 export function isCanonicalBase64Url(value: string): boolean {
@@ -113,5 +113,5 @@ export const written = {
     reviewedCount: z.object({ count: z.number().int().min(0) }),
   },
   report: { details: multiLine.max(REPORT_DETAILS_MAX) },
-  moderationAction: { note: multiLine.max(2_000) },
+  moderationAction: { note: multiLine.max(MODERATION_NOTE_MAX) },
 };

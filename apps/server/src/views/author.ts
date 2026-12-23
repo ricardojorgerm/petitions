@@ -3,7 +3,7 @@
 
 import { authorIdentityView, type AuthorIdentity, html, icon, type SafeHtml } from "@petitions/rendering";
 /** Author pages: delivery list (retrieval and the drawn list), its recipient's page, and lifecycle management. */
-import { addDays, type AvailableTransitions, type Translator } from "@petitions/core";
+import { addDays, UPDATE_LIMITS, type AvailableTransitions, type Translator } from "@petitions/core";
 import { formWorkFields } from "./form-work.ts";
 import { statusRegion } from "./layout.ts";
 import { passkeyHelp } from "./passkey-help.ts";
@@ -133,12 +133,18 @@ export function publicUpdateForm(t: Translator, main = true): SafeHtml {
         <option value="not-adopted">${t.t("updates.outcome.not-adopted")}</option>
       </select>
     </div>
-    <label for="update-title">${t.t("updates.heading")}</label><input id="update-title" maxlength="120" required />
+    <label for="update-title">${t.t("updates.heading")}</label
+    ><input id="update-title" maxlength="${UPDATE_LIMITS.title}" required />
     <label for="update-body">${t.t("updates.message")}</label
-    ><textarea id="update-body" maxlength="2000" required aria-describedby="update-guidance"></textarea>
+    ><textarea
+      id="update-body"
+      maxlength="${UPDATE_LIMITS.body}"
+      required
+      aria-describedby="update-guidance"
+    ></textarea>
     <p class="hint" id="update-guidance">${t.t("updates.guidance")}</p>
     <label for="update-evidence">${t.t("updates.evidence")}</label
-    ><input id="update-evidence" type="url" maxlength="1000" placeholder="https://" />
+    ><input id="update-evidence" type="url" maxlength="${UPDATE_LIMITS.evidenceUrl}" placeholder="https://" />
     <label class="check"><input type="checkbox" id="update-public" required />${t.t("updates.publicConsent")}</label>
     <div class="actions">
       <button type="submit" id="publish-update" class="${main ? "" : "secondary"}">${t.t("updates.publish")}</button>

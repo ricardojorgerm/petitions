@@ -116,8 +116,7 @@ export async function moderatePetition(
   const wantsCategory = CATEGORY_ACTIONS.includes(request.action);
   if (
     !MODERATION_ACTIONS.includes(request.action) ||
-    (wantsCategory ? !MODERATION_CATEGORIES.includes(request.category!) : request.category !== null) ||
-    request.note.length > 2_000
+    (wantsCategory ? !MODERATION_CATEGORIES.includes(request.category!) : request.category !== null)
   )
     return err("request-invalid");
   const day = today(context);
