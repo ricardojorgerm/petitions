@@ -31,7 +31,7 @@ const REWRITE_POLL_MS = 20;
 const REWRITE_TIMEOUT_MS = 60_000;
 
 export interface JournalOptions {
-  /** The slot whose list a block written now goes to. */
+  /** The slot whose list a block written now goes to, as a number that grows with time whatever the slot length. */
   currentSlot(): number;
   /** A record of everything an earlier slot's list set, which ends the first block of each list (`deleteSlots`). */
   checkpoint(): Uint8Array;

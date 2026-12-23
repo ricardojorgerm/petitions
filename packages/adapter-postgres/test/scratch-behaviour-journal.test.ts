@@ -10,6 +10,18 @@ import {
   withScratchStores,
 } from "@petitions/test-helpers/integration/scratch-stores";
 
+/** The list written to now is kept: a slot's goes once a tick has opened the next slot's list. */
+const expectListDeleted = (stores: Awaited<ReturnType<typeof withScratchStores>>, slot: number | undefined) =>
+  expect
+    .poll(
+      async () => {
+        await stores.maintain();
+        return stores.journalSlots(0);
+      },
+      { timeout: 5_000 },
+    )
+    .not.toContain(slot);
+
 it.skipIf(!hasScratchStores(1))(
   "spends one ticket once when two requests race for it, and still knows the winner after a restart",
   async () => {
@@ -119,19 +131,24 @@ it.skipIf(!hasScratchStores(1))(
     await heal();
 
     expect(await stores.publish()).toBe("published");
-    // The list written to now is kept: the slot's goes once a tick has opened the next slot's list.
-    await expect
-      .poll(
-        async () => {
-          await stores.maintain();
-          return stores.journalSlots(0);
-        },
-        { timeout: 5_000 },
-      )
-      .not.toContain(slot);
+    await expectListDeleted(stores, slot);
     expect(await stores.published()).toBe(1);
   },
 );
+
+it.skipIf(!hasScratchStores(1))("still deletes a slot's journal list once the slots are made longer", async () => {
+  const stores = await withScratchStores(1);
+  const { changeSettings, clock, context } = stores.harness;
+  expect(await stores.submit(await stores.sign("Before the change", 5))).toBe("ok");
+  expect(await stores.publish()).toBe("published");
+
+  const longer = 2 * context.settings().slotMinutes;
+  changeSettings({ slotMinutes: longer });
+  const slot = (await stores.journalSlots(0)).at(-1);
+  clock.advanceMinutes(2 * longer);
+  await expectListDeleted(stores, slot);
+  expect(context.settings().slotMinutes).toBe(longer);
+});
 
 it.skipIf(!hasScratchStores(1))(
   "starts again with a nearly full shard while its journal still holds what main has imported",

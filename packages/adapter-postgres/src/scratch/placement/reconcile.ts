@@ -8,7 +8,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
-import { slotNumber, type CoreContext } from "@petitions/core";
+import { floorToSlot, type CoreContext } from "@petitions/core";
 import type { Sql } from "../../connection.ts";
 import { ScratchBusy, ScratchFenced } from "../layout.ts";
 import { answerCall, type LinkTransport, type NodeCalls, remoteNode } from "../link.ts";
@@ -117,7 +117,9 @@ export async function createScratchNode(options: ScratchNodeOptions) {
   const shards = await NodeShards.open({
     url: options.journal,
     ...(options.budgetBytes ? { budgetBytes: options.budgetBytes } : {}),
-    currentSlot: () => slotNumber(options.context.clock.now(), options.context.settings().slotMinutes),
+    // By the minute the slot starts, not its number: that falls when the slot length is raised, and lists only go up.
+    currentSlot: () =>
+      floorToSlot(options.context.clock.now(), options.context.settings().slotMinutes).getTime() / 60_000,
     async claim(id) {
       while (!(await claimScratchNode(main, { id, host: address, copies }, instance))) await sleep(POLL_MS);
     },
