@@ -1649,12 +1649,13 @@ button.danger:hover {
   border-radius: var(--radius);
   text-align: center;
   cursor: pointer;
+  container-type: inline-size;
 }
+/* On one line: a code is 32 characters, each about 0.6em wide. */
 .recovery-code > span {
   display: block;
   font-family: ui-monospace, monospace;
-  font-size: var(--text-lg);
-  letter-spacing: 0.08em;
+  font-size: min(var(--text-lg), 5cqi);
 }
 .preview-banner {
   background: var(--warn-soft);
