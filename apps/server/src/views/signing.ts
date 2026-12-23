@@ -346,7 +346,12 @@ export function confirmView(t: Translator, received: SafeHtml | "" = "", steps =
       <section id="guest-account" class="card hidden" aria-labelledby="guest-account-title">
         <h2 id="guest-account-title">${t.t("confirm.guest.account")}</h2>
         <p>${t.t("confirm.guest.account.body")}</p>
-        <button type="button" class="secondary" id="guest-adopt">${t.t("sign.createAccount")}</button>
+        <div class="actions" id="guest-account-actions">
+          <button type="button" id="guest-adopt">${t.t("sign.createAccount")}</button>
+          <button type="button" class="secondary" id="guest-adopt-existing">
+            ${t.t("confirm.guest.account.have")}
+          </button>
+        </div>
       </section>
       ${recoveryBox(t)}
     </div>

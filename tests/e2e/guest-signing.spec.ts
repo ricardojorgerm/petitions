@@ -238,6 +238,21 @@ test.describe.serial("signing without an account", () => {
     await expect(newcomer.page.locator("#done-message")).toContainText(copy("withdraw.received"));
   });
 
+  test("a guest signature goes to an account the signer already has", async ({ browser }) => {
+    const { page } = await actor(browser);
+    await signAsGuest(page, slug, "Vera Regressada", "vera@example.test");
+    const { link } = await emailTo(page, "vera@example.test");
+    await page.goto("/criar");
+    await page.click("#create-account");
+    await expect(page.locator("#recovery-code")).toHaveText(/^[A-Z2-7]{4}-/);
+    await confirm(page, link);
+    await page.click("#guest-adopt-existing");
+    await expect(page.locator("#status")).toContainText(copy("confirm.guest.account.saved"));
+    await page.goto("/conta#signatures");
+    await page.click("#signatures-actions button");
+    await expect(page.locator("#receipt-list")).toContainText(title);
+  });
+
   test("a members-only petition keeps today's page", async ({ browser }) => {
     const other = await actor(browser);
     await publishSimplePetition(other.page, "so-com-conta", "Só com conta");

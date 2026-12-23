@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: 2026 ricardojorgerm and contributors
 
 /**
- * An account made right after a guest signature, on the confirmation page: its own bundle, since most guests never open
- * it. The page hands it, in memory only, the link's mailbox key and capsule (event "petitions:guest-adopt"); nothing of
- * either is stored. One passkey prompt makes a new account or uses the one on this browser. It joins the group with the
+ * An account for a guest signature, on the confirmation page: its own bundle, since most guests never open it. The page
+ * hands it, in memory only, the link's mailbox key and capsule (event "petitions:guest-adopt"); nothing of either is
+ * stored. One passkey prompt makes a new account, or signs in to one the signer has. It joins the group with the
  * capsule instead of a second email, charged like an admission email; if the day or the mailbox's quota is full it joins
  * at its first email confirmation instead. This mailbox's received receipts then become the account's, so its repeat
  * check and withdrawals cover them; the mailbox's own receipts stay, and other mailboxes' are never opened.
@@ -12,7 +12,13 @@
 import { MEMBERS_GROUP } from "@petitions/core/constants";
 import { fromBase64Url } from "@petitions/crypto";
 import { errorMessage, post } from "../lib/site/api.ts";
-import { accountInThisBrowser, createAccount, unlockOnDevice, type UnlockedAccount } from "../lib/account/index.ts";
+import {
+  accountInThisBrowser,
+  createAccount,
+  signIn,
+  type NewAccount,
+  type UnlockedAccount,
+} from "../lib/account/index.ts";
 import { admitIdentity, prepareAdmission } from "../lib/membership/admission.ts";
 import { byId, withBusy, show, status } from "../lib/site/dom.ts";
 import { openGuestReceipts } from "../lib/signing/guest-receipts.ts";
@@ -45,43 +51,46 @@ async function joinMembersWithCapsule(unlocked: UnlockedAccount, capsule: string
   return true;
 }
 
-/** "cancelled": no passkey was used; the offer stays. A failure after the account exists leaves it shown. */
-async function adopt(adoption: GuestAdoption): Promise<"done" | "cancelled"> {
-  // A second, separate account only if the signer says so; the one here unlocks with its own passkey alone.
-  const existing = (await accountInThisBrowser()) && !confirm(t.t("account.createAnother"));
-  const created = existing ? undefined : await createAccount();
-  const unlocked = created?.unlocked ?? (await unlockOnDevice(data.rpId));
-  if (!unlocked) return "cancelled";
+/** Answers what to say once the account has this mailbox's received signatures. */
+async function adopt({ mailboxKey, capsule }: GuestAdoption, created?: NewAccount): Promise<string> {
+  const unlocked = created?.unlocked ?? (await signIn(data.rpId));
   // Shown first: nothing after this point may keep a new account's only recovery code from the signer.
   if (created) {
     byId("recovery-code").textContent = created.recoveryCode;
-    byId("recovery-no-prf").classList.toggle("hidden", unlocked.prfWrapped !== false);
+    show(byId("recovery-no-prf"), unlocked.prfWrapped === false);
     show(byId("recovery-box"));
   }
-  const joined = await joinMembersWithCapsule(unlocked, adoption.capsule).catch(() => false);
-  // Pressing the button again repeats only this, with the account now on this browser.
-  for (const { receipt, expiresAt } of await openGuestReceipts(fromBase64Url(adoption.mailboxKey)))
+  const joined = await joinMembersWithCapsule(unlocked, capsule).catch(() => false);
+  // Pressing a button again after a failure repeats only this.
+  for (const { receipt, expiresAt } of await openGuestReceipts(fromBase64Url(mailboxKey)))
     if (receipt.status === "received") await adoptGuestReceipt(unlocked, receipt, expiresAt);
-  // A new account is signed in: its receipts reach the vault now. Otherwise at its next check-in.
-  if (created) await syncReceipts(unlocked).catch(() => undefined);
-  status(t.t(joined ? "confirm.guest.account.joined" : "confirm.guest.account.later"), "ok");
-  return "done";
+  const synced = syncReceipts(unlocked);
+  // A new account is ready either way; one the signer had is only said to hold them once the site does.
+  await (created ? synced.catch(() => undefined) : synced);
+  return t.t(`confirm.guest.account.${created ? (joined ? "joined" : "later") : "saved"}`);
 }
 
 window.addEventListener(
   "petitions:guest-adopt",
   (event) => {
     const adoption = (event as CustomEvent<GuestAdoption>).detail;
-    const button = byId<HTMLButtonElement>("guest-adopt");
-    button.addEventListener("click", async () => {
-      await withBusy(button, async () => {
+    const create = byId<HTMLButtonElement>("guest-adopt");
+    const existing = byId<HTMLButtonElement>("guest-adopt-existing");
+    const run = (work: () => Promise<string>) =>
+      withBusy([create, existing], async () => {
         try {
-          if ((await adopt(adoption)) === "done") button.classList.add("hidden");
+          status(await work(), "ok");
+          show(byId("guest-account-actions"), false);
         } catch (error) {
           status(errorMessage(error, t), "error");
         }
       });
+    create.addEventListener("click", async () => {
+      // A second, separate account only if the signer says so.
+      if ((await accountInThisBrowser()) && !confirm(t.t("account.createAnother"))) return;
+      await run(async () => adopt(adoption, await createAccount()));
     });
+    existing.addEventListener("click", () => run(() => adopt(adoption)));
   },
   { once: true },
 );

@@ -332,6 +332,8 @@
   "confirm.guest.account.body": "With an account, you sign with your fingerprint, face or screen lock, often without waiting for an email. You do not need a username or password.",
   "confirm.guest.account.joined": "Your account is ready. You can use it straight away, without confirming another email.",
   "confirm.guest.account.later": "Your account is ready. The first time you sign with it, we will confirm by email.",
+  "confirm.guest.account.have": "I have an account",
+  "confirm.guest.account.saved": "Your signatures were saved to your account.",
   "withdraw.email.hint": "The email never names the petition.",
   "withdraw.email.send": "Send the link",
   "withdraw.title": "Withdraw my signature",

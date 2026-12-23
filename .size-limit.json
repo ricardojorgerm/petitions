@@ -38,7 +38,7 @@
   {
     "name": "account after a guest signature (lazy, on request)",
     "path": "apps/server/static/build/guest-adopt-*.js",
-    "limit": "17.7 kB",
+    "limit": "17.9 kB",
     "gzip": true
   },
   {

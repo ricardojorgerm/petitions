@@ -332,6 +332,8 @@
   "confirm.guest.account.body": "Cun ua cuonta, assina cula ampresson digital, l rostro ó l bloqueio d'ecran, muitas bezes sin asperar por un email. Nun percisa de nome d'outelizador nin de palabra-chabe.",
   "confirm.guest.account.joined": "La sue cuonta stá pronta. Puode ousá-la yá, sin percisar de cunfirmar outro email.",
   "confirm.guest.account.later": "La sue cuonta stá purparada. Na purmeira beç que assinar cun eilha, cunfirmamos por email.",
+  "confirm.guest.account.have": "Yá tengo cuonta",
+  "confirm.guest.account.saved": "Las sues assinaturas fúrun arrecadadas na sue cuonta.",
   "withdraw.email.hint": "L'email nunca eidantifica la petiçon.",
   "withdraw.email.send": "Mandar la lhigaçon",
   "withdraw.title": "Retirar la mie assinatura",

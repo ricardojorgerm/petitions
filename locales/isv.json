@@ -332,6 +332,8 @@
   "confirm.guest.account.body": "S računom podpisujete palcem, licem ili zaključenjem ekrana, često bez čakanja na e-poštu. Ne potrěbujete imene uživatelja ni lozinky.",
   "confirm.guest.account.joined": "Vaš račun jest gotovy. Možete ga upotrěbjati odmah, bez potvrdy drugoj e-pošty.",
   "confirm.guest.account.later": "Vaš račun jest gotovy. Prvy raz, kogda podpišete s nim, potvrdimo e-poštoju.",
+  "confirm.guest.account.have": "Uže imam račun",
+  "confirm.guest.account.saved": "Vaše podpisy sųt shranjene v vašem računu.",
   "withdraw.email.hint": "E-pošta nikogda ne nazyvaje peticiju.",
   "withdraw.email.send": "Poslati link",
   "withdraw.title": "Odzvati moj podpis",

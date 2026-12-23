@@ -332,6 +332,8 @@
   "confirm.guest.account.body": "Con un conto, vos signa con vostre impression digital, facie o serratura del schermo, sovente sin attender un e-mail. Vos non necessita un nomine de usator ni un contrasigno.",
   "confirm.guest.account.joined": "Vostre conto es preste. Vos pote usar lo immediatemente, sin confirmar un altere e-mail.",
   "confirm.guest.account.later": "Vostre conto es preste. Le prime vice que vos signa con illo, nos confirmara per e-mail.",
+  "confirm.guest.account.have": "Io ha jam un conto",
+  "confirm.guest.account.saved": "Vostre signaturas esseva conservate in vostre conto.",
   "withdraw.email.hint": "Le e-mail nunquam nomina le petition.",
   "withdraw.email.send": "Inviar le ligamine",
   "withdraw.title": "Retirar mi signatura",

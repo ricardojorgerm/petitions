@@ -332,6 +332,8 @@
   "confirm.guest.account.body": "Com uma conta, assina com a impressão digital, o rosto ou o bloqueio do ecrã, muitas vezes sem esperar por um email. Não precisa de nome de utilizador nem de palavra-passe.",
   "confirm.guest.account.joined": "A sua conta está pronta. Pode usá-la já, sem precisar de confirmar outro email.",
   "confirm.guest.account.later": "A sua conta está pronta. Na primeira vez que assinar com ela, confirmamos por email.",
+  "confirm.guest.account.have": "Já tenho conta",
+  "confirm.guest.account.saved": "As suas assinaturas foram guardadas na sua conta.",
   "withdraw.email.hint": "O email nunca identifica a petição.",
   "withdraw.email.send": "Enviar a ligação",
   "withdraw.title": "Retirar a minha assinatura",
