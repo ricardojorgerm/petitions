@@ -8,6 +8,7 @@
  */
 import type { StorageOperations } from "../../ports.ts";
 
+import { guestTicketLimits } from "../../config.ts";
 import { epochBounds, isTimeZone } from "../../dates.ts";
 import type { CoreContext } from "../../context.ts";
 import type { LimitValues, ProtocolParameters, SiteLimits } from "../../rows.ts";
@@ -31,8 +32,7 @@ export function defaultLimits(context: Pick<CoreContext, "config" | "regionPack"
     emailAdmissionsPerAddressPerWeek: limits.emailAdmissionsPerAddressPerWeek,
     emailsPerAddressPerWeek: limits.emailsPerAddressPerWeek,
     guestSignatures: limits.guestSignatures,
-    guestTicketsPerDay: limits.guestTicketsPerDay ?? limits.admissionsPerDay,
-    guestTicketsPerAddressPerWeek: limits.guestTicketsPerAddressPerWeek ?? limits.emailsPerAddressPerWeek,
+    ...guestTicketLimits(limits),
     requestsPerIpPerMinute: limits.requestsPerIpPerMinute,
     maxOutstandingChallenges: limits.maxOutstandingChallenges,
     timeZone: context.regionPack.timeZone,

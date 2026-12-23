@@ -58,8 +58,7 @@ export function limitsIssue(context: Pick<CoreContext, "config">, values: LimitV
       max: room,
     };
   // A setting of the config file alone is named as the file names it.
-  const inForce = { ...context.config.rateLimits, ...values };
-  const [above] = ceilingsBroken((setting) => inForce[setting]);
+  const [above] = ceilingsBroken({ ...context.config.rateLimits, ...values });
   if (above)
     return {
       rule: "above",

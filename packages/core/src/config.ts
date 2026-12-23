@@ -311,13 +311,8 @@ export const siteConfigSchema = z
         path: ["submission", "maxCiphertextBytes"],
       });
     for (const issue of windowIssues(config)) context.addIssue({ code: "custom", message: issue, path: ["windows"] });
-    const limits = config.rateLimits;
-    const inForce = {
-      ...limits,
-      guestTicketsPerDay: limits.guestTicketsPerDay ?? limits.admissionsPerDay,
-      guestTicketsPerAddressPerWeek: limits.guestTicketsPerAddressPerWeek ?? limits.emailsPerAddressPerWeek,
-    };
-    for (const { limit, ceiling } of ceilingsBroken((setting) => inForce[setting]))
+    const limits = { ...config.rateLimits, ...guestTicketLimits(config.rateLimits) };
+    for (const { limit, ceiling } of ceilingsBroken(limits))
       context.addIssue({
         code: "custom",
         message: `rateLimits.${limit} must be at most rateLimits.${ceiling}`,
@@ -403,6 +398,12 @@ export const emailSlotRoom = (windows: SiteConfig["windows"]): number =>
   (windows.pendingSignatureHours * 60 - Math.max(windows.emailDelayMinutes.max, windows.emailPrivateDelayMinutes.max)) /
   2;
 
+/** The guest limits the config file starts with: where it sets none, everyone's. */
+export const guestTicketLimits = (limits: SiteConfig["rateLimits"]) => ({
+  guestTicketsPerDay: limits.guestTicketsPerDay ?? limits.admissionsPerDay,
+  guestTicketsPerAddressPerWeek: limits.guestTicketsPerAddressPerWeek ?? limits.emailsPerAddressPerWeek,
+});
+
 /** Each limit that sits inside another, by the outer one: above it, the outer one would be the real limit. */
 const CEILINGS = [
   ["guestTicketsPerDay", "signingEmailsPerDay"],
@@ -411,14 +412,11 @@ const CEILINGS = [
 
 type CeilingSetting = (typeof CEILINGS)[number][number];
 
-/** The limits set above the one they sit inside; `value` reads each setting as it would be in force. */
-export function ceilingsBroken(value: (setting: CeilingSetting) => number) {
-  return CEILINGS.filter(([limit, ceiling]) => value(limit) > value(ceiling)).map(([limit, ceiling]) => ({
-    limit,
-    ceiling,
-    max: value(ceiling),
-  }));
-}
+/** Which of `limits`, as they would be in force, are set above the one they sit inside. */
+export const ceilingsBroken = (limits: Readonly<Record<CeilingSetting, number>>) =>
+  CEILINGS.map(([limit, ceiling]) => ({ limit, ceiling, max: limits[ceiling] })).filter(
+    ({ limit, max }) => limits[limit] > max,
+  );
 
 /** The constraints between the windows, as human-readable failures. */
 export function windowIssues(config: Pick<SiteConfig, "windows">): string[] {
