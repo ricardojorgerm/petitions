@@ -7,7 +7,7 @@ import { z } from "zod";
 import { today, type CoreContext } from "../../context.ts";
 import { parseChangeObject } from "../../change-content.ts";
 import { err, ok } from "../../result.ts";
-import { isErased } from "../../visibility.ts";
+import { canPublishUpdate, isErased } from "../../visibility.ts";
 import { isUpdateAction, type UpdateAction } from "../../petition-updates.ts";
 import { multiLine, singleLine } from "../../schemas.ts";
 import { challengePurpose } from "../../challenge-purpose.ts";
@@ -49,11 +49,11 @@ export async function changePetitionUpdate(
       administratorMaySign: input.kind === "remove-update",
     },
     async (tx, locked, { evidence, role }) => {
-      if (isErased(locked) || locked.state === "draft") return err("transition-not-allowed" as const);
+      if (input.kind === "publish-update" ? !canPublishUpdate(locked) : isErased(locked))
+        return err("transition-not-allowed" as const);
       let kind: string;
       let content: string;
       if (input.kind === "publish-update") {
-        if (locked.moderation.hidden) return err("transition-not-allowed" as const);
         if (await changesFull(tx, petitionId, "petition-update", today(context))) return err("changes-full" as const);
         kind = "petition-update";
         content = statement!;

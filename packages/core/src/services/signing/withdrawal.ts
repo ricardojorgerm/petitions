@@ -23,8 +23,7 @@ import {
   toHex,
 } from "@petitions/crypto";
 import type { SemaphoreProof } from "@petitions/crypto/semaphore";
-import { isAllowed } from "../../lifecycle.ts";
-import { withdrawalsOpen } from "../../visibility.ts";
+import { canWithdraw } from "../../visibility.ts";
 import { withdrawalOperationId } from "../../operation-ids.ts";
 import type { CoreContext } from "../../context.ts";
 import { acceptedBefore } from "./accepted.ts";
@@ -53,7 +52,7 @@ const noticeOperationId = async (body: Record<string, unknown>) =>
 async function withdrawablePetition(context: CoreContext, petitionId: string) {
   const petition = await context.storage.getPetition(petitionId);
   if (!petition) return err("petition-not-found" as const);
-  if (!isAllowed("withdraw", petition.state) || !withdrawalsOpen(petition)) return err("withdraw-not-allowed" as const);
+  if (!canWithdraw(petition)) return err("withdraw-not-allowed" as const);
   return ok(petition);
 }
 
@@ -204,7 +203,7 @@ async function holdForNotice(
   if ((await context.intake.find(operationId, transaction)) || (await transaction.intakeOperationExists(operationId)))
     return "staged";
   const locked = await transaction.lockPetition(petitionId, "share");
-  return locked && isAllowed("withdraw", locked.state) && withdrawalsOpen(locked) ? "open" : "closed";
+  return locked && canWithdraw(locked) ? "open" : "closed";
 }
 
 export interface GuestWithdrawalRequest {

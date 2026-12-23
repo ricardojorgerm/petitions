@@ -12,7 +12,7 @@ import { today, type CoreContext } from "../../context.ts";
 import { addDays, epochMinutes, type Day } from "../../dates.ts";
 import { Busy } from "../../errors.ts";
 import { CHARACTER_LIMITS, DOCUMENT_DETAIL_LIMIT, type FieldType } from "../../field-model.ts";
-import { isAllowed } from "../../lifecycle.ts";
+import { canRetrieve } from "../../visibility.ts";
 import { storedDocument } from "../../petition-document.ts";
 import type { SharedFiles } from "../../ports.ts";
 import { err, ok, type Result } from "../../result.ts";
@@ -70,8 +70,7 @@ export async function startSharedList(
 ): Promise<Result<void, ShareRefusal>> {
   return context.storage.transaction(async (transaction) => {
     const locked = await transaction.lockPetition(petitionId, "update");
-    if (!locked || !isAllowed("retrieve", locked.state) || locked.moderation.removedOn)
-      return err("retrieve-not-allowed");
+    if (!locked || !canRetrieve(locked)) return err("retrieve-not-allowed");
     const day = today(context);
     const opening = (await transaction.listRetrievals(locked.id)).at(-1);
     if (opening?.exportNo !== request.exportNo || opening.day < addDays(day, -1)) return err("export-not-current");
@@ -151,7 +150,7 @@ export async function completeSharedList(
   const result = await context.storage.withAdvisoryLock(fileLock(request.fileId), () =>
     context.storage.transaction<Result<void, "not-found" | "list-invalid">>(async (transaction) => {
       const petition = await transaction.lockPetition(petitionId, "update");
-      if (!petition || !isAllowed("retrieve", petition.state) || petition.moderation.removedOn) return err("not-found");
+      if (!petition || !canRetrieve(petition)) return err("not-found");
       const day = today(context);
       const live = await transaction.findSharedList(petitionId, "live");
       if (live?.fileId === request.fileId) return live.expiresOn < day ? err("not-found") : ok(undefined);

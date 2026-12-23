@@ -237,4 +237,12 @@ describe("moderation: one visibility rule on every surface", () => {
     await expect(retrieve(harness, author, petitions["removida"]!)).rejects.toThrow("retrieve-not-allowed");
     expect((await transition(harness, author, petitions["removida"]!, { kind: "close" })).ok).toBe(false);
   });
+
+  it("offers neither withdrawal nor the list once a petition's signatures are erased", async () => {
+    const { petitionId } = petitions["publica"]!;
+    const { storage } = harness.context;
+    await storage.updateLifecycle(petitionId, { ...(await storage.getPetition(petitionId))!, state: "purged" });
+    for (const path of ["/publica/retirar", `/autor/${petitionId}/lista`])
+      expect(await (await app.request(path)).text()).toContain("As assinaturas desta petição foram apagadas.");
+  });
 });

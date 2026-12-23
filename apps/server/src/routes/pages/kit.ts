@@ -239,6 +239,15 @@ export function createPageKit(dependencies: ServerDependencies) {
       messageView(c.get("t"), c.get("t").t("petition.notFound"), c.get("t").t("petition.notFound.help")),
       { status: 404 },
     );
+  /** What a page on a petition's signatures says once they are erased (`isErased`). */
+  const erasedPage = (c: AppContext, { moderation, slug }: PetitionRow) => {
+    const t = c.get("t");
+    const title = t.t(moderation.removedOn ? "moderation.removed.title" : "petition.state.purged");
+    const body = moderation.removedOn
+      ? moderatedView(t, "removed", slug)
+      : messageView(t, title, t.t("petition.purged"));
+    return render(c, title, body, { status: 410 });
+  };
   /**
    * Loads a petition for one of its public addresses. Anything not public answers by the visibility rule:
    * a draft or unknown slug is not found; a hidden petition says it is under review (404); a removed one
@@ -251,8 +260,7 @@ export function createPageKit(dependencies: ServerDependencies) {
     const petition = await context.storage.getPetitionBySlug(slug);
     const status = publicStatus(petition);
     if (!petition || status === "unpublished") return notFound(c);
-    if (status === "removed")
-      return render(c, t.t("moderation.removed.title"), moderatedView(t, "removed", slug), { status: 410 });
+    if (status === "removed") return erasedPage(c, petition);
     if (status === "hidden")
       return render(c, t.t("moderation.hidden.title"), moderatedView(t, "hidden", slug), { status: 404 });
     const loaded = await loadPetition(dependencies, petition);
@@ -325,6 +333,7 @@ export function createPageKit(dependencies: ServerDependencies) {
     errorPage,
     sharedPageScriptData,
     notFound,
+    erasedPage,
     resolvePublicPetitionPage,
     authorName,
     loadAuthorShellPetition,

@@ -355,7 +355,7 @@ describe("available transitions", () => {
 });
 
 describe("signingStanding", () => {
-  const open = { ...draft(), state: "open" as const, closesOn: "2026-12-10" };
+  const open = { ...draft(), state: "open" as const, closesOn: "2026-12-10", moderation: NO_MODERATION };
 
   it("says open with the days left, and soon within a week of the last day", () => {
     expect(signingStanding(open, "2026-12-01")).toEqual({

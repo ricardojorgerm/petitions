@@ -45,8 +45,10 @@ export interface ModerationState {
 
 export const NO_MODERATION: ModerationState = { hidden: false, signaturesBlocked: false, removedOn: null, revision: 0 };
 
+type Moderated = Pick<LifecycleFacts, "state"> & { moderation: ModerationState };
+
 /** Whether a petition's content is gone: removed by the site, or purged at the end of its life. */
-export function isErased(petition: Pick<LifecycleFacts, "state"> & { moderation: ModerationState }): boolean {
+export function isErased(petition: Moderated): boolean {
   return Boolean(petition.moderation.removedOn) || petition.state === "purged";
 }
 
@@ -77,13 +79,11 @@ export function nextModeration(
 /** What visitors of a petition's public addresses are shown. */
 export type PublicStatus = "public" | "hidden" | "removed" | "unpublished";
 
-type Moderated = Pick<LifecycleFacts, "state"> & { moderation?: ModerationState };
-
 /** A petition that does not exist is as unpublished as a draft. */
 export function publicStatus(petition: Moderated | undefined): PublicStatus {
   if (!petition || petition.state === "draft") return "unpublished";
-  if (petition.moderation?.removedOn) return "removed";
-  if (petition.moderation?.hidden) return "hidden";
+  if (petition.moderation.removedOn) return "removed";
+  if (petition.moderation.hidden) return "hidden";
   return "public";
 }
 
@@ -93,10 +93,10 @@ export function isPublicPetition(petition: Moderated): boolean {
 
 /** Signing is possible today: the lifecycle allows it and moderation does not stop it. */
 export function signingOpen(
-  petition: Pick<LifecycleFacts, "state" | "closesOn" | "adhesionEndsOn"> & { moderation?: ModerationState },
+  petition: Moderated & Pick<LifecycleFacts, "closesOn" | "adhesionEndsOn">,
   today: Day,
 ): boolean {
-  return isPublicPetition(petition) && !petition.moderation?.signaturesBlocked && canSign(petition, today);
+  return isPublicPetition(petition) && !petition.moderation.signaturesBlocked && canSign(petition, today);
 }
 
 /** A petition with this many days or fewer left to sign is closing soon. */
@@ -115,16 +115,19 @@ export interface SigningStanding {
 }
 
 export function signingStanding(
-  petition: Pick<LifecycleFacts, "state" | "closesOn" | "adhesionEndsOn"> & { moderation?: ModerationState },
+  petition: Moderated & Pick<LifecycleFacts, "closesOn" | "adhesionEndsOn">,
   today: Day,
 ): SigningStanding {
   const endsOn = signingEnds(petition);
   const daysLeft = daysBetween(today, endsOn);
-  const kind = petition.moderation?.signaturesBlocked ? "blocked" : canSign(petition, today) ? "open" : "over";
+  const kind = petition.moderation.signaturesBlocked ? "blocked" : canSign(petition, today) ? "open" : "over";
   return { kind, endsOn, daysLeft, soon: kind === "open" && daysLeft <= CLOSING_SOON_DAYS };
 }
 
-/** Withdrawals stay possible while hidden or blocked; after removal the site holds no signatures. */
-export function withdrawalsOpen(petition: Moderated): boolean {
-  return !petition.moderation?.removedOn;
-}
+/** From publication until its signatures are erased, also while hidden or blocked. */
+const holdsSignatures = (petition: Moderated) => petition.state !== "draft" && !isErased(petition);
+
+export const canWithdraw = holdsSignatures;
+/** The author may download the list and share it. */
+export const canRetrieve = holdsSignatures;
+export const canPublishUpdate = (petition: Moderated) => isPublicPetition(petition) && !isErased(petition);

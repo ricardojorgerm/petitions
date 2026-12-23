@@ -4,11 +4,17 @@
 /** Author pages: delivery, author tools, management and public profiles. */
 import type { Hono } from "hono";
 import { html, type DeliveryData } from "@petitions/rendering";
-import { availableTransitions, daysUntilPurge, lifecyclePolicy, isPublicPetition, today } from "@petitions/core";
+import {
+  availableTransitions,
+  canRetrieve,
+  daysUntilPurge,
+  lifecyclePolicy,
+  isPublicPetition,
+  today,
+} from "@petitions/core";
 import type { AppContext, AppEnvironment } from "../../http.ts";
 import { contactChallenge, contactFormPage, contactRefusal } from "../../public-document.ts";
 import { refusedNotice } from "../../views/form-work.ts";
-import { moderatedView } from "../../views/info.ts";
 import { authorToolsView, deliveryView, manageShellView, manageView, profileView } from "../../views/author.ts";
 import { clientMessages } from "../../client-messages.ts";
 import type { PageKit } from "./kit.ts";
@@ -28,10 +34,7 @@ export function registerAuthorPages(app: Hono<AppEnvironment>, kit: PageKit): vo
     const loaded = await loadAuthorShellPetition(c);
     const t = c.get("t");
     if (!loaded) return notFound(c);
-    if (loaded.petition.moderation.removedOn)
-      return render(c, t.t("moderation.removed.title"), moderatedView(t, "removed", loaded.petition.slug), {
-        status: 410,
-      });
+    if (!canRetrieve(loaded.petition)) return kit.erasedPage(c, loaded.petition);
     const listCount = (await context.storage.listRetrievals(loaded.petition.id)).length;
     return render(
       c,

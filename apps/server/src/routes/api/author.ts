@@ -10,6 +10,7 @@ import { z } from "zod";
 import { fromBase64Url, fromUtf8, toBase64Url, toHex, utf8 } from "@petitions/crypto/primitives";
 import {
   authorTransition,
+  canPublishUpdate,
   changePetitionUpdate,
   requestPetitionUpdateNonce,
   isUpdateAction,
@@ -180,8 +181,7 @@ export function authorRoutes(dependencies: ServerDependencies): Hono<AuthorEnvir
       publishEvidence: version?.publishEvidence ? parsePublishEvidence(version) : null,
       privateKeyWraps: petition.privateKeyWraps,
       updates: publicUpdates(await context.storage.listPetitionChanges(petition.id)),
-      canUpdate:
-        !petition.moderation.hidden && !petition.moderation.removedOn && !["draft", "purged"].includes(petition.state),
+      canUpdate: canPublishUpdate(petition),
       lastExportNo: retrievals.at(-1)?.exportNo ?? 0,
       document: version?.document ? (JSON.parse(version.document) as unknown) : null,
       counts: {

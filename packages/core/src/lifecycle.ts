@@ -11,18 +11,6 @@ import { err, ok, type Result } from "./result.ts";
 export const PETITION_STATES = ["draft", "open", "closed", "adhesion", "archived", "purged"] as const;
 export type PetitionState = (typeof PETITION_STATES)[number];
 
-export type Operation = "withdraw" | "retrieve";
-
-/** States in which each operation is allowed; signing and extending are decided by `canSign` and the transitions. */
-export const ALLOWED_OPERATIONS: Readonly<Record<Operation, readonly PetitionState[]>> = {
-  withdraw: ["open", "closed", "adhesion", "archived"],
-  retrieve: ["open", "closed", "adhesion", "archived"],
-};
-
-export function isAllowed(operation: Operation, state: PetitionState): boolean {
-  return ALLOWED_OPERATIONS[operation].includes(state);
-}
-
 export interface LifecycleFacts {
   state: PetitionState;
   publishedOn: Day | null;

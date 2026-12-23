@@ -8,7 +8,7 @@
  * the author downloaded from the site, not that kept copies were re-opened offline.
  */
 import { exportChallenge, sha256, toBase64Url, utf8 } from "@petitions/crypto";
-import { isAllowed } from "../../lifecycle.ts";
+import { canRetrieve } from "../../visibility.ts";
 import { expiryAfter, today, type CoreContext } from "../../context.ts";
 import { err, ok, type Result } from "../../result.ts";
 import type { ExportCursor, RetrievalKind, SubmissionRow, WithdrawalNoticeRow } from "../../rows.ts";
@@ -41,8 +41,7 @@ export async function prepareExport(
   const petition = await context.storage.getPetition(petitionId);
   if (!petition) return err("petition-not-found");
   if (petition.authorAccountId !== accountId) return err("not-author");
-  // After removal the site holds no signatures: there is no list to retrieve.
-  if (!isAllowed("retrieve", petition.state) || petition.moderation.removedOn) return err("retrieve-not-allowed");
+  if (!canRetrieve(petition)) return err("retrieve-not-allowed");
   const exportNo = (await context.storage.lastExportNo(petitionId)) + 1;
   return ok({
     exportNo,
@@ -80,8 +79,7 @@ export async function confirmExport(
     petition,
     { purpose: challengePurpose.export(petition.id), nonce: request.nonce, assertion: request.assertion, challenge },
     async (transaction, locked, { evidence }) => {
-      if (!isAllowed("retrieve", locked.state) || locked.moderation.removedOn)
-        return err("retrieve-not-allowed" as const);
+      if (!canRetrieve(locked)) return err("retrieve-not-allowed" as const);
       if ((await transaction.lastExportNo(petition.id)) + 1 !== request.exportNo)
         return err("export-number-stale" as const);
       // Only what the closed slots show: later signatures and notices go in the next list.

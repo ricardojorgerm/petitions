@@ -17,6 +17,7 @@ import { downloadedQr, sharingControls } from "../../views/share.ts";
 import { tourLink } from "../../views/tour.ts";
 import { toHex } from "@petitions/crypto/primitives";
 import {
+  canWithdraw,
   currentLimits,
   lifecyclePolicy,
   parsePublishEvidence,
@@ -215,6 +216,7 @@ export function registerPetitionActions(app: Hono<AppEnvironment>, kit: PageKit)
     const page = hidden ? undefined : await resolvePublicPetitionPage(c);
     if (page instanceof Response) return page;
     const petition = page?.loaded.petition ?? found!;
+    if (!canWithdraw(petition)) return kit.erasedPage(c, petition);
     if (hidden) c.header("x-robots-tag", NO_INDEX);
     return render(
       c,
