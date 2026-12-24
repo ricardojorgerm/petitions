@@ -73,7 +73,7 @@ const LEAVE_MS = 60_000;
 export async function leaveScratch(node: ScratchNode): Promise<void> {
   const until = AbortSignal.timeout(LEAVE_MS);
   const said = {
-    left: "scratch node left: its shards are with the other nodes",
+    left: "scratch node left: its shards are served elsewhere",
     kept: "scratch node keeps its shards: no other node is present",
     waiting: "scratch node stops with what too few other nodes hold: keep its volume and start it again",
   };

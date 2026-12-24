@@ -39,6 +39,7 @@ import {
   hangJournal,
   hasScratchJournals,
   relayedJournal,
+  scratchJournal,
   splitPublication,
 } from "@petitions/test-helpers/integration/scratch";
 
@@ -78,6 +79,22 @@ it.skipIf(!hasScratchJournals)(
     }
   },
 );
+
+it.skipIf(!hasScratchJournals)("never marks its node as leaving once another process runs it", async () => {
+  const h = await createHarness();
+  const main = h.database.sql;
+  try {
+    const options = { main, context: h.context, journal: await scratchJournal() };
+    const old = await splitPublication(options);
+    await main`update scratch_nodes set seen = now() - interval '1 minute'`;
+    await splitPublication(options);
+
+    expect(await old.node.leave()).toBe("left");
+    expect(await main`select draining from scratch_nodes`).toEqual([{ draining: false }]);
+  } finally {
+    await h.close();
+  }
+});
 
 it.skipIf(!hasScratchJournals)(
   "bounds optional provisional cutoffs and completes one without waiting for the next slot",

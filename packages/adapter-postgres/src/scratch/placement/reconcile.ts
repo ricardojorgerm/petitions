@@ -224,14 +224,15 @@ export async function createScratchNode(options: ScratchNodeOptions) {
      * on the wanted number of other nodes or imported by main; then it is off main's list (`left`). With no other
      * node present there is nobody to hand anything to: it stays listed with its shards (`kept`). Once `until` is
      * aborted it stops waiting and stays listed as leaving, with what it holds (`waiting`); starting again rejoins it.
+     * A node that another process runs now is that process's: it is left as it is (`left`).
      */
     async leave(until?: AbortSignal): Promise<"left" | "kept" | "waiting"> {
-      if (!(await setNodeDraining(main, id, true))) return "left";
+      if (!(await setNodeDraining(main, id, true, instance))) return "left";
       for (;;) {
         const round = await reconcile();
         if (!(await readScratchNodes(main)).some((node) => node.id === id)) return "left";
         if (!round.peersPresent) {
-          await setNodeDraining(main, id, false);
+          await setNodeDraining(main, id, false, instance);
           return "kept";
         }
         if (until?.aborted) return "waiting";

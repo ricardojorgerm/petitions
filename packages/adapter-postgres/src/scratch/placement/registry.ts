@@ -153,9 +153,16 @@ export async function releaseScratchNode(main: SqlQueries, id: string, instance:
   await main`update scratch_nodes set instance = null where id = ${id} and instance = ${instance}`;
 }
 
-/** Marks a listed node as leaving, or as staying after all. False when main lists no such node. */
-export async function setNodeDraining(main: SqlQueries, id: string, draining: boolean): Promise<boolean> {
-  return (await main`update scratch_nodes set draining = ${draining} where id = ${id} returning id`).length > 0;
+/** Marks a listed node as leaving, or as staying after all; given an `instance`, only while that process runs it. Answers whether it did. */
+export async function setNodeDraining(
+  main: SqlQueries,
+  id: string,
+  draining: boolean,
+  instance: string | null = null,
+): Promise<boolean> {
+  const updated = await main`update scratch_nodes set draining = ${draining}
+    where id = ${id} and (${instance}::text is null or instance = ${instance}) returning id`;
+  return updated.length > 0;
 }
 
 /** Takes a leaving node off the list once it owns no shard and holds none. Answers whether it is off the list now. */
