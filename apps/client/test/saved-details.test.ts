@@ -12,6 +12,8 @@ vi.mock("../src/lib/site/dom.ts", () => {
   const node = () => ({
     children: [] as unknown[],
     dataset: {},
+    // Every form is closed.
+    classList: { contains: () => true },
     append() {},
     addEventListener() {},
     replaceChildren(...children: unknown[]) {

@@ -35,7 +35,8 @@ export async function renderSaved(fromSite = true): Promise<void> {
       async () => (await savedDetailsOnDevice(unlocked!.accountId)) ?? null,
     ));
   buildSavedForm();
-  showSavedSummary();
+  // An open form keeps what was typed.
+  if (byId("saved-form").classList.contains("hidden")) showSavedSummary();
 }
 
 /** A saved value as one line: a document reads as its type and number. */

@@ -69,6 +69,7 @@ function showRecovery(code: string): void {
 
 async function showUnlockedAccount(next: UnlockedAccount, message = t.t("auth.signedIn")): Promise<void> {
   setUnlocked(next);
+  hide(byId("saved-form"));
   hide(byId("signed-out"));
   show(byId("signed-in"));
   show(byId("sign-out"));
