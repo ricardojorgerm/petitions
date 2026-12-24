@@ -13,14 +13,13 @@ import type { Sql } from "../../connection.ts";
 import { ScratchBusy, ScratchFenced } from "../layout.ts";
 import { answerCall, type LinkTransport, type NodeCalls, remoteNode } from "../link.ts";
 import { NodeShards } from "../node-shards.ts";
+import { cleanupDelayed, standingAlerts, stepStates } from "./alerts.ts";
 import { desiredPlacement, type PlacementRule } from "./desired-placement.ts";
 import { type Reach, serveOwnShards } from "./own-shards.ts";
+import { watchPeers } from "./peers.ts";
 import {
-  changeOwner,
   changeOwners,
-  type ChangeOfOwner,
   claimScratchNode,
-  dropHolder,
   readReplayFloor,
   readScratchNodes,
   readScratchShards,
@@ -28,13 +27,11 @@ import {
   releaseScratchNode,
   removeDrainedNode,
   renewScratchNode,
-  type ScratchShard,
   setNodeDraining,
 } from "./registry.ts";
-import { holdShard, type StepCallback, whenNoCommandRuns } from "./store-transition.ts";
+import { playPart, shardsKeeping, type Step } from "./shard-step.ts";
+import { type StepCallback, whenNoCommandRuns } from "./store-transition.ts";
 
-/** How long a node must have been unreachable before it counts as away: its shards are taken over and placed elsewhere. */
-const AWAY_AFTER_MS = 30_000;
 /** How long a leaving node, or one whose node another process still runs, waits between two looks. */
 const POLL_MS = 1_000;
 
@@ -72,39 +69,6 @@ export interface ReconcileRound {
 }
 
 export type ScratchNode = Awaited<ReturnType<typeof createScratchNode>>;
-
-/**
- * The alert line for the shards that have fewer copies than `copies`, or nothing when every shard has them. It names
- * shard numbers and counts only.
- */
-export function missingCopiesAlert(shards: readonly { shard: number; holders: readonly string[] }[], copies: number) {
-  const short = shards.filter((row) => 1 + row.holders.length < copies);
-  if (!short.length) return undefined;
-  const present = (count: number) => short.filter((row) => 1 + row.holders.length === count).map((row) => row.shard);
-  const groups = [...new Set(short.map((row) => 1 + row.holders.length))].sort();
-  return groups.map((count) => `shards ${present(count).join(",")} have ${count} of ${copies} copies`).join("; ");
-}
-
-/** A stopped journal wraps the first failure. Never print the command, its arguments or URL credentials. */
-function cleanupError(error: unknown): string {
-  if (!(error instanceof Error)) return "unknown error";
-  const message = error.message
-    .replace(/\/\/[^/\s@]*@/g, "//***@")
-    .replace(/[\r\n]+/g, " ")
-    .slice(0, 300);
-  return `${error.constructor.name}: ${message}`;
-}
-
-/** Tells the operator of a named state once for each change of it: when it begins, when it differs, when it is over. */
-function standingAlerts(alert: (line: string) => void) {
-  const told = new Map<string, string>();
-  return (state: string, detail: string | undefined) => {
-    if (told.get(state) === detail) return;
-    if (detail === undefined) told.delete(state);
-    else told.set(state, detail);
-    alert(detail === undefined ? `${state}-cleared` : `${state} ${detail}`);
-  };
-}
 
 /**
  * Starts the node on its journal: once no other process runs it, it is listed and reads its journal back. A shard it
@@ -150,8 +114,7 @@ export async function createScratchNode(options: ScratchNodeOptions) {
     return other;
   };
   const own = serveOwnShards({ main, shards, reach, alert });
-  /** When each node that does not answer was first seen not to. */
-  const silentSince = new Map<string, number>();
+  const lookAtPeers = watchPeers(id, reach);
   const report = standingAlerts(alert);
 
   /** Compaction can outlast the node's lease even while Valkey is healthy. */
@@ -160,13 +123,7 @@ export async function createScratchNode(options: ScratchNodeOptions) {
       .forget(importedThrough)
       .then(
         () => report("scratch-compaction-delayed", undefined),
-        (error: unknown) => {
-          const stopped = shards.failure;
-          const detail = stopped
-            ? `${stopped.message}, restart required (${cleanupError(stopped.cause)})`
-            : `journal cleanup will be retried (${cleanupError(error)})`;
-          report("scratch-compaction-delayed", detail);
-        },
+        (error: unknown) => report("scratch-compaction-delayed", cleanupDelayed(error, shards.failure)),
       )
       .finally(() => {
         cleanup = undefined;
@@ -186,96 +143,21 @@ export async function createScratchNode(options: ScratchNodeOptions) {
       readReplayFloor(main),
     ]);
     cleanImported(importedThrough);
-    const known = new Set([...nodes.map((node) => node.id), ...rows.map((row) => row.owner)]);
-    const reachPeer = (node: string) => reach(node, nodes.find((listed) => listed.id === node)?.host);
-    /** What each other node holds, for those that answer now. */
-    const copiesOfPeers = new Map<string, Awaited<ReturnType<NodeCalls["headers"]>>>();
-    await Promise.allSettled(
-      [...known]
-        .filter((node) => node !== id)
-        .map(async (node) => copiesOfPeers.set(node, await reachPeer(node).headers())),
-    );
-
-    for (const node of silentSince.keys()) if (!known.has(node)) silentSince.delete(node);
-    for (const node of known) {
-      if (node === id || copiesOfPeers.has(node)) silentSince.delete(node);
-      else if (!silentSince.has(node)) silentSince.set(node, now);
-    }
-    const away = (node: string) => now - (silentSince.get(node) ?? now) >= AWAY_AFTER_MS;
-    const present = nodes.filter((node) => !node.draining && !away(node.id)).map((node) => node.id);
-    const desired = place(present, copies);
+    const peers = await lookAtPeers(nodes, rows, now);
+    const desired = place(peers.present, copies);
     const leaving = nodes.some((node) => node.id === id && node.draining);
-    const round: ReconcileRound = {
-      tookOver: [],
-      handedOver: [],
-      progressed: false,
-      peersPresent: present.filter((node) => node !== id).length,
-    };
-    const failures: unknown[] = [];
+    const peersPresent = peers.present.filter((node) => node !== id).length;
+    const current: Step = { main, shards, mine, peers, desired, onStep };
 
-    const hasMyRow = (node: string, shard: number) => {
-      const copy = copiesOfPeers.get(node)?.get(shard);
-      const held = mine.get(shard);
-      return copy?.epoch === held?.epoch && copy?.count === held?.count && copy?.hash === held?.hash;
-    };
-
-    /**
-     * For a shard this node owns: it follows main's epoch, the nodes that should hold the shard are listed and
-     * given its whole set, and the holders no longer wanted leave once the wanted ones are listed. Answers the change
-     * of owner to make when another node should own the shard and is ready to.
-     */
-    async function serve(row: ScratchShard): Promise<{ row: ScratchShard; handOver?: ChangeOfOwner }> {
-      shards.stamp(row.shard, BigInt(row.epoch));
-      const wanted = desired.get(row.shard) ?? [];
-      let listed = row;
-      let complete = true;
-      for (const node of wanted) {
-        if (node === id || (listed.holders.includes(node) && hasMyRow(node, row.shard))) continue;
-        // A node that is silent and not yet away is waited for: nothing is given to it, and nobody leaves for it.
-        if (!copiesOfPeers.has(node)) {
-          complete = false;
-          continue;
-        }
-        try {
-          listed = await holdShard(main, shards, reachPeer(node), listed, node, onStep);
-          round.progressed = true;
-        } catch (error) {
-          failures.push(error);
-          complete = false;
-        }
-      }
-      if (!complete) return { row: listed };
-      for (const holder of listed.holders) {
-        if (wanted.includes(holder) || !(await dropHolder(main, listed, holder))) continue;
-        listed = { ...listed, holders: listed.holders.filter((kept) => kept !== holder) };
-        round.progressed = true;
-      }
-      const owner = wanted[0];
-      return owner && owner !== id ? { row: listed, handOver: { at: listed, holder: owner } } : { row: listed };
-    }
-
-    /** For a shard this node holds a copy of: it takes the shard over once its owner is away. */
-    async function takeOverIfLost(row: ScratchShard): Promise<void> {
-      const current = mine.get(row.shard)?.epoch === BigInt(row.epoch);
-      if (!away(row.owner) || !current || !(await changeOwner(main, row, id))) return;
-      shards.stamp(row.shard, BigInt(row.epoch) + 1n);
-      round.tookOver.push(row.shard);
-      round.progressed = true;
-      await onStep?.();
-    }
-
-    /**
-     * Whether this leaving node may go: main lists it for nothing, and every shard it still holds something of is on
-     * the wanted number of other nodes. What main has imported is forgotten.
-     */
-    async function mayLeave(): Promise<boolean> {
-      const waiting: number[] = [];
-      for (const row of await readScratchShards(main)) {
-        const listedHere = row.owner === id || row.holders.includes(id);
-        const shortElsewhere = 1 + row.holders.length < copies;
-        if (listedHere || (shortElsewhere && shards.shard(row.shard).bytes > 0)) waiting.push(row.shard);
-      }
-      const stuck = waiting.length > 0 && !round.progressed && round.peersPresent > 0;
+    /** Whether this leaving node may go; the operator is told when nothing moves any more. */
+    async function mayLeave(progressed: boolean): Promise<boolean> {
+      const waiting = shardsKeeping(
+        id,
+        await readScratchShards(main),
+        copies,
+        (shard) => shards.shard(shard).bytes > 0,
+      );
+      const stuck = waiting.length > 0 && !progressed && peersPresent > 0;
       report(
         "scratch-drain-waiting",
         stuck ? `shards ${waiting.join(",")} are not yet on ${copies} other nodes nor imported by main` : undefined,
@@ -283,60 +165,34 @@ export async function createScratchNode(options: ScratchNodeOptions) {
       return waiting.length === 0;
     }
 
-    /** Tells the operator of what this step found, each state once for each change of it. */
-    function tellOperator(behind: readonly number[], owned: readonly ScratchShard[]): void {
-      if (round.tookOver.length) alert(`scratch-shards-taken-over shards ${round.tookOver.join(",")}`);
-      report(
-        "scratch-registry-behind",
-        behind.length ? `shards ${behind.join(",")}; see scratch:reconcile` : undefined,
-      );
-      const kept = owned.filter((row) => !round.handedOver.includes(row.shard));
-      const short = leaving ? undefined : missingCopiesAlert(kept, copies);
-      report("scratch-copies-missing", short && `${short}; ${round.peersPresent + 1} nodes are present`);
-      const lost = rows.filter((row) => away(row.owner) && !row.holders.length).map((row) => row.shard);
-      report(
-        "scratch-owner-away",
-        lost.length ? `shards ${lost.join(",")} have no reachable copy; publication is held` : undefined,
-      );
-      report(
-        "scratch-copies-setting-differs",
-        nodes.some((node) => node.copies !== copies) ? "nodes were started with different SCRATCH_COPIES" : undefined,
-      );
-      const unreachable = !address && round.peersPresent > 0;
-      report("scratch-node-unreachable", unreachable ? "set SCRATCH_NODE_ADDRESS: other nodes are present" : undefined);
-    }
-
-    /** This node's part in one shard: serve it, take it over, or (main behind, or not listed) nothing. */
-    async function play(row: ScratchShard): Promise<{ behind?: number; served?: Awaited<ReturnType<typeof serve>> }> {
-      if ((mine.get(row.shard)?.epoch ?? 0n) > BigInt(row.epoch)) return { behind: row.shard };
-      try {
-        if (row.owner === id) return { served: await serve(row) };
-        if (row.holders.includes(id)) await takeOverIfLost(row);
-      } catch (error) {
-        failures.push(error);
-      }
-      return {};
-    }
-
-    const changed = await whenNoCommandRuns(main, async () => {
+    const done = await whenNoCommandRuns(main, async () => {
       // Side by side: a copy waits for its holder's next tick, and the shards do not wait for one another.
-      const played = await Promise.all(rows.map(play));
-      const behind = played.flatMap(({ behind }) => (behind === undefined ? [] : [behind]));
-      const owned = played.flatMap(({ served }) => (served ? [served.row] : []));
-      const handOvers = played.flatMap(({ served }) => (served?.handOver ? [served.handOver] : []));
-      round.handedOver = await changeOwners(main, handOvers);
-      if (round.handedOver.length) {
-        round.progressed = true;
-        await onStep?.();
-      }
-      for (const node of nodes)
-        if (node.id !== id && node.draining && away(node.id)) await removeDrainedNode(main, node.id);
-      if (leaving && (await mayLeave())) await removeDrainedNode(main, id);
+      const results = await Promise.all(rows.map((row) => playPart(current, row)));
+      const handedOver = await changeOwners(
+        main,
+        results.flatMap(({ handOver }) => handOver ?? []),
+      );
+      if (handedOver.length) await onStep?.();
+      const behind = results.filter((result) => result.behind).map(({ shard }) => shard);
+      const tookOver = results.filter((result) => result.tookOver).map(({ shard }) => shard);
+      const progressed = handedOver.length > 0 || results.some((result) => result.progressed);
 
-      tellOperator(behind, owned);
+      for (const node of nodes)
+        if (node.id !== id && node.draining && peers.away(node.id)) await removeDrainedNode(main, node.id);
+      if (leaving && (await mayLeave(progressed))) await removeDrainedNode(main, id);
+
+      if (tookOver.length) alert(`scratch-shards-taken-over shards ${tookOver.join(",")}`);
+      const kept = results.flatMap(({ served }) => served ?? []).filter((row) => !handedOver.includes(row.shard));
+      const { away } = peers;
+      const found = { nodes, rows, kept, behind, away, peersPresent, leaving, copies, address };
+      for (const [state, detail] of stepStates(found)) report(state, detail);
+      const round: ReconcileRound = { tookOver, handedOver, progressed, peersPresent };
+      return { round, failures: results.flatMap(({ failures }) => failures) };
     });
+    if (!done) return { tookOver: [], handedOver: [], progressed: false, peersPresent };
+    const { round, failures } = done.value;
     if (failures.length) throw failures[0];
-    return changed ? round : { ...round, progressed: false };
+    return round;
   }
 
   let last: Promise<unknown> = Promise.resolve();
