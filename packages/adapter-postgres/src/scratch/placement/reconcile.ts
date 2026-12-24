@@ -191,6 +191,7 @@ export async function createScratchNode(options: ScratchNodeOptions) {
     });
     if (!done) return { tookOver: [], handedOver: [], progressed: false, peersPresent };
     const { round, failures } = done.value;
+    if (failures.length > 1) throw new AggregateError(failures, "scratch reconcile step failed");
     if (failures.length) throw failures[0];
     return round;
   }

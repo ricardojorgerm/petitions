@@ -66,6 +66,8 @@ describe("error redaction & CLI runner", () => {
   it("names errors by class and always redacts URL credentials", () => {
     expect(errorName(new DatabaseGone("x"))).toBe("DatabaseGone");
     expect(errorName("text")).toBe("error");
+    const several = [new DatabaseGone("x"), new TypeError("y"), new DatabaseGone("z")];
+    expect(errorName(new AggregateError(several))).toBe("DatabaseGone, TypeError");
     const cred = fc.stringMatching(/^[A-Za-z0-9_-]{3,16}$/);
     fc.assert(
       fc.property(cred, cred, (user, secret) => {

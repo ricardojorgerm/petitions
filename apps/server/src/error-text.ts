@@ -3,8 +3,10 @@
 
 /** How an error is told in a log or on a console: what kind it was, never a value the logs keep out. */
 
-/** An error's class name, for a line that says what kind of failure it was without its details. */
+/** An error's class name, for a line that says what kind of failure it was without its details; of several, each once. */
 export function errorName(error: unknown): string {
+  if (error instanceof AggregateError && error.errors.length)
+    return [...new Set(error.errors.map(errorName))].join(", ");
   return error instanceof Error ? error.constructor.name : "error";
 }
 

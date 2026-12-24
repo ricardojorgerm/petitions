@@ -249,7 +249,8 @@ async function killable(
     });
     return "done";
   } catch (error) {
-    if (error === killed) return "stopped";
+    const errors = error instanceof AggregateError ? error.errors : [error];
+    if (errors.every((one) => one === killed)) return "stopped";
     throw error;
   }
 }
