@@ -167,12 +167,13 @@ it.skipIf(!hasScratchStores(2))(
   },
 );
 
-it.skipIf(!hasScratchStores(2))(
+it.skipIf(!hasScratchStores(3))(
   "moves the public clock past a shard that is only busy, and never past one whose store is ahead of main's registry",
   async () => {
-    const stores = await withScratchStores(2, { config: { intake: { maxDeferredSlots: 2 } } });
+    const stores = await withScratchStores(3, { config: { intake: { maxDeferredSlots: 2 } } });
     // On the other store: a node always answers a seal of its own shard from its memory.
     await stores.place(5, 1);
+    await stores.place(3, 2);
     const signature = await stores.sign("Waiting", 5);
     expect(await stores.submit(signature)).toBe("ok");
     const before = await stores.clock();
@@ -194,6 +195,12 @@ it.skipIf(!hasScratchStores(2))(
     expect(await stores.publish()).toBe("fenced");
     expect(await stores.clock()).toEqual(deferred);
     expect(await stores.published()).toBe(0);
+
+    // Nor does it move when another shard, asked before the fenced one, is busy.
+    const releaseOther = await stores.hang(3);
+    expect(await stores.publish()).toBe("fenced");
+    await releaseOther();
+    expect(await stores.clock()).toEqual(deferred);
 
     await stores.restoreRegistry(current);
     expect(await stores.publish()).toBe("published");

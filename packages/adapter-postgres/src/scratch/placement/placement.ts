@@ -4,7 +4,14 @@
 /** Route each call to its shard's owner, as main's registry names it at that moment: nothing is remembered between calls. */
 import type { AnonymousIntake, StorageOperations } from "@petitions/core";
 import type { Sql, SqlQueries } from "../../connection.ts";
-import { membershipShard, ScratchFenced, scratchOperationShard, type SealedBatch, shardsHolding } from "../layout.ts";
+import {
+  membershipShard,
+  ScratchBusy,
+  ScratchFenced,
+  scratchOperationShard,
+  type SealedBatch,
+  shardsHolding,
+} from "../layout.ts";
 import type { NodeCalls, ShardAt } from "../link.ts";
 import { afterCommit, queriesOf } from "../../storage.ts";
 import type { Reach } from "./own-shards.ts";
@@ -32,14 +39,15 @@ export function routeScratchIntake(main: Sql, reach: Reach): ScratchIntake {
   const settleAfterMain = (storage: StorageOperations, route: ShardRoute) =>
     afterCommit(storage, () => owner(route).settle(at(route)));
 
-  /** Asks every route's owner, each whatever the others answer, and fails with the first failure once all have answered. */
+  /** Asks every route's owner, each whatever the others answer, and fails once all have answered. */
   async function everyOwner<T>(
     routes: readonly ShardRoute[],
     ask: (node: NodeCalls, shard: ShardAt) => Promise<T>,
   ): Promise<T[]> {
     const answers = await Promise.allSettled(routes.map(async (route) => ask(owner(route), at(route))));
-    const failed = answers.find((answer) => answer.status === "rejected");
-    if (failed) throw failed.reason;
+    const failed = answers.filter((answer) => answer.status === "rejected");
+    // Busy comes last, so it never hides a fence.
+    if (failed.length) throw (failed.find(({ reason }) => !(reason instanceof ScratchBusy)) ?? failed[0]!).reason;
     return answers.flatMap((answer) => (answer.status === "fulfilled" ? [answer.value] : []));
   }
 
