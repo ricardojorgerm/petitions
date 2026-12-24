@@ -60,7 +60,6 @@
   --control: 46px;
   /* Square corners: the controls share the straight lines of the list and its rules. */
   --radius: 0;
-  --radius-lg: 0;
   --button-column: 15rem;
   /* One accent for every primary action, link, focus ring and progress bar on every page: a forest green. */
   --accent: #355e43;
@@ -1618,7 +1617,7 @@ button.danger:hover {
   width: min(32rem, calc(100% - 2 * var(--space-4)));
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--accent);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-hover);
   font-weight: 600;
