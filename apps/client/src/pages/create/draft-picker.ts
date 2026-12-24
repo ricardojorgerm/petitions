@@ -3,7 +3,7 @@
 
 /** Choosing a draft: this browser's copies and the account's, newest line of writes first. */
 import { get, PageNotice } from "../../lib/site/api.ts";
-import { byId, element, show, status, focusSection } from "../../lib/site/dom.ts";
+import { beginLatestRequest, byId, element, show, status, focusSection } from "../../lib/site/dom.ts";
 import { DraftStore, type DraftLineage } from "../../lib/petitions/drafts.ts";
 import { report, type Draft, data, t, session, editor } from "./context.ts";
 import { resetSlug } from "./slug.ts";
@@ -15,6 +15,8 @@ import { goToEditorStep } from "./steps.ts";
 
 /** Opens `draftValues` in the editor, in a store of its own that continues `lineage`; a new draft has none. */
 export async function selectDraft(draftValues: Draft, lineage?: DraftLineage, resume = 1): Promise<void> {
+  // A list still loading no longer replaces the editor.
+  beginLatestRequest(editor);
   editor.store = new DraftStore(session.unlocked!, {
     quietHours: data.identifiedWindowHours,
     ...(lineage ? { lineage } : {}),
@@ -47,6 +49,7 @@ async function openDraftCopy(copy: { draft: Draft } & DraftLineage): Promise<voi
 }
 /** The draft list; with `openWhenEmpty`, an account with no drafts goes straight to a new one instead. */
 export async function showDraftPicker(openWhenEmpty = false): Promise<void> {
+  const current = beginLatestRequest(editor);
   const { copies: local, unreadable } = await editor
     .store!.listLocalCopies()
     .catch(() => ({ copies: [], unreadable: 1 }));
@@ -66,6 +69,7 @@ export async function showDraftPicker(openWhenEmpty = false): Promise<void> {
   } catch {
     /* Offline copies remain selectable. */
   }
+  if (!current()) return;
   const list = byId("draft-list");
   list.replaceChildren();
   const accountCopies = new Map(remote.map((r) => [r.id, r]));
@@ -117,8 +121,9 @@ export async function showDraftPicker(openWhenEmpty = false): Promise<void> {
             clearTimeout(editor.timer);
             editor.draft = undefined;
           }
+          const current = beginLatestRequest(editor);
           await editor.store!.discard(id);
-          await showDraftPicker();
+          if (current()) await showDraftPicker();
           status(t.t("create.draft.deleted"), "ok");
         })().catch(report),
     );
