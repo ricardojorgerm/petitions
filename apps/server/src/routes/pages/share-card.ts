@@ -30,10 +30,10 @@ export function createShareCards(kit: PageKit) {
     const countText = next
       ? `${t.number(receivedCount)} ${t.t("petition.ofGoal", { target: next })}`
       : t.t(receivedCount === 1 ? "petition.received.one" : "petition.received", { count: receivedCount });
-    const ended =
-      petition.state !== "open"
-        ? (petition.closedOn ?? (standing.daysLeft < 0 ? petition.closesOn : undefined))
-        : undefined;
+    const endedOn = (petition.state === "open" ? undefined : petition.closedOn) ?? petition.closesOn;
+    // The year only when it is not this year's.
+    const endedThisYear = endedOn.slice(0, 4) === today(context).slice(0, 4);
+    const endedDay = endedThisYear ? t.day(endedOn).replace(/ \d{4}$/, "") : t.day(endedOn);
     return {
       title: text.title,
       summary: text.summary,
@@ -50,11 +50,7 @@ export function createShareCards(kit: PageKit) {
           standing.kind === "blocked"
             ? t.t("home.status.blocked")
             : closed
-              ? t.t("card.closedOn", { day: t.day(ended ?? petition.closesOn) }).replace(
-                  // The year only when it is not this year's.
-                  (ended ?? petition.closesOn).slice(0, 4) === today(context).slice(0, 4) ? / \d{4}$/ : /$^/,
-                  "",
-                )
+              ? t.t("card.closedOn", { day: endedDay })
               : t.t("card.until", { day: t.day(standing.endsOn) }),
         // Open with a goal: "19 / 25 assinaturas · faltam 6". Closed: "30 assinaturas · meta de 25 atingida".
         hero: !closed && next ? `${t.number(receivedCount)} / ${t.number(next)}` : t.number(receivedCount),
