@@ -182,21 +182,24 @@ byId("sign-in").addEventListener("click", async () => {
   }
 });
 
-byId("recover").addEventListener("click", async () => {
-  try {
-    const result = await recoverWithCode(byId<HTMLInputElement>("recovery-input").value, data.rpId);
-    if (result === "invalid") {
-      status(t.t("recovery.invalid"), "error");
-      return;
+byId("recover").addEventListener("click", async (event) => {
+  // A second recovery would cancel the first, which then ends the session.
+  await withBusy(event.currentTarget as HTMLButtonElement, async () => {
+    try {
+      const result = await recoverWithCode(byId<HTMLInputElement>("recovery-input").value, data.rpId);
+      if (result === "invalid") {
+        status(t.t("recovery.invalid"), "error");
+        return;
+      }
+      byId<HTMLInputElement>("recovery-input").value = "";
+      markFresh();
+      await showUnlockedAccount(result.unlocked, t.t("recovery.newKey"));
+      // The administrator finishes the handoff in its own section; everyone else sees the new code under Security.
+      location.hash = navigation.defaultTask === "admin" ? "admin" : "security";
+    } catch (error) {
+      report(error);
     }
-    byId<HTMLInputElement>("recovery-input").value = "";
-    markFresh();
-    await showUnlockedAccount(result.unlocked, t.t("recovery.newKey"));
-    // The administrator finishes the handoff in its own section; everyone else sees the new code under Security.
-    location.hash = navigation.defaultTask === "admin" ? "admin" : "security";
-  } catch (error) {
-    report(error);
-  }
+  });
 });
 
 byId("backup-now").addEventListener("click", async () => {
