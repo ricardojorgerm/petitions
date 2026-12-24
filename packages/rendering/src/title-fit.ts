@@ -15,20 +15,14 @@ export const WEAK_ENDINGS: ReadonlySet<string> = new Set(
   ),
 );
 
+/** `text` without the spaces and punctuation at its end. */
+const trimmed = (text: string): string => /^.*[^\s,.;:–—-]/s.exec(text)?.[0] ?? "";
+
 /** Drops trailing linking words and punctuation from a cut. */
 export function trimWeakEnding(text: string): string {
-  const words = text.replace(/[\s,.;:–—-]+$/, "").split(" ");
-  while (
-    words.length > 1 &&
-    WEAK_ENDINGS.has(
-      words
-        .at(-1)!
-        .toLowerCase()
-        .replace(/[,.;:–—-]+$/, ""),
-    )
-  )
-    words.pop();
-  return words.join(" ").replace(/[\s,.;:–—-]+$/, "");
+  const words = trimmed(text).split(" ");
+  while (words.length > 1 && WEAK_ENDINGS.has(trimmed(words.at(-1)!.toLowerCase()))) words.pop();
+  return trimmed(words.join(" "));
 }
 
 /**
