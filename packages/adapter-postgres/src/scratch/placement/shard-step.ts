@@ -3,12 +3,13 @@
 
 /** One shard's part in a node's reconcile step: what the node is to do for it, and doing it. */
 import type { Sql } from "../../connection.ts";
+import { ScratchFenced } from "../layout.ts";
 import type { NodeShards } from "../node-shards.ts";
 import type { ShardVersion } from "../shards.ts";
 import type { Placement } from "./desired-placement.ts";
 import type { Peers } from "./peers.ts";
-import { changeOwner, type ChangeOfOwner, dropHolder, type ScratchShard } from "./registry.ts";
-import { holdShard, type StepCallback } from "./store-transition.ts";
+import { changeOwner, type ChangeOfOwner, dropHolder, listHolder, type ScratchShard } from "./registry.ts";
+import type { StepCallback } from "./store-transition.ts";
 
 /** What a step found when it began, and what it works with. */
 export interface Step {
@@ -73,7 +74,16 @@ async function serve(step: Step, row: ScratchShard, result: ShardResult): Promis
       continue;
     }
     try {
-      listed = await holdShard(main, shards, peers.reach(node), listed, node, onStep);
+      if (!listed.holders.includes(node)) {
+        const next = await listHolder(main, listed, node);
+        if (!next) throw new ScratchFenced("scratch shard changed while its holder was being listed");
+        // Kept even when the copy then fails: the next node is listed from here.
+        listed = next;
+        result.progressed = true;
+        await onStep?.();
+      }
+      if (shards.stamp(row.shard, BigInt(listed.epoch))) await onStep?.();
+      if (await peers.reach(node).takeCopy(row.shard, shards.shard(row.shard).copy())) await onStep?.();
       result.progressed = true;
     } catch (error) {
       result.failures.push(error);
