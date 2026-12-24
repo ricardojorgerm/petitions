@@ -5,7 +5,7 @@
  * What each route needs, one row per route. A route registered without a row fails the route inventory test; an
  * unknown path (a 404, a module's route) gets the defaults.
  */
-import { PAIRED_FILES } from "../brand-files.ts";
+import { BRAND_FILE_NAMES } from "../brand-files.ts";
 import type { Context } from "hono";
 import { matchedRoutes } from "hono/route";
 import { PART_BYTES } from "@petitions/core/shared-lists";
@@ -183,13 +183,7 @@ const unkeptPetitionPage = { family: "petition", cache: "noStore" } as const;
 /** The pages and the files drawn with them; the region's guide is one of the help pages. */
 export const sitePages = (guidePath: string): Table<PageRoute> => ({
   "GET /brand.css": file,
-  ...Object.fromEntries(PAIRED_FILES.map((name) => [`GET /${name}`, file])),
-  "GET /name-font.ttf": file,
-  "GET /text-font.ttf": file,
-  "GET /text-font-bold.ttf": file,
-  "GET /card.png": file,
-  "GET /square-card.png": file,
-  "GET /site-card.png": file,
+  ...Object.fromEntries(BRAND_FILE_NAMES.map((name) => [`GET /${name}`, file])),
   "GET /site.webmanifest": file,
   "GET /robots.txt": file,
   "GET /sitemap.xml": { file: true, family: "explore", query: [] },

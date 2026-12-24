@@ -14,11 +14,15 @@ import type { SiteConfig } from "@petitions/core";
 import {
   BRAND_PICTURES,
   brandImagesOn,
+  CARD_HEIGHT,
+  CARD_WIDTH,
   illustrationPlace,
   MIN_TEXT,
   type CardLook,
   type CardShape,
+  type CardTone,
   type IllustrationPlace,
+  type BrandPicture,
   type FlyerLook,
   type SiteBrand,
   type TextFont,
@@ -30,7 +34,6 @@ import {
   namedColours,
   siteColours,
   STYLESHEET,
-  type CardTone,
   type SiteColours,
 } from "./brand-colours.ts";
 
@@ -81,7 +84,6 @@ export interface BrandFiles extends Partial<Record<ImageSetting, BrandImage>> {
 const PNG_HEIGHT = 256;
 /** A card's illustration is drawn up to 480 pixels high, the received image's still 256 wide on screens of two pixels a point. */
 const LARGE_PNG_HEIGHT = 512;
-const SITE_CARD = { width: 1200, height: 630 };
 /** The height an image's pixels are measured at. */
 const PIXELS_HEIGHT = 48;
 /** The title sizes of a card over a strip, under its own: three lines down to the smallest text. */
@@ -97,10 +99,6 @@ const PAIRS = {
   icon: "icon",
 } as const;
 type Paired = keyof typeof PAIRS;
-/** Every name an image with a dark counterpart may be served under. */
-export const PAIRED_FILES = Object.values(PAIRS).flatMap((name) =>
-  [name, `${name}-dark` as const].flatMap((one) => [`${one}.svg` as const, `${one}.png` as const]),
-);
 /** Every image setting with that name. */
 const IMAGES = {
   ...(Object.fromEntries(
@@ -121,15 +119,13 @@ const SHOWN = IMAGE_SETTINGS.filter((one) => one.replace("Dark", "") in PAIRS);
 const STILL = ["receivedImage", "receivedImageDark"] as const;
 const DRAWN = [...BRAND_PICTURES, ...CARD_IMAGES, ...STILL, "siteCard"] as const;
 const LARGE: readonly ImageSetting[] = [...CARD_IMAGES, ...STILL];
+/** Every name a brand file may be served under. */
+export const BRAND_FILE_NAMES = [
+  ...SHOWN.map((one) => `${IMAGES[one]}.svg`),
+  ...DRAWN.map((one) => `${IMAGES[one]}.png`),
+  ...["name-font.ttf", "text-font.ttf", "text-font-bold.ttf"],
+];
 const CARD_SETTINGS = ["cardTones", "cardTone", "footerImage", ...CARD_IMAGES] as const;
-type OtherSetting =
-  | `${"accent" | "page" | "panel" | "text" | "footer" | "band"}Color`
-  | "nameFont"
-  | "textFont"
-  | "cardShows"
-  | "cornerRadius"
-  | "emailHeader"
-  | "logoScale";
 /** Whether an image is solid at a point (0 to 1 across and down it), by its small pixels. */
 const solidity = ({ pixels }: BrandImage) => {
   const width = pixels.length / 4 / PIXELS_HEIGHT;
@@ -156,23 +152,20 @@ export function readConfigFile(setting: string, directory: string, path: string)
 }
 
 /** The files `site` names, from `directory` (config/), and its colours; throws, naming the setting, for one unusable. */
-export function readBrandFiles(
-  given: Pick<SiteConfig["site"], ImageSetting | OtherSetting | "cardTones" | "cardTone" | "palette">,
-  directory: string,
-): BrandFiles {
+export function readBrandFiles(given: Partial<SiteConfig["site"]>, directory: string): BrandFiles {
   const site = namedColours(given);
   const read = (setting: string, path: string) => readConfigFile(setting, directory, path);
   const image = (setting: ImageSetting, path: string): BrandImage => {
     const svg = read(setting, path);
-    const height = setting === "siteCard" ? SITE_CARD.height : LARGE.includes(setting) ? LARGE_PNG_HEIGHT : PNG_HEIGHT;
+    const height = setting === "siteCard" ? CARD_HEIGHT : LARGE.includes(setting) ? LARGE_PNG_HEIGHT : PNG_HEIGHT;
     let drawn: Resvg;
     try {
       drawn = new Resvg(svg, { fitTo: { mode: "height", value: height } });
     } catch (error) {
       throw new Error(`site.${setting}: ${path} is not an SVG image`, { cause: error });
     }
-    if (setting === "siteCard" && drawn.width / drawn.height !== SITE_CARD.width / SITE_CARD.height)
-      throw new Error(`site.siteCard: ${path} must be ${SITE_CARD.width} by ${SITE_CARD.height}`);
+    if (setting === "siteCard" && drawn.width / drawn.height !== CARD_WIDTH / CARD_HEIGHT)
+      throw new Error(`site.siteCard: ${path} must be ${CARD_WIDTH} by ${CARD_HEIGHT}`);
     const pixels = new Resvg(svg, { fitTo: { mode: "height", value: PIXELS_HEIGHT } }).render().pixels;
     return { svg, png: drawn.render().asPng(), aspect: drawn.width / drawn.height, pixels };
   };
@@ -285,9 +278,7 @@ export const servedBrandFiles = (files: BrandFiles): Readonly<Record<string, Uin
 });
 
 /** A page's image: its SVG's address and proportions, and its still PNG's where it may move. */
-export interface PagePicture {
-  src: string;
-  aspect: number;
+export interface PagePicture extends BrandPicture {
   still?: string;
 }
 /** An image and the one the dark theme shows in its place. */

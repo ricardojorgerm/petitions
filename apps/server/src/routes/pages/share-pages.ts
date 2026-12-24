@@ -4,7 +4,6 @@
 /** A petition's sharing page, link-preview images and QR codes. */
 import type { Hono } from "hono";
 import { qrPng, qrSvg, socialCard } from "../../views/social-image.ts";
-import { fitTitle } from "@petitions/rendering";
 import { shareView } from "../../views/share.ts";
 import { documentText, type Translator } from "@petitions/core";
 import type { AppEnvironment } from "../../http.ts";
@@ -14,7 +13,7 @@ import type { ShareCards } from "./share-card.ts";
 
 export function registerSharePages(app: Hono<AppEnvironment>, kit: PageKit, cards: ShareCards): void {
   const { config, render, sharedPageScriptData, resolvePublicPetitionPage } = kit;
-  const { cardInput, socialDescription, cardUrl } = cards;
+  const { cardInput, linkPreview } = cards;
   app.get("/:slug/partilhar", async (c) => {
     const page = await resolvePublicPetitionPage(c);
     if (page instanceof Response) return page;
@@ -30,13 +29,7 @@ export function registerSharePages(app: Hono<AppEnvironment>, kit: PageKit, card
         // The page and its link preview share the same card content.
         data: { ...sharedPageScriptData(c), card },
         // This page is shared too: the same preview card and tags as the petition page.
-        social: {
-          url: `${config.site.origin}/${loaded.petition.slug}`,
-          image: cardUrl(loaded, c.get("t").locale, card),
-          imageAlt: c.get("t").t("card.alt", { title: fitTitle(text.title, 80), count: card.text.count ?? "" }),
-          title: text.title,
-          description: await socialDescription(loaded, c.get("t").locale, text.summary, card),
-        },
+        social: linkPreview(loaded, c.get("t"), card, text),
         ownReport: true,
       },
     );

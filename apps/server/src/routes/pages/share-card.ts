@@ -3,9 +3,9 @@
 
 /** The share card and link-preview text for a petition, in one language. */
 import { goals } from "@petitions/core/goals";
-import { type SocialCardInput, closesText, type PetitionViewModel, identityName } from "@petitions/rendering";
+import { type SocialCardInput, closesText, fitTitle, type PetitionViewModel, identityName } from "@petitions/rendering";
 import { createHash } from "node:crypto";
-import { documentText, signingStanding, today } from "@petitions/core";
+import { documentText, signingStanding, today, type Translator } from "@petitions/core";
 import { buildPetitionViewModel, type LoadedPetition } from "./petition-model.ts";
 import type { PageKit } from "./kit.ts";
 
@@ -77,27 +77,33 @@ export function createShareCards(kit: PageKit) {
       },
     };
   };
-  const socialDescription = async (
-    loaded: LoadedPetition,
-    locale: string,
-    summary: string,
-    knownCard?: SocialCardInput,
+  /**
+   * What a link to a petition's page shows, in the page's language. The image's `v` is a digest of everything the card
+   * draws (the count, the text, and whether signing is blocked, closed or closing soon), so chat apps fetch a fresh
+   * image when any of it changes.
+   */
+  const linkPreview = (
+    { petition }: LoadedPetition,
+    t: Translator,
+    card: SocialCardInput,
+    { title, summary }: { title: string; summary: string },
   ) => {
-    const card = knownCard ?? (await cardInput(loaded, locale));
     // "19 de 25 assinaturas, faltam 6" (the same words as the share message).
     const left = !card.closed && card.goal && card.received !== undefined ? card.goal - card.received : 0;
-    const t = dependencies.translator(locale);
     const remaining = left > 0 ? t.t(left === 1 ? "share.remaining.one" : "share.remaining", { count: left }) : "";
     const progress = `${card.text.count ?? ""}${remaining}`;
-    return progress ? `${progress}. ${summary}` : summary;
+    const url = `${config.site.origin}/${petition.slug}`;
+    const version = createHash("sha256").update(JSON.stringify(card)).digest("base64url").slice(0, 12);
+    return {
+      url,
+      image: `${url}/partilhar/preview.png?lang=${encodeURIComponent(t.locale)}&v=${version}`,
+      // A full sentence: Petição «title»: 19 de 25 assinaturas.
+      imageAlt: t.t("card.alt", { title: fitTitle(title, 80), count: card.text.count ?? "" }),
+      title,
+      description: progress ? `${progress}. ${summary}` : summary,
+    };
   };
-  /**
-   * The card's address for one language. `v` is a digest of everything the card draws (the count, the text, and
-   * whether signing is blocked, closed or closing soon), so chat apps fetch a fresh image when any of it changes.
-   */
-  const cardUrl = (loaded: LoadedPetition, locale: string, card: SocialCardInput) =>
-    `${config.site.origin}/${loaded.petition.slug}/partilhar/preview.png?lang=${encodeURIComponent(locale)}&v=${createHash("sha256").update(JSON.stringify(card)).digest("base64url").slice(0, 12)}`;
-  return { cardInput, socialDescription, cardUrl };
+  return { cardInput, linkPreview };
 }
 
 export type ShareCards = ReturnType<typeof createShareCards>;

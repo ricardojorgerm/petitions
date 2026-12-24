@@ -4,7 +4,6 @@
 /** A petition's public addresses: its page, document, signing, withdrawal and author contact. */
 import type { Hono } from "hono";
 import {
-  fitTitle,
   petitionView,
   activityPanel,
   updatesView,
@@ -61,7 +60,7 @@ const authorPerson = (identity: AuthorIdentity | undefined, document: PetitionDo
 
 export function registerPetitionPage(app: Hono<AppEnvironment>, kit: PageKit, cards: ShareCards): void {
   const { dependencies, config, render, resolvePublicPetitionPage, siteBrand } = kit;
-  const { cardInput, socialDescription, cardUrl } = cards;
+  const { cardInput, linkPreview } = cards;
   app.get("/:slug", async (c) => {
     const page = await resolvePublicPetitionPage(c);
     if (page instanceof Response) return page;
@@ -114,18 +113,8 @@ export function registerPetitionPage(app: Hono<AppEnvironment>, kit: PageKit, ca
         },
         description: loaded.document.summary,
         tour: { guest: limits.values.guestSignatures, firstVisit: false },
-        social: {
-          url: `${config.site.origin}/${loaded.petition.slug}`,
-          // The card in this page's language, so an English page shares an English card.
-          image: cardUrl(loaded, c.get("t").locale, card),
-          // A full sentence: Petição «title»: 19 de 25 assinaturas.
-          imageAlt: c.get("t").t("card.alt", {
-            title: fitTitle(loaded.document.title, 80),
-            count: card.text.count ?? "",
-          }),
-          title: loaded.document.title,
-          description: await socialDescription(loaded, c.get("t").locale, loaded.document.summary, card),
-        },
+        // The card in this page's language, so an English page shares an English card.
+        social: linkPreview(loaded, c.get("t"), card, loaded.document),
         ownReport: true,
       },
     );

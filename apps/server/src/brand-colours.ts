@@ -11,6 +11,7 @@
 import { readFileSync } from "node:fs";
 import { BRAND, type BrandColours } from "@petitions/core/brand";
 import type { SiteConfig } from "@petitions/core";
+import type { CardTone } from "@petitions/rendering";
 
 type Setting = "accentColor" | "pageColor" | "panelColor" | "textColor";
 type Theme = keyof BrandColours;
@@ -161,14 +162,6 @@ export function namedColours<Site extends Pick<SiteConfig["site"], (typeof COLOU
   };
 }
 
-/** A tone of share cards and the flyer: a background, the text colour that reads on it and the call to action's. */
-export interface CardTone {
-  background: string;
-  ink: string;
-  /** The dark tone: it takes the name's image for dark surfaces. */
-  dark: boolean;
-  highlight: string;
-}
 const WHITE = "#ffffff";
 
 /**
