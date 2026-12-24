@@ -167,6 +167,8 @@ byId("new-draft").addEventListener(
       await selectDraft(await newDraft());
     })().catch(report),
 );
+/** Held together: no other draft opens while one is being published. */
+const draftControls = ["publish", "choose-draft", "copy-draft"].map((id) => byId<HTMLButtonElement>(id));
 async function saveAsSeparateDraft(): Promise<void> {
   if (editor.draft?.pending) return;
   const draftValues = collectDraftFromForm();
@@ -179,7 +181,7 @@ async function saveAsSeparateDraft(): Promise<void> {
   });
   await persist();
 }
-byId("copy-draft").addEventListener("click", () => void saveAsSeparateDraft().catch(report));
+byId("copy-draft").addEventListener("click", () => void withBusy(draftControls, saveAsSeparateDraft).catch(report));
 byId("add-section").addEventListener("click", () =>
   structural(() => {
     addSection();
@@ -268,8 +270,7 @@ byId("editor").addEventListener("submit", async (event) => {
     await goToEditorStep(editor.step + 1);
     return;
   }
-  const b = byId<HTMLButtonElement>("publish");
-  await withBusy(b, async () => {
+  await withBusy(draftControls, async () => {
     try {
       await persistForPublish();
       await publish();
@@ -381,7 +382,7 @@ if ("serviceWorker" in navigator && data.offline)
 byId("choose-draft").addEventListener(
   "click",
   () =>
-    void (async () => {
+    void withBusy(draftControls, async () => {
       await persist({ waitFor: "checkpoint" });
       const url = new URL(location.href);
       url.searchParams.delete("draft");
@@ -389,7 +390,7 @@ byId("choose-draft").addEventListener(
       window.history.replaceState(null, "", url);
       closePagePreview();
       await showDraftPicker();
-    })().catch(report),
+    }).catch(report),
 );
 
 // Switching modes never reapplies the draft or changes the editor step.
