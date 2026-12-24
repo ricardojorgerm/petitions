@@ -186,7 +186,7 @@ let choosing = false;
 async function chooseAccount(choice: () => Promise<void>): Promise<void> {
   if (choosing) return;
   choosing = true;
-  const buttons = ["sign-in", "create-account", "guest-sign-in"]
+  const buttons = ["sign-in", "create-account", "guest-sign-in", "submit"]
     .map((id) => document.getElementById(id))
     .filter((button) => button instanceof HTMLButtonElement);
   try {
