@@ -25,7 +25,7 @@ interface Stream {
 
 function tableDirectory(bytes: Uint8Array): Map<string, Uint8Array> {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (view.getUint32(0) !== 0x00010000) throw new Error("not a TrueType font");
+  if (![0x00010000, 0x74727565].includes(view.getUint32(0))) throw new Error("not a TrueType font");
   const tables = new Map<string, Uint8Array>();
   for (let at = 12, left = view.getUint16(4); left > 0; at += 16, left--) {
     const tag = String.fromCharCode(...bytes.subarray(at, at + 4));
