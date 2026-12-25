@@ -103,14 +103,16 @@ async function openAccount(context: CoreContext, passkey: NewPasskey, challenge:
   const userHandle = await newUserHandle(challenge);
   const day = today(context);
   return context.storage.transaction(async (transaction) => {
-    const limits = await lockedLimits(context, transaction);
-    if (capReached(limits.values.accountsPerDay, await transaction.countAccountsCreatedOn(day)))
-      return err("accounts-full" as const);
     await transaction.insertAccount({ id: accountId, userHandle, createdDay: day });
     // Checked again after the insert: a deletion that committed since the check above wrote its tombstone
     // in the same transaction as its delete, so it is seen here, and the refusal rolls the new account back.
     if (await transaction.deletedAccountExists(tombstone)) return err("registration-invalid" as const);
     await transaction.insertCredential({ ...passkey, accountId, createdDay: day });
+    if ((await currentLimits(context, transaction)).values.accountsPerDay !== null) {
+      const { accountsPerDay } = (await lockedLimits(context, transaction)).values;
+      if (capReached(accountsPerDay, (await transaction.countAccountsCreatedOn(day)) - 1))
+        return err("accounts-full" as const);
+    }
     return ok({ accountId });
   });
 }
