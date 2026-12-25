@@ -111,9 +111,8 @@ export async function spendSiteBudgets(
   day: Day,
   budgets: readonly SiteBudget[],
 ): Promise<Result<void, "busy">> {
-  for (const [budget, cap] of budgets)
-    if (!(await transaction.spendBudget(budget, SITE_WIDE, day, cap))) return err("busy");
-  return ok(undefined);
+  const spent = await Promise.all(budgets.map(([budget, cap]) => transaction.spendBudget(budget, SITE_WIDE, day, cap)));
+  return spent.every(Boolean) ? ok(undefined) : err("busy");
 }
 
 /** Whether an email domain is limited per mailbox only. */
