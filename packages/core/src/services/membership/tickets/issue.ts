@@ -15,8 +15,14 @@ import { err, ok, type Result } from "../../../result.ts";
 import type { StorageOperations } from "../../../ports.ts";
 import type { EmailQueueRow, LimitValues, TicketKeyRow } from "../../../rows.ts";
 import { currentEpoch, requestedEpoch, signBlinded } from "../epoch-keys.ts";
-import { currentLimits } from "../../site/limits.ts";
-import { type AdmissionGate, admissionPrecheck, refuseUnlessAccepted, reserveAdmission } from "./admission.ts";
+import { currentLimits, type SiteBudget, spendSiteBudgets } from "../../site/limits.ts";
+import {
+  type AdmissionGate,
+  admissionPlace,
+  admissionPrecheck,
+  refuseUnlessAccepted,
+  reserveAdmission,
+} from "./admission.ts";
 import { domainBudgetKey, type Mailbox, type MailboxCapsule, mailboxKey, mailboxOf, queuedEmail } from "./mailbox.ts";
 
 export type IssuanceError =
@@ -113,7 +119,10 @@ interface IssuanceContext {
  * of the route's, is answered like an accepted request and remembered as one, with no email; "busy" is the
  * day's places taken.
  */
-type Reservation = Result<{ email: EmailQueueRow; rateKeys?: readonly Uint8Array[] }, "busy" | "spent">;
+type Reservation = Result<
+  { email: EmailQueueRow; rateKeys?: readonly Uint8Array[]; siteBudgets?: readonly SiteBudget[] },
+  "busy" | "spent"
+>;
 
 /** One email route, as `issueEmail` runs it. */
 interface EmailRoute<C extends IssuanceContext, P, E extends string> {
@@ -134,8 +143,8 @@ interface EmailRoute<C extends IssuanceContext, P, E extends string> {
  * answered as it was. Then the route's checks and the site's and the domain's budgets, whose refusals are given only if
  * no identical request was accepted meanwhile. Then one transaction: it locks the request and its quotas, looks for the
  * retry again, checks again what may have changed, reserves and remembers the request. With a quota spent it is
- * answered as accepted, with no email; otherwise the email is counted against its quotas and the site's budget ("busy"
- * once that is used up, which undoes the rest) and queued.
+ * answered as accepted, with no email; otherwise the email is counted against its quotas and queued, then counted against
+ * the site's budgets ("busy" once one is used up, which undoes the rest).
  */
 async function issueEmail<C extends IssuanceContext, P, E extends string>(
   context: CoreContext,
@@ -179,12 +188,11 @@ async function issueEmail<C extends IssuanceContext, P, E extends string>(
     if (!reserved.ok && reserved.error === "busy") return err("busy");
     await transaction.putCachedIssuance(cacheEntry(context, epoch.epochId, requestHash));
     if (!reserved.ok) return ok(undefined);
-    const { email, rateKeys = [] } = reserved.value;
+    const { email, rateKeys = [], siteBudgets = [] } = reserved.value;
     for (const rateKey of [mailbox.rateKey, ...rateKeys, ...(domainRateKey ? [domainRateKey] : [])])
       await transaction.spendBudget("email", rateKey, day);
-    if (!(await transaction.spendBudget(site.budget, SITE_WIDE, day, siteCap))) return err("busy");
     await transaction.enqueueEmail(email);
-    return ok(undefined);
+    return spendSiteBudgets(transaction, day, [...siteBudgets, [site.budget, siteCap]]);
   });
 }
 
@@ -254,6 +262,7 @@ export async function issueWithEmail(
         if (!admission.ok) return admission;
         const admissionSignature = admission.value;
         return ok({
+          siteBudgets: gate ? [admissionPlace(gate)] : [],
           email: await queuedEmail(context, {
             to: mailbox.delivery,
             link: linkTo(context, "confirmar", [
@@ -320,6 +329,7 @@ export async function issueWithdrawalEmail(
         if (!admission.ok) return admission;
         const admissionSignature = admission.value;
         return ok({
+          siteBudgets: gate ? [admissionPlace(gate)] : [],
           email: await queuedEmail(context, {
             to: mailbox.delivery,
             link: linkTo(context, "retirar", [
@@ -432,9 +442,7 @@ export async function issueGuestEmail(
           limits.guestTicketsPerAddressPerWeek
         )
           return err("spent");
-        if (!(await transaction.spendBudget("guest-email", SITE_WIDE, day, limits.guestTicketsPerDay)))
-          return err("busy");
-        return ok({ email, rateKeys: [guestRateKey] });
+        return ok({ email, rateKeys: [guestRateKey], siteBudgets: [["guest-email", limits.guestTicketsPerDay]] });
       },
     },
   );

@@ -6,10 +6,12 @@
  * `config.ts` the hard bounds. This module is what the limits are, which every theme reads, and how a ticket epoch's
  * protocol parameters come into the settings in force; how the administrator changes them is `limit-changes.ts`.
  */
+import { type Budget, SITE_WIDE } from "../../budgets.ts";
 import type { StorageOperations } from "../../ports.ts";
+import { err, ok, type Result } from "../../result.ts";
 
 import { guestTicketLimits } from "../../config.ts";
-import { epochBounds, isTimeZone } from "../../dates.ts";
+import { type Day, epochBounds, isTimeZone } from "../../dates.ts";
 import type { CoreContext } from "../../context.ts";
 import type { LimitValues, ProtocolParameters, SiteLimits } from "../../rows.ts";
 import { bootSettings, createSettingsCell, protocolOf, withSettings, type SettingsCell } from "../../settings.ts";
@@ -100,6 +102,18 @@ export function siteTimeZone(values: Pick<LimitValues, "timeZone">, regionTimeZo
 /** Whether a cap is reached today: `count` is today's accounts or publications so far. */
 export function capReached(cap: number | null, count: number): boolean {
   return cap !== null && count >= cap;
+}
+
+export type SiteBudget = readonly [budget: Budget, cap: number];
+
+export async function spendSiteBudgets(
+  transaction: Pick<StorageOperations, "spendBudget">,
+  day: Day,
+  budgets: readonly SiteBudget[],
+): Promise<Result<void, "busy">> {
+  for (const [budget, cap] of budgets)
+    if (!(await transaction.spendBudget(budget, SITE_WIDE, day, cap))) return err("busy");
+  return ok(undefined);
 }
 
 /** Whether an email domain is limited per mailbox only. */

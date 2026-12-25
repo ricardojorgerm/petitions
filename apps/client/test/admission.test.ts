@@ -271,23 +271,16 @@ describe("each email domain's share of the day's admissions", () => {
   });
 });
 
-describe("admission signs only for a reserved place", () => {
+describe("the last admission place", () => {
   it.each([
     { admissions: 1, domain: 10, case: "last site-wide place" },
     { admissions: 10, domain: 1, case: "last domain place" },
-  ])("racing for the $case: one email, one busy, and the admission key signs once", async ({ admissions, domain }) => {
+  ])("racing for the $case: one email, one busy", async ({ admissions, domain }) => {
     const harness = await createHarness({
       rateLimits: { admissionsPerDay: admissions, admissionsPerDomainPerDay: domain },
     });
     try {
       await ensureTicketEpochs(harness.context);
-      const box = harness.context.secretBox;
-      const blindSign = box.blindSign.bind(box);
-      let admissionSignings = 0;
-      box.blindSign = async (sealedKey, label, blinded) => {
-        if (label.startsWith("admission-key:")) admissionSignings++;
-        return blindSign(sealedKey, label, blinded);
-      };
       const requests = await Promise.all(
         ["ana@race.example", "bia@race.example"].map(
           async (email) => (await emailWithAdmission(harness, email)).request,
@@ -296,7 +289,6 @@ describe("admission signs only for a reserved place", () => {
       const results = await Promise.all(requests.map((request) => issueWithEmail(harness.context, request)));
       expect(results.filter((result) => result.ok)).toHaveLength(1);
       expect(results.filter((result) => !result.ok)).toEqual([{ ok: false, error: "busy" }]);
-      expect(admissionSignings).toBe(1);
       expect(await harness.context.storage.budgetSpent("admission", SITE_WIDE, today(harness.context))).toBe(1);
     } finally {
       await harness.close();

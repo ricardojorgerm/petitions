@@ -13,7 +13,7 @@ import { type Err, err, ok, type Result } from "../../../result.ts";
 import type { StorageOperations } from "../../../ports.ts";
 import type { LimitValues, TicketKeyRow } from "../../../rows.ts";
 import { isRedeemable, requestedEpoch, signBlinded } from "../epoch-keys.ts";
-import { currentLimits } from "../../site/limits.ts";
+import { currentLimits, type SiteBudget, spendSiteBudgets } from "../../site/limits.ts";
 import { domainBudgetKey, type MailboxCapsule, type MailboxQuota, mailboxQuotaForBucket } from "./mailbox.ts";
 
 /** What the admission checks found before the email's transaction. */
@@ -63,10 +63,13 @@ export async function admissionPrecheck(
  */
 export type AdmissionReservation = Result<Uint8Array, "spent" | "busy">;
 
+/** The place of the day an admission takes. */
+export const admissionPlace = ({ limits }: AdmissionGate): SiteBudget => ["admission", limits.admissionsPerDay];
+
 /**
  * In the email's transaction: the mailbox's admission quota ("spent": the same success as an accepted request, with no
- * email and no place), then a place of the day and the domain share. The token is signed only once the place is held,
- * so a request that loses the race costs no signing; a refusal undoes the transaction and releases the place.
+ * email and no place), then the domain share and the signed token. The caller takes the day's place
+ * (`admissionPlace`) last; a refusal undoes the transaction.
  */
 export async function reserveAdmission(
   context: CoreContext,
@@ -77,7 +80,6 @@ export async function reserveAdmission(
   const { day, limits, domainKey, rateKey } = gate;
   if ((await transaction.budgetSpent("email", rateKey, day, gate.sinceDay)) >= limits.emailAdmissionsPerAddressPerWeek)
     return err("spent");
-  if (!(await transaction.spendBudget("admission", SITE_WIDE, day, limits.admissionsPerDay))) return err("busy");
   if (
     domainKey &&
     !(await transaction.spendBudget("admission-domain", domainKey, day, limits.admissionsPerDomainPerDay))
@@ -185,6 +187,7 @@ export async function upgradeAdmission(
         context.settings().slotMinutes,
       ),
     });
-    return reserved;
+    const placed = await spendSiteBudgets(transaction, day, [admissionPlace(checked.value)]);
+    return placed.ok ? reserved : placed;
   });
 }

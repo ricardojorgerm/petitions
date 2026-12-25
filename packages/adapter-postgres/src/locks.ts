@@ -11,6 +11,8 @@
  * Several locks of one kind (the logs of several petitions) are taken only by a transaction
  * that holds a lock listed earlier which admits it alone, or in ascending scope. A lock that is only tried,
  * and a session's lock, never wait, so they stand outside the order.
+ *
+ * Take the site-wide daily counts last.
  */
 import type { SqlQueries } from "./connection.ts";
 
